@@ -389,7 +389,7 @@ function card(k){const p=P[k];let li;
  if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Acesso","12 meses"]]}
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
  const sub=p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:"pagamento único";
- return `<article class="prod ${p.star?"star":""}">${p.star?'<span class="flag">Mais completo</span>':""}<div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco">${brl(p.valor)}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn ${p.star?"y":""}" href="#${k}">Ver o combo</a></div></article>`}
+ return `<article class="prod star"><span class="flag">Completo: todas as disciplinas do cargo</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco">${brl(p.valor)}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a></div></article>`}
 const put=(id,f)=>$(id).innerHTML=Object.keys(P).filter(f).map(card).join("");
 put("prods",()=>true);put("prods-fiscal",k=>P[k].area==="fiscal");put("prods-guarda",k=>P[k].area==="guarda");
 const cores=["var(--y)","var(--g)","var(--b)"];
