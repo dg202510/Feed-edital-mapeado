@@ -63,6 +63,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2a
 .hero-band>.wrap{position:relative;z-index:1}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1 .hl{--c:var(--y)}
+.hero h1{font-size:clamp(34px,4.8vw,58px)}
+.hero .lead{font-size:clamp(16.5px,1.5vw,19px);margin-top:14px}
+.pick{margin:18px 0 0;font-weight:700;font-size:15.5px}
+.pickbtns{margin-top:10px}
+.pickbtns .btn{padding:10px 22px;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;line-height:1.2}
+.pickbtns .btn small{font-size:13.5px;font-weight:500;opacity:.8}
+.consent{position:fixed;left:14px;bottom:14px;z-index:60;max-width:340px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:13.5px;box-shadow:0 14px 30px -18px rgba(22,22,22,.35)}
+.consent p{margin:0 0 10px}.consent .row{display:flex;gap:8px;flex-wrap:wrap}.consent a{text-decoration:underline}
+@media(max-width:860px){.consent{left:10px;right:10px;max-width:none;bottom:78px}}
+.direto{display:block;margin-top:10px;font-size:14.5px;text-decoration:underline;text-align:center}
 .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15.5px;color:var(--soft)}
 .proof b{color:var(--ink);font-weight:800}
 .fan{position:relative;padding:26px 10px 10px}
@@ -303,10 +313,12 @@ footer{border-top:1px solid var(--rule)}
 <section class="view" id="v-inicio">
   <div class="band hero-band"><div class="wrap hero">
     <div>
-      <h1>O edital inteiro, item por item, <span class="hl">já pronto</span> para revisar.</h1>
-      <p class="lead">Flashcards do Anki e mapas mentais montados na ordem do edital. Cada questão real traz banca, órgão e ano, explica por que cada alternativa cai e guarda a lei no verso.</p>
-      <div class="btns"><a class="btn y" href="#fiscal">Combos da Receita Federal</a><a class="btn alt" href="#avulsas">Disciplinas avulsas</a></div>
-      <div class="proof"><span><b class="num">18.849</b> cards no combo Auditor</span><span><b class="num">5.688</b> questões reais</span><span><b>16</b> disciplinas avulsas</span><span><b>7 dias</b> de garantia</span></div>
+      <h1>O seu edital, item por item, <span class="hl">já pronto</span> para estudar.</h1>
+      <p class="lead">Receita Federal: <b>baralho Anki</b> com questões reais. Guarda de Marabá: <b>PDF com mapa mental e questões comentadas</b>. Pagamento único e 7 dias de garantia.</p>
+      <p class="pick">Qual é o seu concurso?</p>
+      <div class="btns pickbtns"><a class="btn y" data-ev="hero-gm" href="#policial"><span>Guarda Municipal de Marabá</span><small>PDF · R$ 97</small></a><a class="btn y" data-ev="hero-rfb" href="#fiscal"><span>Receita Federal</span><small>Anki · a partir de R$ 200</small></a></div>
+      <p class="soft" style="margin:14px 0 0;font-size:15px">Outro concurso? <a href="#avulsas" data-ev="hero-avulsas" style="text-decoration:underline">Veja as 16 disciplinas avulsas</a>.</p>
+      <div class="proof"><span><b class="num">18.849</b> cards no combo Auditor</span><span><b class="num">5.688</b> questões reais</span><span><b>70</b> itens no combo GM Marabá</span><span><b>7 dias</b> de garantia</span></div>
     </div>
     <div class="fan"><span class="stamp">questão real<br>banca · órgão · ano</span><div id="hero-card"></div></div>
   </div></div>
@@ -446,7 +458,9 @@ footer{border-top:1px solid var(--rule)}
 
 <section class="view" id="v-privacidade"><div class="band"><div class="wrap legal">
   <h1>Política de privacidade</h1>
-  <p>Este site é uma vitrine. Ele não tem cadastro, formulário, login nem cookies de rastreamento, e não guarda dado pessoal de quem o visita. A única informação gravada no seu navegador é uma marcação de que o aviso de cupom já foi mostrado, para ele não repetir.</p>
+  <p>Este site é uma vitrine. Ele não tem cadastro, formulário nem login, e não pede dado pessoal. No navegador ficam gravadas duas marcações próprias: a de que o aviso de cupom já foi mostrado e a da sua escolha sobre medição.</p>
+  <h2 class="h3">Medição de visitas</h2><p>Para saber quais páginas e botões ajudam quem estuda, usamos o Google Analytics e o Pixel da Meta. Eles só gravam cookies se você clicar em "Aceitar medição". Se recusar, o site funciona igual e nenhum cookie de medição é gravado. Os dados medidos são de uso da página (quais telas, quais botões), sem nome, e-mail ou documento. Você muda a escolha limpando os dados do site no navegador.</p>
+  <p>Ao clicar em comprar, o link da Hotmart leva uma etiqueta com a página de origem do clique, para sabermos de onde veio a venda. Ela não identifica você.</p>
   <h2 class="h3">Compras</h2><p>Nome, e-mail, documento e pagamento são informados apenas no checkout da Hotmart e tratados por ela, conforme a política de privacidade da Hotmart. Recebemos só o necessário para liberar o acesso e prestar suporte.</p>
   <h2 class="h3">Seus direitos (LGPD)</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados pelo canal de suporte da sua compra na Hotmart.</p>
 </div></div></section>
@@ -561,7 +575,7 @@ function card(k){const p=P[k];let li;const c=CUP[p.cup];
  const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pv=comCupom(p);
  const preco=gm?`<s>${brl(p.valor)}</s>${brl(pv)}`:brl(p.valor);
  const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:"pagamento único");
- return `<article class="prod ${p.star?"star":""}"><span class="flag ${p.cup==="gm"?"g":""}">${p.cup==="gm"?(gm?c.pct+"% de desconto":"Combo completo em PDF"):"Completo: todas as disciplinas do cargo"}</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b class="num">${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco num">${preco}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a>${CUPONS_ATIVOS?`<div class="cup">cupom <code>${c.code}</code> ${c.pct}% ${p.cup==="gm"?"no checkout":"de desconto"}</div>`:""}</div></article>`}
+ return `<article class="prod ${p.star?"star":""}"><span class="flag ${p.cup==="gm"?"g":""}">${p.cup==="gm"?(gm?c.pct+"% de desconto":"Combo completo em PDF"):"Completo: todas as disciplinas do cargo"}</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b class="num">${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco num">${preco}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a>${p.buy?`<a class="direto" href="${buyUrl(p,true)}">Ir direto ao checkout</a>`:""}${CUPONS_ATIVOS?`<div class="cup">cupom <code>${c.code}</code> ${c.pct}% ${p.cup==="gm"?"no checkout":"de desconto"}</div>`:""}</div></article>`}
 $("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Polícia Civil, Tribunais, Bancária e outras Guardas</h3><p>Novos combos no mesmo formato, item por item do edital. Acompanhe pelo Instagram.</p></article>`;
 /* avulsas */
 const AREA={fiscal:"Fiscal",policial:"Policial",tribunais:"Tribunais"};
@@ -625,6 +639,67 @@ function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
  if(["testar","em-breve"].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 }
+</script>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Usamos medição de visitas (Google Analytics e Pixel da Meta) para melhorar o site. Só gravamos cookies se você aceitar. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn y xs" id="c-ok">Aceitar medição</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
+<script>
+/* MEDIÇÃO. Cole os IDs para ligar; vazio = nada é carregado e nada é medido.
+   GA4_ID: "G-XXXXXXXXXX" (Google Analytics 4). PIXEL_ID: número do Pixel da Meta. */
+(function(){
+const GA4_ID="",PIXEL_ID="";
+if(!GA4_ID&&!PIXEL_ID)return;
+const KEY="em-consent";
+const getC=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const setC=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+let pixelOn=false;
+function loadScript(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.appendChild(s)}
+if(GA4_ID){
+  gtag("consent","default",{analytics_storage:getC()==="yes"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  gtag("js",new Date());gtag("config",GA4_ID,{send_page_view:false,anonymize_ip:true});
+  loadScript("https://www.googletagmanager.com/gtag/js?id="+GA4_ID);
+}
+function loadPixel(){if(!PIXEL_ID||pixelOn)return;pixelOn=true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init",PIXEL_ID);fbq("track","PageView")}
+if(getC()==="yes")loadPixel();
+const box=document.getElementById("consent");
+if(!getC()){box.hidden=false}
+document.getElementById("c-ok").onclick=()=>{setC("yes");box.hidden=true;if(GA4_ID)gtag("consent","update",{analytics_storage:"granted"});loadPixel()};
+document.getElementById("c-no").onclick=()=>{setC("no");box.hidden=true};
+
+const PROD={B108657718Y:["gm-maraba",97],Y109068216K:["receita-auditor",250],W109068264A:["receita-analista",200]};
+const prodOf=h=>{for(const k in PROD)if(h.includes(k))return PROD[k];return["outro",0]};
+const route=()=>(location.hash.slice(1)||"inicio");
+function ev(name,params){params=params||{};
+  if(GA4_ID)gtag("event",name,params);
+  if(pixelOn&&window.fbq){
+    if(name==="checkout_click")fbq("track","InitiateCheckout",{value:params.value,currency:"BRL",content_name:params.produto});
+    else if(name==="ver_produto")fbq("track","ViewContent",{content_name:params.produto});
+    else fbq("trackCustom",name,params)}}
+let last="";
+function pageview(){const h=route();if(h===last)return;last=h;
+  if(GA4_ID)gtag("event","page_view",{page_location:location.origin+location.pathname+"#"+h,page_title:document.title,page_path:"/"+h});
+  if(pixelOn&&window.fbq)fbq("track","PageView");
+  if(/^(receita-|gm-maraba)/.test(h)||["fiscal","policial"].includes(h)){const pr=h==="fiscal"?"receita":h==="policial"?"gm-maraba":h;ev("ver_produto",{produto:pr})}}
+addEventListener("hashchange",()=>setTimeout(pageview,0));pageview();
+
+const utm=(()=>{const q=new URLSearchParams(location.search);const u=q.get("utm_source");try{if(u)sessionStorage.setItem("em-utm",u);return u||sessionStorage.getItem("em-utm")||""}catch(e){return u||""}})();
+function pos(a){if(a.dataset.pos)return a.dataset.pos;
+  if(a.closest("#pop"))return"cupom-popup";if(a.closest("#buybar"))return"barra-fixa";if(a.closest(".box"))return"pagina-produto";
+  if(a.closest(".prod"))return"estante";if(a.closest("#v-policial"))return"area-policial";if(a.closest("#v-fiscal"))return"area-fiscal";return"outro"}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href*='pay.hotmart.com']");
+  if(a){const[prod,val]=prodOf(a.href);const po=pos(a);
+    try{const u=new URL(a.href);u.searchParams.set("src","site_"+(prod==="gm-maraba"?"gm":prod==="receita-auditor"?"aud":prod==="receita-analista"?"ana":"x")+"_"+po);if(utm)u.searchParams.set("sck",utm.slice(0,40));a.href=u.toString()}catch(x){}
+    const cupom=/offDiscount=/.test(a.href);
+    ev("checkout_click",{produto:prod,posicao:po,cupom:cupom?"sim":"nao",value:val});
+    if(cupom)ev("cupom_no_checkout",{produto:prod,posicao:po});
+    return}
+  const d=e.target.closest("[data-ev]");if(d){ev("cta_"+d.dataset.ev,{});return}
+  const c=e.target.closest(".copy");if(c){ev("cupom_copiado",{codigo:c.dataset.code});return}
+  const f=e.target.closest(".ficha");if(f){ev("porta_"+(f.getAttribute("href")||"").slice(1),{});return}
+  if(e.target.closest("#nudge a"))ev("cta_nudge_combo",{})},true);
+})();
 </script>
 </body>
 </html>
