@@ -514,7 +514,7 @@ const ANA=[["PT","Língua Portuguesa",813,87],["IN","Língua Inglesa",249,51],["
 /* cupons: código e percentual decididos pelo Douglas; precisam existir na Hotmart antes de o site ir ao ar */
 /* CUPONS_ATIVOS=false esconde popup, tíquete, preço riscado e parâmetro no checkout até os cupons existirem na Hotmart. Para voltar: true. */
 const CUPONS_ATIVOS=true;
-const CUP={rfb:{code:"EDITAL10",pct:10,label:"nos combos da Receita"},gm:{code:"MARABA30",pct:30,label:"no combo GM Marabá"},pc:{code:"",pct:0,label:""}};
+const CUP={rfb:{code:"EDITAL10",pct:10,label:"nos combos da Receita"},gm:{code:"MARABA30",pct:30,label:"no combo GM Marabá"},pc:{code:"PCTO10",pct:10,label:"no combo PC-TO"}};
 const PCD=[["Informática",3482],["Língua Portuguesa",1044],["Matemática e Raciocínio Lógico",1176],["Contabilidade Geral",1079],["Direitos Humanos",664],["Estatística",970],["História e Geografia do Tocantins",258],["Legislação Especial e Estatuto da PC-TO",743],["Direito Administrativo",2436],["Direito Constitucional",1706],["Direito Penal",1371],["Direito Processual Penal",1325]];
 
 const P={
@@ -529,7 +529,7 @@ const brl=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maxim
 const tot=d=>d.reduce((a,x)=>[a[0]+x[2],a[1]+x[3]],[0,0]);
 const dia=v=>(Math.ceil(v/365*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2});
 const comCupom=(p)=>{const c=CUP[p.cup];return Math.round(p.valor*(100-c.pct))/100};
-const buyUrl=(p,cupom)=>p.buy?p.buy+(cupom&&CUPONS_ATIVOS&&p.cup!=="pc"?(p.buy.includes("?")?"&":"?")+"offDiscount="+CUP[p.cup].code:""):"#";
+const buyUrl=(p,cupom)=>p.buy?p.buy+(cupom&&CUPONS_ATIVOS?(p.buy.includes("?")?"&":"?")+"offDiscount="+CUP[p.cup].code:""):"#";
 /* cards interativos */
 function fcHTML(c,i){
  const ce=c.CE==="1";const opts=ce?["A","B"]:"ABCDE".split("").filter(x=>c[x]);
@@ -620,17 +620,17 @@ if(CUPONS_ATIVOS)$("faq-cupom").hidden=false;
 document.querySelectorAll("#v-fiscal .tabs button").forEach(b=>b.onclick=()=>receita(b.dataset.t));
 /* popup do cupom: uma vez por visitante, por produto */
 let popT;const seen=k=>{try{return localStorage.getItem("em-cupom-"+k)}catch(e){return 1}};const mark=k=>{try{localStorage.setItem("em-cupom-"+k,"1")}catch(e){}};
-function popupFor(k){const p=P[k];if(!p||!p.buy||p.cup==="pc")return;const c=CUP[p.cup];
- $("popk").textContent=(p.cup==="gm"?"Guarda Municipal · Marabá":"Área fiscal · Receita Federal");
- $("poph").innerHTML=p.cup==="gm"?`Combo <span class="hl g">GM Marabá</span>`:`Combos da <span class="hl">Receita</span>`;
+function popupFor(k){const p=P[k];if(!p||!p.buy)return;const c=CUP[p.cup];
+ $("popk").textContent=(p.cup==="gm"?"Guarda Municipal · Marabá":p.cup==="pc"?"Polícia Civil · Tocantins":"Área fiscal · Receita Federal");
+ $("poph").innerHTML=p.cup==="gm"?`Combo <span class="hl g">GM Marabá</span>`:p.cup==="pc"?`Combo <span class="hl">PC-TO</span>`:`Combos da <span class="hl">Receita</span>`;
  $("popp").innerHTML=`Seu cupom de <b>${c.pct}% de desconto</b> ${c.label}. Copie o código ou siga pelo botão: ele já vai preenchido no checkout.`;
- const amostra=CARDS.slice(0,2);$("popstack").innerHTML=p.cup==="gm"?`<div class="mini"><b>Item 06 · Legislação Extravagante</b>Mapa mental da Lei 13.022/2014 e questões comentadas com base legal.</div><div class="mini"><b>Item 01 · Conhecimentos de Marabá</b>Mapa e questões do primeiro item do edital, no mesmo formato.</div>`:amostra.map(x=>`<div class="mini"><b>${x.Fonte}</b>${x.Enunciado.slice(0,110)}…</div>`).join("");
+ const amostra=CARDS.slice(0,2);$("popstack").innerHTML=p.cup==="pc"?`<div class="mini"><b>12 disciplinas do edital</b>Baralhos do Anki na ordem do edital 1/2026, Oficial Investigador.</div><div class="mini"><b>Banca Cebraspe</b>Cards de teoria e de questão em cada disciplina.</div>`:p.cup==="gm"?`<div class="mini"><b>Item 06 · Legislação Extravagante</b>Mapa mental da Lei 13.022/2014 e questões comentadas com base legal.</div><div class="mini"><b>Item 01 · Conhecimentos de Marabá</b>Mapa e questões do primeiro item do edital, no mesmo formato.</div>`:amostra.map(x=>`<div class="mini"><b>${x.Fonte}</b>${x.Enunciado.slice(0,110)}…</div>`).join("");
  $("popticket").innerHTML=ticket(p);$("popgo").href=buyUrl(p,true);
  const pop=$("pop");pop.hidden=false;pop.classList.add("on");mark(p.cup)}
 function closePop(){const pop=$("pop");pop.classList.remove("on");pop.hidden=true}
 $("popx").onclick=closePop;$("poplater").onclick=closePop;$("pop").addEventListener("click",e=>{if(e.target===$("pop"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
-function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||p.cup==="pc"||seen(p.cup))return;popT=setTimeout(()=>popupFor(k),9000)}
+function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||seen(p.cup))return;popT=setTimeout(()=>popupFor(k),9000)}
 /* rotas */
 const views=["inicio","fiscal","policial","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={receita:"fiscal",guarda:"policial"};
 function setBar(pk){const pp=P[pk];$("bbt").textContent=pp.curto;$("bbp").textContent=(pp.pcto?brl(pp.valor)+" · pagamento único":pp.cup==="gm"?(CUPONS_ATIVOS?brl(comCupom(pp))+" com cupom":brl(pp.valor)+" · pagamento único"):brl(pp.valor)+" · 12 meses");const bl=$("bbl");bl.href=buyUrl(pp,true);bl.textContent="Comprar"}
