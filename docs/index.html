@@ -460,7 +460,7 @@ footer{border-top:1px solid var(--rule)}
 <section class="view" id="v-privacidade"><div class="band"><div class="wrap legal">
   <h1>Política de privacidade</h1>
   <p>Este site é uma vitrine. Ele não tem cadastro, formulário nem login, e não pede dado pessoal. No navegador ficam gravadas duas marcações próprias: a de que o aviso de cupom já foi mostrado e a da sua escolha sobre medição.</p>
-  <h2 class="h3">Medição de visitas</h2><p>Para saber quais páginas e botões ajudam quem estuda, usamos o Google Analytics e o Pixel da Meta. Eles só gravam cookies se você clicar em "Aceitar medição". Se recusar, o site funciona igual e nenhum cookie de medição é gravado. Os dados medidos são de uso da página (quais telas, quais botões), sem nome, e-mail ou documento. Você muda a escolha limpando os dados do site no navegador.</p>
+  <h2 class="h3">Medição de visitas</h2><p>Para saber quais páginas e botões ajudam quem estuda, usamos o Google Analytics, o Pixel da Meta e o Pixel do TikTok. Eles só gravam cookies se você clicar em "Aceitar medição". Se recusar, o site funciona igual e nenhum cookie de medição é gravado. Os dados medidos são de uso da página (quais telas, quais botões), sem nome, e-mail ou documento. Você muda a escolha limpando os dados do site no navegador.</p>
   <p>Ao clicar em comprar, o link da Hotmart leva uma etiqueta com a página de origem do clique, para sabermos de onde veio a venda. Ela não identifica você.</p>
   <h2 class="h3">Compras</h2><p>Nome, e-mail, documento e pagamento são informados apenas no checkout da Hotmart e tratados por ela, conforme a política de privacidade da Hotmart. Recebemos só o necessário para liberar o acesso e prestar suporte.</p>
   <h2 class="h3">Seus direitos (LGPD)</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados pelo canal de suporte da sua compra na Hotmart.</p>
@@ -657,18 +657,18 @@ function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
 addEventListener("hashchange",route);route();
 }
 </script>
-<div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Usamos medição de visitas (Google Analytics e Pixel da Meta) para melhorar o site. Só gravamos cookies se você aceitar. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn y xs" id="c-ok">Aceitar medição</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Usamos medição de visitas (Google Analytics, Pixel da Meta e Pixel do TikTok) para melhorar o site. Só gravamos cookies se você aceitar. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn y xs" id="c-ok">Aceitar medição</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
 <script>
 /* MEDIÇÃO. Cole os IDs para ligar; vazio = nada é carregado e nada é medido.
    GA4_ID: "G-XXXXXXXXXX" (Google Analytics 4). PIXEL_ID: número do Pixel da Meta. */
 (function(){
-const GA4_ID="",PIXEL_ID="";
-if(!GA4_ID&&!PIXEL_ID)return;
+const GA4_ID="",PIXEL_ID="",TTQ_ID="DCL8T0JC77UAJ64K58V0";
+if(!GA4_ID&&!PIXEL_ID&&!TTQ_ID)return;
 const KEY="em-consent";
 const getC=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const setC=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-let pixelOn=false;
+let pixelOn=false,ttqOn=false;
 function loadScript(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.appendChild(s)}
 if(GA4_ID){
   gtag("consent","default",{analytics_storage:getC()==="yes"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
@@ -678,10 +678,12 @@ if(GA4_ID){
 function loadPixel(){if(!PIXEL_ID||pixelOn)return;pixelOn=true;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
   fbq("init",PIXEL_ID);fbq("track","PageView")}
-if(getC()==="yes")loadPixel();
+function loadTikTok(){if(!TTQ_ID||ttqOn)return;ttqOn=true;
+  !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TTQ_ID);ttq.page()}(window,document,"ttq")}
+if(getC()==="yes"){loadPixel();loadTikTok()}
 const box=document.getElementById("consent");
 if(!getC()){box.hidden=false}
-document.getElementById("c-ok").onclick=()=>{setC("yes");box.hidden=true;if(GA4_ID)gtag("consent","update",{analytics_storage:"granted"});loadPixel()};
+document.getElementById("c-ok").onclick=()=>{setC("yes");box.hidden=true;if(GA4_ID)gtag("consent","update",{analytics_storage:"granted"});loadPixel();loadTikTok()};
 document.getElementById("c-no").onclick=()=>{setC("no");box.hidden=true};
 
 const PROD={O109122822D:["pmpe-soldado",150],J109088294U:["pcto-oficial",150],B108657718Y:["gm-maraba",97],Y109068216K:["receita-auditor",250],W109068264A:["receita-analista",200]};
@@ -692,11 +694,15 @@ function ev(name,params){params=params||{};
   if(pixelOn&&window.fbq){
     if(name==="checkout_click")fbq("track","InitiateCheckout",{value:params.value,currency:"BRL",content_name:params.produto});
     else if(name==="ver_produto")fbq("track","ViewContent",{content_name:params.produto});
-    else fbq("trackCustom",name,params)}}
+    else fbq("trackCustom",name,params)}
+  if(ttqOn&&window.ttq){
+    if(name==="checkout_click")ttq.track("InitiateCheckout",{value:params.value,currency:"BRL",content_name:params.produto});
+    else if(name==="ver_produto")ttq.track("ViewContent",{content_name:params.produto})}}
 let last="";
 function pageview(){const h=route();if(h===last)return;last=h;
   if(GA4_ID)gtag("event","page_view",{page_location:location.origin+location.pathname+"#"+h,page_title:document.title,page_path:"/"+h});
   if(pixelOn&&window.fbq)fbq("track","PageView");
+  if(ttqOn&&window.ttq&&last!==""&&window.__ttqFirst)ttq.page();window.__ttqFirst=true;
   if(/^(receita-|gm-maraba)/.test(h)||["fiscal","policial"].includes(h)){const pr=h==="fiscal"?"receita":h==="policial"?"gm-maraba":h;ev("ver_produto",{produto:pr})}}
 addEventListener("hashchange",()=>setTimeout(pageview,0));pageview();
 
