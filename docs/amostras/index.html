@@ -89,7 +89,8 @@ ul.am>li.alvo{background:#fff6c4;border:2px solid var(--ink);border-radius:14px;
 .fim p{color:#d6d5cd;max-width:34em}
 .fim .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .fim .btn.alt{color:var(--paper);border-color:var(--paper)}
-.cap{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px;margin:44px 0 0}
+.cap{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px;margin:44px 0 0;scroll-margin-top:84px}
+.cap.av{margin:0 0 34px}
 .cap b{display:block;margin-bottom:4px;font-size:18px}
 .cap form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cap input[type=email],.cap input[type=text]{flex:1 1 220px;min-height:48px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
@@ -154,7 +155,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 <ul class="am"><li id="a-pdf" data-n="Direito Constitucional em PDF"><div class="tx"><b>Direito Constitucional em PDF</b><span>25 cards dos 5 primeiros tópicos, com pergunta, resposta, explicação, mapa e lei. Abre em qualquer aparelho, sem o Anki.</span></div><div class="ac"><a class="bt d" href="files/EditalMapeado_Amostra_Direito_Constitucional.pdf" data-pdf="1">Abrir o PDF<small>51&nbsp;páginas · 913&nbsp;KB</small></a></div></li></ul>
 
 <h2 id="breve">Em preparação</h2>
-<p class="s">Tribunais (Técnico e Analista Judiciário): combos em preparação, ainda sem amostra. Português, Constitucional, Administrativo e Raciocínio Lógico já estão nas disciplinas isoladas acima.</p>
+<p class="s">Banco do Nordeste, Banco do Brasil, TRT, TJ-SP, Caixa e INSS: combos em preparação, ainda sem amostra. Português, Raciocínio Lógico e outras disciplinas em comum já estão nas isoladas acima. <a href="#cap">Deixe seu e-mail</a> e avisamos quando sair.</p>
 
 <h2 id="abrir">Como abrir o arquivo do Anki</h2>
 <p class="s">O arquivo baixado (.apkg) só abre dentro do aplicativo Anki. Veja o caminho no seu aparelho.</p>
@@ -172,8 +173,8 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
   <div class="btns"><a class="btn y" href="../#estante">Ver os combos</a><a class="btn alt" href="../#avulsas">Ver as disciplinas isoladas</a></div>
 </div>
 
-<div class="cap" id="cap"><b>Quer receber novidades sobre concursos?</b>Opcional: deixe seu e-mail para receber avisos de atualização dos baralhos e de novos materiais. As amostras continuam livres, sem cadastro.
-<form id="capf" onsubmit="return capSend(event)"><input type="text" name="nome" placeholder="Seu nome" required autocomplete="name" aria-label="Seu nome"><input type="email" name="email" placeholder="seu@email.com" required autocomplete="email" aria-label="Seu e-mail"><input type="text" name="conc" placeholder="Seu concurso (opcional)" aria-label="Qual concurso você estuda (opcional)"><button type="submit">Quero as novidades</button><label><input type="checkbox" required> Autorizo o Edital Mapeado a usar meu e-mail para enviar novidades sobre concursos e materiais de estudo. Posso pedir para sair da lista quando quiser. <a href="../#privacidade">Política de privacidade</a>.</label></form><div class="ok" role="status">Pronto, anotei seu e-mail.</div></div>
+<div class="cap" id="cap"><b id="capt">Quer receber novidades sobre concursos?</b><span id="capx">Opcional: deixe seu e-mail para receber avisos de atualização dos baralhos e de novos materiais. As amostras continuam livres, sem cadastro.</span>
+<form id="capf" onsubmit="return capSend(event)"><input type="text" name="nome" placeholder="Seu nome" required autocomplete="name" aria-label="Seu nome"><input type="email" name="email" placeholder="seu@email.com" required autocomplete="email" aria-label="Seu e-mail"><input type="text" name="conc" placeholder="Seu concurso (opcional)" aria-label="Qual concurso você estuda (opcional)"><button type="submit" id="capb">Quero as novidades</button><label><input type="checkbox" required> Autorizo o Edital Mapeado a usar meu e-mail para enviar novidades sobre concursos e materiais de estudo. Posso pedir para sair da lista quando quiser. <a href="../#privacidade">Política de privacidade</a>.</label></form><div class="ok" role="status" id="capok">Pronto, anotei seu e-mail.</div></div>
 
 <footer>Amostras são trechos dos materiais pagos. Questões reais trazem banca, órgão e ano; as autorais são marcadas. O Anki é um aplicativo independente, sem vínculo com o Edital Mapeado.
 <nav aria-label="Rodapé"><a href="../">Voltar ao site</a><a href="../#anki">Anki sem baixar</a><a href="../#suporte">Suporte</a><a href="../#privacidade">Privacidade</a></nav></footer>
@@ -194,9 +195,22 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 <script>
 var CAP_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSdHuXoH5jSReJPwe3zkMHqg7RjIKDeEx5furigxvPlQeWs0wA/formResponse";
 function capSend(e){e.preventDefault();var f=document.getElementById('capf'),d=new FormData();
-d.append('entry.798923117',f.nome.value);d.append('entry.1803900687',f.email.value);d.append('entry.41371601',f.conc.value);d.append('entry.340916831','Autorizo');
+d.append('entry.798923117',f.nome.value);d.append('entry.1803900687',f.email.value);d.append('entry.41371601',(f.conc.value+(window.CAP_AVISO?' [avise-me]':'')).trim());d.append('entry.340916831','Autorizo');
 fetch(CAP_ACTION,{method:'POST',mode:'no-cors',body:d}).catch(function(){});
 document.getElementById('cap').classList.add('sent');return false}
+/* Pedido de aviso: o site principal manda para cá com ?c=Concurso#cap (botão "Avise-me" dos combos em preparação).
+   Só vale nome da lista abaixo, que vem do build.py. A caixa sobe para o começo da página, já com o concurso preenchido. */
+(function(){var L=["Banco do Nordeste", "Banco do Brasil", "TRT", "TJ-SP", "Caixa", "INSS", "Tribunais"],m=/[?&]c=([^&#]+)/.exec(location.search||""),c="";
+  try{c=m?decodeURIComponent(m[1].replace(/\+/g," ")):""}catch(e){}
+  if(L.indexOf(c)<0)return;
+  var cap=document.getElementById("cap"),f=document.getElementById("capf"),main=cap.parentNode;
+  window.CAP_AVISO=c;f.conc.value=c;
+  document.getElementById("capt").textContent=c+": avisamos quando o combo sair";
+  document.getElementById("capx").textContent="Deixe seu e-mail e avisamos quando o combo estiver pronto. Enquanto isso, as amostras grátis abaixo mostram como é o card.";
+  document.getElementById("capb").textContent="Avise-me";
+  document.getElementById("capok").textContent="Pronto, anotei seu e-mail. Avisamos quando o combo sair.";
+  cap.classList.add("av");main.insertBefore(cap,main.firstChild);
+})();
 </script>
 <script>
 /* Download sem beco sem saída.
