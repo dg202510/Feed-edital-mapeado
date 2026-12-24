@@ -72,6 +72,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2a
 .consent{position:fixed;left:14px;bottom:14px;z-index:60;max-width:340px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:13.5px;box-shadow:0 14px 30px -18px rgba(22,22,22,.35)}
 .consent p{margin:0 0 10px}.consent .row{display:flex;gap:8px;flex-wrap:wrap}.consent a{text-decoration:underline}
 @media(max-width:860px){.consent{left:10px;right:10px;max-width:none;bottom:78px}}
+.fecha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin:34px auto 0;max-width:none;font-weight:700}.fecha span{max-width:34ch}.fecha.ink{justify-content:flex-start;margin-top:22px}.fecha.ink .direto{margin:0;color:var(--paper)}@media(max-width:560px){.fecha{flex-direction:column;align-items:stretch;text-align:center}.fecha .btn{text-align:center}}
 .direto{display:block;margin-top:10px;font-size:14.5px;text-decoration:underline;text-align:center}
 .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15.5px;color:var(--soft)}
 .proof b{color:var(--ink);font-weight:800}
@@ -503,12 +504,12 @@ body.in-ank .buybar.show{display:none}
     <div class="doors areas">
       <a class="ficha" data-aba="área fiscal" href="#fiscal"><h3>Área fiscal</h3><p>Receita Federal: combo Auditor-Fiscal e combo Analista-Tributário, com todas as disciplinas do edital de cada cargo.</p><span class="go">2 combos disponíveis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="ficha g" data-aba="área policial" href="#policial"><h3>Área policial</h3><p>Polícia Federal (Agente e Escrivão), Polícia Rodoviária Federal, PM de Pernambuco e Polícia Civil do Tocantins em Anki. Guarda Municipal de Marabá em breve.</p><span class="go">4 combos disponíveis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="ficha b" data-aba="tribunais" href="#tribunais"><h3>Tribunais</h3><p>Técnico e Analista Judiciário, em breve. As disciplinas em comum já estão prontas nas isoladas.</p><span class="go">Em breve <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="ficha b" data-aba="tribunais" href="#tribunais"><h3>Tribunais</h3><p>Técnico e Analista Judiciário, em breve. As disciplinas em comum já estão prontas nas isoladas.</p><span class="go">Comece pelas isoladas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="ficha" data-aba="disciplinas isoladas" href="#avulsas"><h3>Disciplinas isoladas</h3><p>Só o que te derruba. 16 disciplinas, uma por vez, para qualquer concurso, com questões reais de várias bancas e 12 meses de acesso.</p><span class="go">Ver as 16 disciplinas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div></div>
 
-  <div class="band tint"><div class="wrap">
+  <div class="band tint" id="estante"><div class="wrap">
     <h2>Combos <span class="hl">por concurso</span></h2>
     <p class="lead soft">Um preço, o edital inteiro do cargo. Pagamento e acesso pela Hotmart.</p>
     <div class="shelf" id="prods"></div>
@@ -534,6 +535,7 @@ body.in-ank .buybar.show{display:none}
     <h3 class="tstit">Escolha o que <span class="hl">testar</span></h3>
     <p class="soft tssub">Cada combo abre com 5 cards de cada disciplina. As isoladas abrem com 8 cards cada.</p>
     <div class="leque teste" id="leque2"></div>
+    <p class="fecha"><span>Já viu o card por dentro. Agora veja o edital inteiro do seu cargo.</span><a class="btn y" href="#inicio" id="irest" data-ev="fecha-card">Ver os combos e os preços</a></p>
   </div></div>
 
   <div class="band tint" id="testar" hidden style="display:none"><div class="wrap">
@@ -555,9 +557,9 @@ body.in-ank .buybar.show{display:none}
       <p class="soft">A data é a provável informada no edital 1/2026 e pode mudar.</p>
     </div>
     <div>
-      <h3>Quantos cards novos por dia para ver o combo Auditor inteiro antes da prova</h3>
-      <div class="meter" id="meter"></div>
-      <p class="soft" style="font-size:15px;margin-top:14px">Conta simples: 18.849 cards divididos pelos dias que faltam. Quanto mais tarde você começa, mais pesado fica cada dia.</p>
+      <h3>O edital da Receita já está em cards, na ordem em que foi publicado</h3>
+      <p class="soft" style="font-size:16px;margin-top:10px">Você abre o Anki, responde a questão e lê o comentário. O conteúdo já vem separado por disciplina, na ordem do edital.</p>
+      <p class="fecha ink"><a class="btn y" href="#receita-auditor" data-ev="fecha-prazo">Começar hoje no combo Auditor-Fiscal</a><a class="direto" href="#receita-analista">Vou de Analista-Tributário</a></p>
     </div>
   </div></div>
 
@@ -609,7 +611,7 @@ body.in-ank .buybar.show{display:none}
   <p class="mono soft" style="font-size:14px;margin-bottom:8px">tribunais · técnico e analista judiciário</p>
   <h1><span class="hl b">Tribunais</span></h1>
   <p class="lead soft">Em breve: combos para Técnico e Analista Judiciário, no mesmo formato dos combos da Receita.</p>
-  <div class="two" style="margin-top:30px"><div><h2>O que já dá para usar</h2><p>Português, Constitucional, Administrativo e Raciocínio Lógico caem em quase todo edital de tribunal. Esses baralhos já existem nas <a href="#avulsas">disciplinas isoladas</a>, com questões reais de várias bancas identificadas por banca, órgão e ano.</p><p>Quando um combo de tribunal sair, quem já tiver uma isolada não perde nada: o Anki reconhece os cards e mantém o histórico.</p></div>
+  <div class="two" style="margin-top:30px"><div><h2>O que já dá para usar</h2><p>Português, Constitucional, Administrativo e Raciocínio Lógico caem em quase todo edital de tribunal. Esses baralhos já existem nas <a href="#avulsas">disciplinas isoladas</a>, com questões reais de várias bancas identificadas por banca, órgão e ano.</p><p>Quando um combo de tribunal sair, quem já tiver uma isolada não perde nada: o Anki reconhece os cards e mantém o histórico.</p><p><a class="btn y" href="#avulsas">Ver as disciplinas isoladas</a></p></div>
   <aside class="box" style="position:static"><h3>Acompanhe</h3><p class="soft" style="font-size:15.5px">Novidades de material e notícias de concurso saem primeiro no Instagram.</p><a class="btn alt" href="https://www.instagram.com/editalmapeado.oficial">@editalmapeado.oficial</a></aside></div>
 </div></div></section>
 
@@ -785,7 +787,7 @@ $("pickgrid").innerHTML=vend.map(k=>{const [o,c]=P[k].titulo.split(": ");return 
  const T2=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="testar-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${n[1]} disciplinas</li>`:""}<li>5 cards de cada</li></ul><span class="go">Testar</span></a>`});
  T2.push(`<a class="lq c${T2.length%3+1}" href="#anki" data-ev="testar-isoladas"><span class="k">isoladas · Anki</span><b>Disciplinas isoladas</b><ul><li>16 disciplinas</li><li>8 cards de cada</li></ul><span class="go">Testar</span></a>`);
  const m2=(T2.length-1)/2;$("leque2").innerHTML=T2.join("");[...$("leque2").children].forEach((e,i)=>{e.style.setProperty("--d",i-m2);e.style.setProperty("--a",Math.abs(i-m2));if(i!==m2)e.classList.add(i<m2?"L":"R")});
- $("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
+ $("irest").addEventListener("click",e=>{e.preventDefault();const r=$("estante").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});$("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
 $("menu-conc").innerHTML=vend.map(k=>`<a href="#${k}"><span>${P[k].titulo}</span><span class="num">${brl(P[k].valor)}</span></a>`).join("");
 const menu=$("menu"),mb=$("mb");
 function menuSet(on,foco){menu.classList.toggle("on",on);mb.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)$("menu-x").focus();else if(foco)mb.focus()}
@@ -811,22 +813,19 @@ function insideDraw(){const D=window.EMDEMOS&&window.EMDEMOS["iso-04"];if(!D||in
 /* contagem até a prova */
 const hoje=new Date(),h0=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()),prova=new Date(2027,2,21);
 const dd=Math.max(0,Math.round((prova-h0)/864e5));$("dias").textContent=dd;
-const cen=[["Começando hoje",dd],["Daqui a 15 dias",dd-15],["Daqui a 30 dias",dd-30],["Daqui a 45 dias",dd-45]].filter(x=>x[1]>0);
-const vals=cen.map(x=>Math.ceil(18849/x[1])),mx=Math.max(...vals);
-$("meter").innerHTML=cen.map((x,k)=>`<div class="row"><span>${x[0]}</span><span class="track"><i style="width:${(vals[k]/mx*100).toFixed(1)}%"></i></span><span class="v num">${vals[k]}/dia</span></div>`).join("");
 /* estante de combos */
 function card(k){const p=P[k];let li;const c=CUP[p.cup]||null;
- if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Acesso","12 meses"]]}
- else if(p.pcto)li=[["Cards","16.254"],["Disciplinas do edital","12"],["Formato","Anki (.apkg)"],["Banca","Cebraspe"]];
- else if(p.prf)li=[["Cards","13.973"],["Disciplinas do programa","15"],["Formato","Anki (.apkg)"],["Banca","Cebraspe"]];
- else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Formato","Anki (.apkg)"],["Banca","Cebraspe"]];
- else if(p.pmpe)li=[["Cards","7.149"],["Disciplinas do edital","6"],["Formato","Anki (.apkg)"],["Banca","Instituto AOCP"]];
+ if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Formato","Anki (.apkg)"]]}
+ else if(p.pcto)li=[["Cards","16.254"],["Disciplinas do edital","12"],["Questões reais","6.016"],["Formato","Anki (.apkg)"]];
+ else if(p.prf)li=[["Cards","13.973"],["Disciplinas do programa","15"],["Questões reais","4.066"],["Formato","Anki (.apkg)"]];
+ else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.326"],["Formato","Anki (.apkg)"]];
+ else if(p.pmpe)li=[["Cards","7.149"],["Disciplinas do edital","6"],["Questões reais","2.539"],["Formato","Anki (.apkg)"]];
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
  const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf;const pv=c?comCupom(p):p.valor;
  const preco=gm?`<s>${brl(p.valor)}</s>${brl(pv)}`:brl(p.valor);
  const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:(p.pcto?"à vista ou em até 3x (com juros)":(p.pmpe||p.pf||p.prf)?"à vista ou parcelado (com juros)":"pagamento único"));
  return `<article class="prod ${p.star?"star":""}"><span class="flag ${p.cup==="gm"||pcx?"g":""}">${p.cup==="gm"||pcx?(gm?c.pct+"% de desconto":(pcx?"Combo completo em Anki":"Combo completo em PDF")):"Completo: todas as disciplinas do cargo"}</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b class="num">${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco num">${preco}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a>${p.buy?`<a class="direto" href="${buyUrl(p,true)}">Ir direto ao checkout</a>`:""}${CUPONS_ATIVOS&&c?`<div class="cup">cupom <code>${c.code}</code> ${c.pct}% ${p.cup==="gm"?"no checkout":"de desconto"}</div>`:""}</div></article>`}
-$("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Tribunais, Bancária e outras carreiras</h3><p>Novos combos no mesmo formato, item por item do edital. Acompanhe pelo Instagram.</p></article>`;
+$("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Tribunais, Bancária e outras carreiras</h3><p>Novos combos no mesmo formato, item por item do edital. As disciplinas em comum já estão prontas.</p><div class="pr"><a class="btn alt" href="#avulsas">Começar pelas isoladas</a></div></article>`;
 /* isoladas */
 const AREA={fiscal:"Fiscal",policial:"Policial",tribunais:"Tribunais"};
 function avHTML(filtro){
