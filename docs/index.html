@@ -376,6 +376,10 @@ dialog.amp::backdrop{background:rgba(22,22,22,.62)}
 .ankbot button.show{max-width:320px;background:var(--y);font-size:17px}
 .ankbot button:active{transform:scale(.98)}
 #ank-home .ank,#ank-home .ankend{margin-top:0;max-width:none}
+#ankw{max-width:760px}#ank-home #ankw{max-width:none}
+#ankchips{margin:0 0 12px}#ankchips button{min-height:36px;padding:0 12px;font-size:14px}
+.ankslot{margin:0 0 44px}.ankslot h2{margin:0 0 6px}.ankslot>p{margin:0 0 16px;max-width:760px}.ankslot .ank,.ankslot .ankend,#ank-page .ank,#ank-page .ankend{margin-top:0}#ank-page{margin-top:24px}
+.av .pr{display:grid;gap:8px}
 #ank-home #ankf{height:460px}
 body.in-ank .buybar.show{display:none}
 @media(max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1{order:1}.hero .lead{order:2}.hero .demo{order:3;margin:22px 0 6px}.hero>div:first-child>*{order:4}.hero>div:first-child>h1{order:1}.hero>div:first-child>.lead{order:2;margin-bottom:0}}
@@ -418,8 +422,7 @@ body.in-ank .buybar.show{display:none}
   <p class="grp">antes de comprar</p>
   <a href="#avulsas">Disciplinas isoladas<span class="num">16 disciplinas</span></a>
   <a href="amostras/">Amostras grátis</a>
-  <a href="#anki">Use o Anki sem baixar<span class="num">8 cards</span></a>
-  <a href="#testar">Teste 7 cards reais</a>
+  <a href="#anki">Use o Anki sem baixar<span class="num">16 disciplinas</span></a>
   <a class="lite" href="#como-funciona">Como funciona</a>
   <a class="lite" href="#suporte">Suporte</a>
 </div>
@@ -436,15 +439,17 @@ body.in-ank .buybar.show{display:none}
       <div class="proof"><span><b class="num">18.849</b> cards no combo Auditor</span><span><b class="num">5.688</b> questões reais</span><span><b>16.254</b> cards no combo PC-TO</span><span><b>7 dias</b> de garantia</span></div>
     </div>
     <div class="demo"><p class="pick">Este é o card que você recebe. Responda agora, sem baixar nada:</p>
-      <div id="ank-home">
+      <div id="ank-home"><div id="ankw">
+  <div class="ankhead" id="ankhead" hidden></div>
+  <div class="chips" id="ankchips" hidden></div>
   <div class="ank" id="ank">
     <div class="ankbar"><span class="mono" id="ankpos">Carregando</span><span class="ankprog" aria-hidden="true"><i id="ankfill"></i></span><button type="button" id="ankre">Recomeçar</button></div>
-    <iframe id="ankf" title="Card de Direito Constitucional no formato do Anki"></iframe>
+    <iframe id="ankf" title="Card no formato do Anki"></iframe>
     <div class="ankbot" id="ankbot"></div>
   </div>
   <div class="ankend" id="ankend" hidden></div>
-      </div>
-      <p class="hint">Questão real de Direito Constitucional, no mesmo formato do baralho. São 8 nesta demonstração. <a href="#anki" style="text-decoration:underline">Abrir em página inteira</a></p>
+      </div></div>
+      <p class="hint">Questão real de Direito Constitucional, no mesmo formato do baralho. <a href="#anki" style="text-decoration:underline">Teste as outras 15 disciplinas</a></p>
       <div hidden><div class="chips" id="hero-chips"></div><div id="hero-card"></div></div></div>
   </div></div>
 
@@ -484,7 +489,7 @@ body.in-ank .buybar.show{display:none}
     <div class="inside" id="inside"></div>
   </div></div>
 
-  <div class="band tint" id="testar"><div class="wrap">
+  <div class="band tint" id="testar" hidden style="display:none"><div class="wrap">
     <div class="carhead">
       <div><h2>Teste 7 cards <span class="hl">reais</span> do combo</h2><p class="soft" style="margin:0">Clique na alternativa. Errou? Abra "Ver a lei e o esquema" e veja como o card ensina.</p></div>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score" id="score">Você: <b>0</b> de 0</div>
@@ -562,11 +567,11 @@ body.in-ank .buybar.show{display:none}
 </div></div></section>
 
 <section class="view" id="v-anki"><div class="band"><div class="wrap">
-  <p class="mono soft" style="font-size:14px;margin-bottom:8px">demonstração · Direito Constitucional · 8 cards reais</p>
+  <p class="mono soft" style="font-size:14px;margin-bottom:8px">demonstração · 16 disciplinas · cards reais do baralho</p>
   <h1>Use o <span class="hl">Anki</span> sem precisar baixar</h1>
-  <p class="lead soft" style="max-width:760px">Este é o nosso card, igual ao que abre no aplicativo. Responda, veja a explicação e marque como foi. Não precisa instalar nada.</p>
+  <p class="lead soft" style="max-width:760px">Este é o nosso card, igual ao que abre no aplicativo. Escolha a disciplina, responda, veja a explicação e marque como foi. Não precisa instalar nada.</p>
   <div id="ank-page"></div>
-  <p class="soft" style="font-size:15px;max-width:760px;margin-top:22px">Demonstração no navegador com 8 questões reais do baralho de Direito Constitucional. O baralho completo roda no aplicativo Anki, que guarda o seu progresso e agenda cada revisão. Atalhos no computador: espaço mostra a resposta, 1 a 4 dão a nota.</p>
+  <p class="soft" style="font-size:15px;max-width:760px;margin-top:22px">Demonstração no navegador com 8 questões reais de cada disciplina, tiradas do próprio baralho. O baralho completo roda no aplicativo Anki, que guarda o seu progresso e agenda cada revisão. Atalhos no computador: espaço mostra a resposta, 1 a 4 dão a nota.</p>
 </div></div></section>
 <section class="view" id="v-avulsas"><div class="band"><div class="wrap">
   <p class="mono soft" style="font-size:14px;margin-bottom:8px">disciplinas isoladas · Anki · para qualquer concurso</p>
@@ -763,7 +768,7 @@ $("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soo
 const AREA={fiscal:"Fiscal",policial:"Policial",tribunais:"Tribunais"};
 function avHTML(filtro){
  const lista=AVULSAS.filter(a=>filtro==="all"||a[3].includes(filtro));
- return lista.map(a=>`<article class="av"><img class="capa" src="img/capas/${a[4]}" alt="Capa da disciplina ${a[0]}" loading="lazy" width="640" height="640"><h3>${a[0]}</h3><div class="st num">${fmt(a[1])} cards · ${fmt(a[2])} questões reais</div><div class="cargos">${a[3].map(c=>`<span>${AREA[c]}</span>`).join("")}</div><div class="pr"><a class="btn y" href="${a[5]}" target="_blank" rel="noopener">Comprar disciplina</a></div></article>`).join("")}
+ return lista.map(a=>`<article class="av"><img class="capa" src="img/capas/${a[4]}" alt="Capa da disciplina ${a[0]}" loading="lazy" width="640" height="640"><h3>${a[0]}</h3><div class="st num">${fmt(a[1])} cards · ${fmt(a[2])} questões reais</div><div class="cargos">${a[3].map(c=>`<span>${AREA[c]}</span>`).join("")}</div><div class="pr"><a class="btn alt" href="#anki" data-ank="iso-${a[4].slice(0,2)}">Testar 8 cards agora</a><a class="btn y" href="${a[5]}" target="_blank" rel="noopener">Comprar disciplina</a></div></article>`).join("")}
 function montaAv(gid,nid){const g=$(gid);const n=$(nid);const render=f=>{g.innerHTML=avHTML(f);n.textContent="O pagamento é feito na Hotmart. Acesso imediato por 12 meses."};
  render("all");g.closest(".wrap").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{g.closest(".wrap").querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.f)})}
 montaAv("avgrid2","avnote2");
@@ -779,11 +784,13 @@ function discList(p){const m=Math.max(...p.disc.map(x=>x[2]));
  return `<ol class="disc">${p.disc.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[1]}</span><span class="n">${fmt(d[2])}</span><span class="bar"><i style="width:${(d[2]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>${fmt(d[3])} questões reais</small></li>`).join("")}</ol>`}
 function ankiBox(p){const c=CUP[p.cup];return `<aside class="box"><div class="preco num">${brl(p.valor)}</div><p class="soft" style="margin:6px 0 16px">à vista ou em até 3x no cartão (com juros) · 12 meses de acesso · R$ ${dia(p.valor)} por dia · garantia de 7 dias</p>${CUPONS_ATIVOS?ticket(p)+`<p class="soft" style="margin:10px 0 14px;font-size:14px">Com o cupom: <b class="num" style="color:var(--ink)">${brl(comCupom(p))}</b>. O botão abaixo já leva o código para o checkout.</p>`:""}<ul><li>Um baralho do Anki com um subbaralho por disciplina, na ordem do edital</li><li>${p.p1?`Parte 1 (disciplinas ${p.p1}) liberada na compra e Parte 2 (disciplinas ${p.p2}) no 8º dia`:"Arquivo liberado logo após a compra"}</li><li>Atualizações durante os 12 meses, sem perder o progresso</li><li>Guia em PDF e vídeo para instalar e importar</li><li>Computador e celular</li></ul>${buy(p,CUPONS_ATIVOS?"Comprar com "+c.pct+"% de desconto":"Comprar na Hotmart")}</aside>`}
 function ankiPane(k){const p=P[k];const[t,r]=tot(p.disc);
- return `<div class="figs" style="margin:0 0 40px"><div><strong class="num">${fmt(t)}</strong><span class="soft">cards</span></div><div><strong class="num">${fmt(r)}</strong><span class="soft">questões reais com banca, órgão e ano</span></div><div><strong>${p.disc.length}</strong><span class="soft">disciplinas do edital</span></div><div><strong class="num">${dd}</strong><span class="soft">dias até a prova prevista</span></div></div>
+ return demoSlot(k)+`<div class="figs" style="margin:0 0 40px"><div><strong class="num">${fmt(t)}</strong><span class="soft">cards</span></div><div><strong class="num">${fmt(r)}</strong><span class="soft">questões reais com banca, órgão e ano</span></div><div><strong>${p.disc.length}</strong><span class="soft">disciplinas do edital</span></div><div><strong class="num">${dd}</strong><span class="soft">dias até a prova prevista</span></div></div>
  <div class="two"><div><h2>As ${p.disc.length} disciplinas, <span class="hl">todas</span></h2><p class="soft" style="margin:0 0 14px">Na ordem do edital. Cada linha mostra os cards e as questões reais daquela disciplina. Precisa de uma só? Veja as <a href="#avulsas">disciplinas isoladas</a>.</p>${discList(p)}
   <p class="soft" style="margin-top:14px;font-size:15px">Cada disciplina vem dividida pelos tópicos do edital, com cards de teoria e de questões lado a lado.</p>
-  <p style="margin-top:20px"><a class="btn alt sm" href="#testar">Testar cards reais antes</a></p></div>${ankiBox(p)}</div>`}
-function produto(k){const p=P[k];let h=`<div class="mono soft" style="font-size:14px;margin-bottom:8px">${p.cod}</div><h1>${p.titulo}</h1><p class="lead soft">${p.sub}</p>`;
+  <p style="margin-top:20px"><a class="btn alt sm" href="#anki">Testar cards reais antes</a></p></div>${ankiBox(p)}</div>`}
+const DEMOK=["receita-auditor","receita-analista","pmpe-soldado","pf-agente-escrivao","pcto-oficial"];
+function demoSlot(k){return DEMOK.includes(k)?`<div class="ankslot" data-k="${k}"><h2>Experimente o combo <span class="hl">por dentro</span></h2><p class="soft">Escolha a disciplina e responda 5 cards do próprio baralho, do jeito que eles abrem no Anki. Sem baixar nada.</p><div class="ankhere"></div></div>`:""}
+function produto(k){ankPark();const p=P[k];let h=`<div class="mono soft" style="font-size:14px;margin-bottom:8px">${p.cod}</div><h1>${p.titulo}</h1><p class="lead soft">${p.sub}</p>`;if(!p.disc)h+=demoSlot(k);
  if(p.pcto){const m=Math.max(...PCD.map(x=>x[1]));h+=`<div class="figs" style="margin:0 0 40px"><div><strong class="num">16.254</strong><span class="soft">cards</span></div><div><strong>12</strong><span class="soft">disciplinas do edital</span></div><div><strong>Cebraspe</strong><span class="soft">banca do edital 1/2026</span></div></div>
  <div class="two"><div><h2>As 12 disciplinas, <span class="hl g">todas</span></h2><p class="soft" style="margin:0 0 14px">Na ordem do edital da Polícia Civil do Tocantins, cargo Oficial Investigador. Cada disciplina vem dividida pelos tópicos do edital, com cards de teoria e de questões lado a lado.</p><ol class="disc">${PCD.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[0]}</span><span class="n">${fmt(d[1])}</span><span class="bar"><i style="width:${(d[1]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>cards</small></li>`).join("")}</ol>
  <p class="soft" style="margin-top:14px;font-size:15px">Prova objetiva de 80 questões de múltipla escolha, com 5 alternativas, conforme o edital 1/2026 (Cebraspe).</p></div>
@@ -792,7 +799,7 @@ function produto(k){const p=P[k];let h=`<div class="mono soft" style="font-size:
  <div style="margin:0 0 34px;border:1.5px solid var(--line,#e5e5df);border-radius:14px;padding:16px 20px;background:#fff"><b>Material pré-edital.</b> O edital novo da Polícia Federal ainda não saiu. O combo segue o programa do Edital 1/2025 (Cebraspe), que pode mudar quando o próximo edital for publicado. Quem compra agora recebe as atualizações sem custo.</div>
  <div class="two"><div><h2>As 12 disciplinas, <span class="hl g">todas</span></h2><p class="soft" style="margin:0 0 14px">Na ordem do programa, para os cargos de Agente e de Escrivão. Contabilidade Geral cai para Agente e Arquivologia para Escrivão; as outras dez são comuns aos dois. Cada disciplina vem dividida pelos tópicos do programa, com cards de teoria e de questões lado a lado.</p><ol class="disc">${PFD.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[0]}</span><span class="n">${fmt(d[1])}</span><span class="bar"><i style="width:${(d[1]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>cards</small></li>`).join("")}</ol>
  <p class="soft" style="margin-top:14px;font-size:15px">Legislação Especial e Arquivologia são as disciplinas com mais cards autorais: onde não havia questão real do tópico, o card é nosso e diz que é.</p>
- <p style="margin-top:20px"><a class="btn alt sm" href="#testar">Testar cards reais antes</a></p></div>
+ <p style="margin-top:20px"><a class="btn alt sm" href="#anki">Testar cards reais antes</a></p></div>
  <aside class="box"><div class="preco num">${brl(p.valor)}</div><p class="soft" style="margin:6px 0 16px">à vista ou parcelado no cartão (com juros) · garantia de 7 dias</p><ul><li>Dois arquivos do Anki (.apkg): Parte 1 com as disciplinas 01 a 06 e Parte 2 com as 07 a 12</li><li>Os dois liberados na compra, na área de membros</li><li>Guia "Comece aqui" em PDF: instalar o Anki, importar e montar a rotina</li><li>Atualizações sem custo quando o edital novo sair</li><li>Importa no Anki do computador, Android e iPhone</li></ul>${buy(p,"Comprar na Hotmart")}</aside></div>`}
  else if(p.pmpe){const m=Math.max(...PMD.map(x=>x[1]));h+=`<div class="figs" style="margin:0 0 40px"><div><strong class="num">7.149</strong><span class="soft">cards</span></div><div><strong>6</strong><span class="soft">disciplinas da prova objetiva</span></div><div><strong>AOCP</strong><span class="soft">banca do edital 001/2026</span></div></div>
  <div class="two"><div><h2>As 6 disciplinas, <span class="hl g">todas</span></h2><p class="soft" style="margin:0 0 14px">Na ordem do edital 001/2026 da Polícia Militar de Pernambuco, cargo Soldado. Cada disciplina vem dividida pelos tópicos do edital, com cards de teoria e de questões lado a lado.</p><ol class="disc">${PMD.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[0]}</span><span class="n">${fmt(d[1])}</span><span class="bar"><i style="width:${(d[1]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>cards</small></li>`).join("")}</ol>
@@ -805,7 +812,7 @@ function produto(k){const p=P[k];let h=`<div class="mono soft" style="font-size:
  <aside class="box"><div class="preco num">${CUPONS_ATIVOS?`<s>${brl(p.valor)}</s>${brl(comCupom(p))}`:brl(p.valor)}</div><p class="soft" style="margin:6px 0 16px">${CUPONS_ATIVOS?`com o cupom de ${c.pct}% · `:""}pagamento único · PDF para celular e impressão · atualização sem custo até a prova · garantia de 7 dias</p>${CUPONS_ATIVOS?ticket(p):""}<ul style="margin-top:16px"><li>70 PDFs, um por item do edital</li><li>Liberação imediata na área de membros</li><li>Atualizações até a prova, sem custo</li></ul>${buy(p,CUPONS_ATIVOS?"Comprar com "+c.pct+"% de desconto":"Comprar na Hotmart")}</aside></div>`}
  $("produto").innerHTML=h}
 /* página Receita com abas */
-function receita(tab){document.querySelectorAll("#v-fiscal .tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));$("pane-receita").innerHTML=`<div class="pane on">${ankiPane(tab)}</div>`;setBar(tab)}
+function receita(tab){ankPark();document.querySelectorAll("#v-fiscal .tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));$("pane-receita").innerHTML=`<div class="pane on">${ankiPane(tab)}</div>`;setBar(tab);if(typeof ankMaybe==="function"&&$("v-fiscal").classList.contains("on"))ankMaybe()}
 if(CUPONS_ATIVOS)$("faq-cupom").hidden=false;
 document.querySelectorAll("#v-fiscal .tabs button").forEach(b=>b.onclick=()=>receita(b.dataset.t));
 /* popup do cupom: uma vez por visitante, por produto */
@@ -820,9 +827,9 @@ function popupFor(k){const p=P[k];if(!p||!p.buy||!p.cup)return;const c=CUP[p.cup
 function closePop(){const pop=$("pop");pop.classList.remove("on");pop.hidden=true}
 $("popx").onclick=closePop;$("poplater").onclick=closePop;$("pop").addEventListener("click",e=>{if(e.target===$("pop"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
-function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||!p.cup||seen(p.cup))return;popT=setTimeout(()=>popupFor(k),9000)}
+function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||!p.cup||seen(p.cup))return;const go=()=>{if(document.body.classList.contains("in-ank")){popT=setTimeout(go,9000);return}popupFor(k)};popT=setTimeout(go,9000)}
 /* rotas */
-const views=["inicio","anki","fiscal","policial","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki"};
+const views=["inicio","anki","fiscal","policial","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki",testar:"anki"};
 function setBar(pk){const pp=P[pk];$("bbt").textContent=pp.curto;$("bbp").textContent=((pp.pcto||pp.pmpe)?brl(pp.valor)+" · pagamento único":pp.cup==="gm"?(CUPONS_ATIVOS?brl(comCupom(pp))+" com cupom":brl(pp.valor)+" · pagamento único"):brl(pp.valor)+" · 12 meses");const bl=$("bbl");bl.href=buyUrl(pp,!!pp.cup);bl.textContent="Comprar"}
 function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
  if(P[h]){produto(h);v="produto"}else if(!views.includes(h))v="inicio";
@@ -833,19 +840,25 @@ function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
  $("buybar").classList.toggle("show",["inicio","produto","fiscal","policial"].includes(v));
  if(P[h])setBar(h);else if(v==="policial")setBar("pcto-oficial");else if(v!=="fiscal"){const bl=$("bbl");$("bbt").textContent="Combo Auditor";$("bbp").textContent="R$ 250 · 12 meses";bl.href="#fiscal";bl.textContent="Quero o meu"}
  if(P[h])armPop(h);else if(v==="fiscal")armPop("receita-auditor");else if(v==="policial")armPop("pcto-oficial");else clearTimeout(popT);
- if(["testar","em-breve"].includes(h))$(h).scrollIntoView();else window.scrollTo(0,0)}
-/* Anki sem baixar: usa o modelo e o estilo reais do baralho (demo/anki-dc.js) dentro de um iframe */
-const ANK={i:0,q:[],side:"q",log:{},n:0,ok:false};
+ if(typeof ankMaybe==="function")ankMaybe();
+ if(h==="em-breve")$(h).scrollIntoView();else window.scrollTo(0,0)}
+/* Anki sem baixar: usa o modelo e o estilo reais do baralho (demo/<chave>.js) dentro de um iframe.
+   Chaves: iso-NN (uma disciplina isolada, 8 cards) e a chave do combo em P (5 cards por disciplina). */
+const ANK={i:0,q:[],side:"q",log:{},n:0,ok:false,key:"",g:0,ctx:"",iso:"iso-04",load:{}};
+window.ANK=ANK;
 const ANKB=[["De novo","<1 min"],["Difícil","<10 min"],["Bom","1 dia"],["Fácil","4 dias"]];
+const ankPark=()=>{const w=$("ankw");if(w&&w.parentNode!==$("ank-home"))$("ank-home").append(w)};
+const ankIso=k=>AVULSAS.find(a=>a[4].slice(0,2)===k.slice(4));
 function ankTpl(t,c,front){let o=t.replace(/\{\{FrontSide\}\}/g,()=>front||""),a;const has=k=>(c[k]||"").trim();
  do{a=o;o=o.replace(/\{\{#(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?b:"").replace(/\{\{\^(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?"":b)}while(o!==a);
  return o.replace(/\{\{(\w+)\}\}/g,(m,k)=>c[k]||"")}
-function ankDraw(){const D=window.EMDEMO,c=D.cards[ANK.q[ANK.i]],f=$("ankf");
- const front=ankTpl(D.q,c),body=ANK.side==="q"?front:ankTpl(D.a,c,front);
+const ankG=()=>window.EMDEMOS[ANK.key].groups[ANK.g];
+function ankDraw(){const D=window.EMDEMOS[ANK.key],c=ankG().cards[ANK.q[ANK.i]],T=D.tpls[c._t],f=$("ankf");
+ const front=ankTpl(T.q,c),body=ANK.side==="q"?front:ankTpl(T.a,c,front);
  f.onload=()=>{const d=f.contentDocument;if(!d||!d.body)return;const fit=()=>{f.style.height=Math.max(260,Math.ceil(d.body.getBoundingClientRect().height))+"px"};fit();
   if(window.ResizeObserver)new ResizeObserver(fit).observe(d.body);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
   d.addEventListener("keydown",ankKey)};
- f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${document.baseURI}"><style>${D.css}html,body{margin:0}.card{min-height:0}</style></head><body class="card">${body}</body></html>`;
+ f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${document.baseURI}"><style>${T.css}html,body{margin:0}.card{min-height:0}</style></head><body class="card">${body}</body></html>`;
  const feitos=Object.keys(ANK.log).length;$("ankpos").textContent="Card "+Math.min(feitos+1,ANK.n)+" de "+ANK.n;$("ankfill").style.width=(100*feitos/ANK.n)+"%";
  $("ankbot").innerHTML=ANK.side==="q"?`<button type="button" class="show" data-a="show">Mostrar resposta</button>`:ANKB.map((b,k)=>`<button type="button" data-a="${k}"><small>${b[1]}</small>${b[0]}</button>`).join("")}
 function ankAct(a){if(!ANK.ok||$("ank").hidden)return;
@@ -855,22 +868,47 @@ function ankAct(a){if(!ANK.ok||$("ank").hidden)return;
  ANK.i++;ANK.side="q";
  if(ANK.i>=ANK.q.length)return ankEnd();
  ankDraw();const r=$("ank").getBoundingClientRect();if(r.top<0)scrollTo(0,scrollY+r.top-76)}
-function ankEnd(){const ct=[0,0,0,0];Object.values(ANK.log).forEach(v=>ct[v]++);const rep=ANK.q.length-ANK.n;
+/* lista de disciplinas do contexto atual: [chave, grupo, nome] */
+function ankList(){if(ANK.ctx==="iso")return AVULSAS.map(a=>["iso-"+a[4].slice(0,2),0,a[0]]);
+ if(P[ANK.ctx]){const D=window.EMDEMOS&&window.EMDEMOS[ANK.ctx];return D?D.groups.map((g,i)=>[ANK.ctx,i,g.nome]):[]}return []}
+function ankChips(){const L=ankList(),c=$("ankchips");c.hidden=L.length<2;
+ c.innerHTML=L.map(x=>`<button type="button" data-k="${x[0]}" data-g="${x[1]}" aria-pressed="${x[0]===ANK.key&&x[1]===ANK.g}">${x[2]}</button>`).join("");
+ const on=c.querySelector("[aria-pressed=true]");if(on&&c.scrollWidth>c.clientWidth)c.scrollLeft=on.offsetLeft-c.offsetLeft-16}
+function ankEnd(){const ct=[0,0,0,0];Object.values(ANK.log).forEach(v=>ct[v]++);const rep=ANK.q.length-ANK.n,G=ankG();
+ const L=ankList(),at=L.findIndex(x=>x[0]===ANK.key&&x[1]===ANK.g),nx=L.length>1?L[(at+1)%L.length]:null;
+ const iso=ANK.key.startsWith("iso-")?ankIso(ANK.key):null,pp=P[ANK.key];
+ const tem=iso?`O baralho completo de ${iso[0]} tem <b>${fmt(iso[1])} cards</b>, neste mesmo formato.`:`No combo, ${G.nome} tem <b>${fmt(G.n)} cards</b>, neste mesmo formato.`;
+ let b=nx?`<button type="button" class="btn y" data-k="${nx[0]}" data-g="${nx[1]}" id="anknx">Testar ${nx[2]}</button>`:"";
+ if(pp)b+=`<a class="btn" href="${buyUrl(pp,true)}" data-ev="anki-fim-comprar">Comprar o ${pp.curto.replace("Combo","combo")}</a>`;
+ else if(ANK.ctx==="iso"&&iso)b+=`<a class="btn" href="${iso[5]}" target="_blank" rel="noopener" data-ev="anki-fim-comprar-isolada">Comprar esta disciplina</a><a class="btn alt" href="#fiscal" data-ev="anki-fim-combos">Ver os combos</a>`;
+ else b=`<a class="btn y" href="#anki" data-ev="anki-fim-mais">Testar outras disciplinas</a><a class="btn" href="#fiscal" data-ev="anki-fim-combos">Ver os combos</a><a class="btn alt" href="#avulsas" data-ev="anki-fim-isoladas">Disciplinas isoladas</a>`;
  $("ank").hidden=true;const e=$("ankend");e.hidden=false;
  e.innerHTML=`<h2>Você revisou os ${ANK.n} cards</h2><p class="soft" style="margin:0">No aplicativo, o Anki guardaria as suas notas e traria cada card de volta assim:</p>
  <ul><li><span>Fácil, voltam em 4 dias</span><b>${ct[3]}</b></li><li><span>Bom, voltam em 1 dia</span><b>${ct[2]}</b></li><li><span>Difícil, voltam em menos de 10 minutos</span><b>${ct[1]}</b></li><li><span>Vezes que você pediu "De novo"</span><b>${rep}</b></li></ul>
- <p style="margin:0 0 16px">O baralho completo de Direito Constitucional tem <b>1.706 cards</b>, neste mesmo formato.</p>
- <div class="btns"><a class="btn y" href="#avulsas" data-ev="anki-fim-isoladas">Ver as disciplinas isoladas</a><a class="btn" href="#fiscal" data-ev="anki-fim-combos">Ver os combos</a><a class="btn alt" href="amostras/" data-ev="anki-fim-amostras">Baixar amostra grátis</a><button type="button" class="btn alt" id="ankre2">Fazer de novo</button></div>`}
-function ankStart(){const go=()=>{const D=window.EMDEMO;ANK.n=D.cards.length;ANK.q=D.cards.map((c,i)=>i);ANK.i=0;ANK.side="q";ANK.log={};ANK.ok=true;$("ank").hidden=false;$("ankend").hidden=true;ankDraw()};
- if(window.EMDEMO)return go();if(ANK.loading)return;ANK.loading=true;
- const s=document.createElement("script");s.src="demo/anki-dc.js";s.onload=go;s.onerror=()=>{ANK.loading=false;$("ankpos").textContent="Não carregou. Atualize a página."};document.head.appendChild(s)}
+ <p style="margin:0 0 16px">${tem}</p>
+ <div class="btns">${b}<button type="button" class="btn alt" id="ankre2">Fazer de novo</button></div>`}
+function ankStart(key,g){key=key||ANK.key;g=g||0;ANK.want=key+"/"+g;
+ const go=()=>{if(ANK.want!==key+"/"+g)return;ANK.key=key;ANK.g=g;if(key.startsWith("iso-"))ANK.iso=key;const C=ankG().cards;ANK.n=C.length;ANK.q=C.map((c,i)=>i);ANK.i=0;ANK.side="q";ANK.log={};ANK.ok=true;$("ank").hidden=false;$("ankend").hidden=true;ankChips();ankDraw()};
+ if(window.EMDEMOS&&window.EMDEMOS[key])return go();
+ $("ankpos").textContent="Carregando";if(ANK.load[key]){ANK.load[key].push(go);return}ANK.load[key]=[go];
+ const s=document.createElement("script");s.src="demo/"+key+".js";s.onload=()=>{const q=ANK.load[key];q.forEach(f=>f())};s.onerror=()=>{delete ANK.load[key];$("ankpos").textContent="Não carregou. Atualize a página."};document.head.appendChild(s)}
 function ankKey(e){if((location.hash.slice(1)||"")!=="anki"&&alias[location.hash.slice(1)]!=="anki")return;if(e.target&&/^(INPUT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;
  if(e.key===" "||e.key==="Enter"){if(ANK.side==="q"){e.preventDefault();ankAct("show")}}else if(/^[1-4]$/.test(e.key)&&ANK.side==="a")ankAct(+e.key-1)}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ankbot button");if(b)ankAct(b.dataset.a);if(e.target.closest&&e.target.closest("#ankre,#ankre2")){ANK.ok=false;ankStart()}});
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest("#ankbot button");if(b)ankAct(b.dataset.a);
+ if(t.closest("#ankre,#ankre2"))ankStart(ANK.key,ANK.g);
+ const c=t.closest("#ankchips button,#anknx");if(c){ankStart(c.dataset.k,+c.dataset.g);if(c.id==="anknx"){const r=$("ankw").getBoundingClientRect();if(r.top<0)scrollTo(0,scrollY+r.top-76)}}
+ const a=t.closest("[data-ank]");if(a)ANK.iso=a.dataset.ank});
 addEventListener("keydown",ankKey);
-const ankMaybe=()=>{const h=location.hash.slice(1)||"inicio",v=alias[h]||h,slot=$(v==="anki"?"ank-page":"ank-home");
- if(v==="anki"||v==="inicio"||(!views.includes(v)&&!P[v])){if($("ank").parentNode!==slot){slot.append($("ank"),$("ankend"));if(ANK.ok&&!$("ank").hidden)ankDraw()}if(!ANK.ok)ankStart()}};
-addEventListener("hashchange",ankMaybe);ankMaybe();
+/* põe o player no lugar da tela atual e carrega o conjunto certo */
+function ankMaybe(){const h=location.hash.slice(1)||"inicio";let v=alias[h]||h;if(!views.includes(v)&&!P[v])v="inicio";
+ let slot=null,ctx="",key="";
+ if(v==="anki"){slot=$("ank-page");ctx="iso";key=ANK.iso}
+ else if(v==="inicio"){slot=$("ank-home");ctx="home";key="iso-04"}
+ else{const sl=document.querySelector((v==="fiscal"?"#v-fiscal":"#produto")+" .ankslot");if(sl){slot=sl.querySelector(".ankhere");ctx=key=sl.dataset.k}}
+ if(!slot){ankPark();return}
+ const w=$("ankw"),moved=w.parentNode!==slot;if(moved)slot.append(w);
+ if(ctx!==ANK.ctx||key!==ANK.key||!ANK.ok){ANK.ctx=ctx;$("ankchips").hidden=true;ankStart(key,0)}
+ else if(moved&&!$("ank").hidden)ankDraw()}
 if(window.IntersectionObserver)new IntersectionObserver(es=>document.body.classList.toggle("in-ank",es[0].isIntersecting),{rootMargin:"0px 0px -90px 0px"}).observe($("ank"));
 addEventListener("hashchange",route);route();
 }
