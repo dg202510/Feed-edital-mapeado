@@ -397,13 +397,11 @@ body.in-ank .buybar.show{display:none}
 .lq .pz{margin-top:auto;padding-top:10px;border-top:1.5px solid rgba(22,22,22,.16);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .lq .pz strong{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.lq .pz span{font-size:13px;font-weight:700;text-decoration:underline}
 .lq.c1{background:#FFF3B0}.lq.c2{background:#D9F4D5}.lq.c3{background:#D8EDFA}
-.lq.mid{background:var(--ink);color:#fff;width:214px;min-height:368px;margin-top:-14px;z-index:12}
+.lq.mid{background:var(--ink);color:#fff;width:214px;min-height:290px;margin-top:-14px;z-index:12}
 .lq.mid .k{color:#cfcfc8}.lq.mid b{font-size:24px}.lq.mid p{margin:4px 0 0;font-size:14px;color:#e9e9e2;line-height:1.35}
 .lq.mid .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--y);color:var(--ink);font-weight:800;font-size:15px}
 .h2proof{justify-content:center;margin-top:6px;position:relative;z-index:1}.pickgrid[hidden]{display:none}
 .lq.L{padding-right:32px}.lq.R{padding-left:34px}
-.lq .art{display:block;margin:-4px -4px 4px;border:2px solid var(--ink);border-radius:11px;background:#FBFBF8;overflow:hidden}.lq .art svg{display:block;width:100%;height:auto}.lq{min-height:340px}.leque.teste .lq{min-height:300px}
-@media(max-width:1320px){.lq,.lq.mid{min-height:300px!important}.leque.teste .lq{min-height:270px!important}}
 .inside.real .zoom{padding:16px 14px 16px;box-shadow:none;border:2px solid var(--ink)}.inside.real .zoom h3{margin:10px 2px 10px}
 .realf{display:block;width:100%;height:520px;border:1.5px solid var(--rule);border-radius:10px;background:#FBFBF8}
 .tstit{font-size:clamp(24px,3vw,34px);margin:56px 0 6px;text-align:center}.tssub{text-align:center;margin:0 auto;max-width:560px}
@@ -776,25 +774,14 @@ amp.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ampShow(ampK-1);if(e.k
 /* entrada por concurso e menu: saem da tabela P, então um combo novo aparece sozinho */
 const vend=Object.keys(P).filter(k=>P[k].buy);
 $("pickgrid").innerHTML=vend.map(k=>{const [o,c]=P[k].titulo.split(": ");return `<a href="#${k}" data-ev="hero-${k}"><b>${o}</b><small>${c?c+" · ":""}<span style="white-space:nowrap">${brl(P[k].valor)}</span></small></a>`}).join("");
-/* capas ilustradas: traço em tinta, cor de marca-texto atrás (currentColor = cor do cartão) */
-const ART={
- "receita-auditor":`<rect x="34" y="10" width="58" height="68" rx="7" fill="#fff"/><path d="M46 28h34M46 40h34M46 52h20"/><circle cx="104" cy="52" r="20" fill="var(--y)"/><path d="M96 60l16-16"/><circle cx="97" cy="46" r="3.5" fill="#161616"/><circle cx="111" cy="58" r="3.5" fill="#161616"/>`,
- "receita-analista":`<rect x="22" y="34" width="76" height="42" rx="5" fill="var(--b)"/><path d="M36 34v42M50 34v42M64 34v42M78 34v42"/><path d="M22 34l10-14h56l10 14" fill="#fff"/><circle cx="116" cy="34" r="19" fill="var(--g)"/><path d="M107 34l6 7 12-14"/>`,
- "pmpe-soldado":`<path d="M38 50c0-22 16-36 42-36s42 14 42 36z" fill="var(--g)"/><path d="M30 50h100c4 0 6 4 3 8-8 9-24 14-53 14s-45-5-53-14c-3-4-1-8 3-8z" fill="#161616"/><circle cx="80" cy="33" r="9" fill="var(--y)"/><path d="M38 50h84"/>`,
- "pf-agente-escrivao":`<path d="M80 8l34 10v24c0 18-13 31-34 38-21-7-34-20-34-38V18z" fill="var(--y)"/><path d="M80 20l22 7v15c0 12-8 20-22 26-14-6-22-14-22-26V27z" fill="#fff"/><path d="M69 43l8 9 15-17"/>`,
- "pcto-oficial":`<path d="M40 62c0-22 10-36 26-36s26 14 26 36M50 64c0-16 6-26 16-26s16 10 16 26M60 66c0-9 2-14 6-14s6 5 6 14" /><circle cx="100" cy="36" r="22" fill="var(--b)" fill-opacity=".85"/><path d="M116 52l20 20" stroke-width="7"/><path d="M90 36c0-6 4-10 10-10"/>`,
- "prf-policial-rodoviario":`<path d="M52 78L70 12h20l18 66z" fill="#161616"/><path d="M80 18v10M80 36v10M80 54v12" stroke="var(--y)" stroke-width="4"/><rect x="112" y="14" width="30" height="24" rx="5" fill="var(--y)"/><path d="M127 38v38M120 26h14"/>`,
- "isoladas":`<rect x="30" y="22" width="52" height="50" rx="7" fill="var(--b)" transform="rotate(-10 56 47)"/><rect x="54" y="16" width="52" height="56" rx="7" fill="var(--g)"/><rect x="78" y="22" width="52" height="50" rx="7" fill="var(--y)" transform="rotate(10 104 47)"/><path d="M64 32h32M64 44h32M64 56h18"/>`,
- "":`<rect x="44" y="14" width="72" height="58" rx="8" fill="#fff"/><path d="M56 30h48M56 43h48M56 56h28"/>`};
-const art=k=>`<span class="art" aria-hidden="true"><svg viewBox="0 0 160 86" fill="none" stroke="#161616" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ART[k]||ART[""]}</svg></span>`;
 /* leque do topo: um cartão por produto à venda, o card real no meio */
 (()=>{const nC=p=>{const L=p.disc?p.disc.map(d=>d[2]):p.pcto?PCD.map(d=>d[1]):p.pf?PFD.map(d=>d[1]):p.pmpe?PMD.map(d=>d[1]):null;return L?[L.reduce((a,b)=>a+b,0),L.length]:null};
- const T=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="leque-${k}">${art(k)}<span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${fmt(n[0])} cards</li><li>${n[1]} disciplinas</li>`:""}<li>5 cards para testar</li></ul><span class="pz"><strong>${brl(p.valor)}</strong><span>Ver</span></span></a>`});
- T.push(`<a class="lq c${T.length%3+1}" href="#avulsas" data-ev="leque-isoladas">${art("isoladas")}<span class="k">isoladas · Anki</span><b>Uma disciplina só</b><span class="cg">16 disciplinas</span><ul><li>Para qualquer concurso</li><li>8 cards para testar</li></ul><span class="pz"><strong>R$ 50</strong><span>Ver</span></span></a>`);
+ const T=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="leque-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${fmt(n[0])} cards</li><li>${n[1]} disciplinas</li>`:""}<li>5 cards para testar</li></ul><span class="pz"><strong>${brl(p.valor)}</strong><span>Ver</span></span></a>`});
+ T.push(`<a class="lq c${T.length%3+1}" href="#avulsas" data-ev="leque-isoladas"><span class="k">isoladas · Anki</span><b>Uma disciplina só</b><span class="cg">16 disciplinas</span><ul><li>Para qualquer concurso</li><li>8 cards para testar</li></ul><span class="pz"><strong>R$ 50</strong><span>Ver</span></span></a>`);
  const m=Math.ceil(T.length/2);T.splice(m,0,`<a class="lq mid" href="#anki" id="lqmid" data-ev="leque-testar"><span class="k">sem baixar nada</span><b>Responda um card real agora</b><p>O mesmo card que abre no Anki, com a questão, o comentário e a lei.</p><span class="go">Testar agora</span></a>`);
  $("leque").innerHTML=T.join("");[...$("leque").children].forEach((e,i)=>{e.style.setProperty("--d",i-m);e.style.setProperty("--a",Math.abs(i-m));if(i!==m)e.classList.add(i<m?"L":"R")});
- const T2=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="testar-${k}">${art(k)}<span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${n[1]} disciplinas</li>`:""}<li>5 cards de cada</li></ul><span class="go">Testar</span></a>`});
- T2.push(`<a class="lq c${T2.length%3+1}" href="#anki" data-ev="testar-isoladas">${art("isoladas")}<span class="k">isoladas · Anki</span><b>Disciplinas isoladas</b><ul><li>16 disciplinas</li><li>8 cards de cada</li></ul><span class="go">Testar</span></a>`);
+ const T2=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="testar-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${n[1]} disciplinas</li>`:""}<li>5 cards de cada</li></ul><span class="go">Testar</span></a>`});
+ T2.push(`<a class="lq c${T2.length%3+1}" href="#anki" data-ev="testar-isoladas"><span class="k">isoladas · Anki</span><b>Disciplinas isoladas</b><ul><li>16 disciplinas</li><li>8 cards de cada</li></ul><span class="go">Testar</span></a>`);
  const m2=(T2.length-1)/2;$("leque2").innerHTML=T2.join("");[...$("leque2").children].forEach((e,i)=>{e.style.setProperty("--d",i-m2);e.style.setProperty("--a",Math.abs(i-m2));if(i!==m2)e.classList.add(i<m2?"L":"R")});
  $("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
 $("menu-conc").innerHTML=vend.map(k=>`<a href="#${k}"><span>${P[k].titulo}</span><span class="num">${brl(P[k].valor)}</span></a>`).join("");
