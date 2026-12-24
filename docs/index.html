@@ -382,7 +382,44 @@ dialog.amp::backdrop{background:rgba(22,22,22,.62)}
 .av .pr{display:grid;gap:8px}
 #ank-home #ankf{height:460px}
 body.in-ank .buybar.show{display:none}
-@media(max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1{order:1}.hero .lead{order:2}.hero .demo{order:3;margin:22px 0 6px}.hero>div:first-child>*{order:4}.hero>div:first-child>h1{order:1}.hero>div:first-child>.lead{order:2;margin-bottom:0}}
+/* v6: topo em leque de produtos (estrutura de vitrine), card real logo abaixo */
+.hero2{padding-bottom:clamp(26px,4vw,44px)}.hero2::after{display:none}
+.h2top{text-align:center;max-width:900px;margin:0 auto}
+.h2top h1{font-size:clamp(34px,5.6vw,68px);line-height:1.04}.h2top h1 .hl{--c:var(--y)}
+.h2top .lead{font-size:clamp(16.5px,1.5vw,19px);margin:16px auto 0;max-width:640px}
+.leque{display:flex;justify-content:center;align-items:flex-start;margin:34px auto 0;padding:14px 0 64px;position:relative;z-index:2}
+.lq{--d:0;--a:0;flex:none;width:min(200px,13vw);min-height:262px;margin:0 -15px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;line-height:1.2;transform:rotate(calc(var(--d)*4.2deg)) translateY(calc(var(--a)*var(--a)*7px));transform-origin:50% 120%;z-index:calc(10 - var(--a))}
+.lq .k{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+.lq b{font-size:21px;font-weight:800;line-height:1.08;text-wrap:balance}
+.lq .cg{font-size:14.5px;font-weight:700}
+.lq ul{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;color:#3d3d3a;display:grid;gap:3px}
+.lq li::before{content:"✓";margin-right:6px;font-weight:800;color:var(--ink)}
+.lq .pz{margin-top:auto;padding-top:10px;border-top:1.5px solid rgba(22,22,22,.16);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lq .pz strong{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.lq .pz span{font-size:13px;font-weight:700;text-decoration:underline}
+.lq.c1{background:#FFF3B0}.lq.c2{background:#D9F4D5}.lq.c3{background:#D8EDFA}
+.lq.mid{background:var(--ink);color:#fff;width:214px;min-height:290px;margin-top:-14px;z-index:12}
+.lq.mid .k{color:#cfcfc8}.lq.mid b{font-size:24px}.lq.mid p{margin:4px 0 0;font-size:14px;color:#e9e9e2;line-height:1.35}
+.lq.mid .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--y);color:var(--ink);font-weight:800;font-size:15px}
+.h2proof{justify-content:center;margin-top:6px;position:relative;z-index:1}.pickgrid[hidden]{display:none}
+.lq.L{padding-right:32px}.lq.R{padding-left:34px}
+.inside.real .zoom{padding:16px 14px 16px;box-shadow:none;border:2px solid var(--ink)}.inside.real .zoom h3{margin:10px 2px 10px}
+.realf{display:block;width:100%;height:520px;border:1.5px solid var(--rule);border-radius:10px;background:#FBFBF8}
+.tstit{font-size:clamp(24px,3vw,34px);margin:56px 0 6px;text-align:center}.tssub{text-align:center;margin:0 auto;max-width:560px}
+.leque.teste{margin-top:22px;padding-bottom:40px}.leque.teste .lq{min-height:214px}.lq .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:14.5px}
+@media(max-width:1320px){.tstit,.tssub{text-align:left;margin-left:0}.leque.teste .lq{min-height:190px}}
+@media(max-width:980px){.inside.real{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px));padding:18px max(5vw,16px) 4px 0}.inside.real .zoom{flex:none;width:min(86vw,380px);scroll-snap-align:start}.realf{height:470px}}
+#experimente{padding-top:clamp(30px,5vw,56px);padding-bottom:clamp(30px,5vw,56px);align-items:start}
+.heroleft h2{font-size:clamp(28px,3.6vw,42px);margin:0}
+.tick{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:16.5px}
+.tick li{display:flex;gap:10px;align-items:flex-start}.tick li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--g) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%23161616' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(hover:hover){.lq:hover{transform:rotate(0) translateY(-12px);z-index:20}}
+@media(prefers-reduced-motion:no-preference){.lq{transition:transform .2s var(--out)}}
+.lq:active{transform:rotate(0) translateY(-6px) scale(.985)}
+@media(max-width:1320px){.leque{justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:24px calc(-1*max(5vw,16px)) 0;padding:6px max(5vw,16px) 18px}.leque::-webkit-scrollbar{display:none}
+ .lq,.lq.mid{transform:none;margin:0;width:184px;min-height:226px;padding:16px;scroll-snap-align:center}.leque{padding-bottom:18px}.lq.mid{order:-1;width:200px}.lq b{font-size:19px}.lq.mid b{font-size:21px}
+ .lq:hover,.lq:active{transform:none}.h2top{text-align:left;margin:0}.h2top .lead{margin-left:0}.h2proof{justify-content:flex-start}}
+@media(max-width:860px){.h2proof{display:none}.hero2{padding-bottom:8px}#experimente{padding-top:26px}}
+@media(max-width:860px){#experimente{gap:22px}#experimente .demo{order:2}.heroleft{display:contents}.heroleft h2,.heroleft>.lead{order:1}.heroleft>.lead{margin-top:-12px!important}.heroleft>.tick,.heroleft>p:last-child{order:3}.heroleft>.tick{margin-top:0}.heroleft>p:last-child{margin-top:-6px!important}}
 .ankend{max-width:760px;margin-top:26px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:26px 24px}
 .ankend h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 8px}
 .ankend ul{list-style:none;margin:16px 0 20px;padding:0;border-top:1px solid var(--rule)}
@@ -429,16 +466,23 @@ body.in-ank .buybar.show{display:none}
 
 <main>
 <section class="view" id="v-inicio">
-  <div class="band hero-band"><div class="wrap hero">
-    <div>
+  <div class="band hero-band hero2"><div class="wrap">
+    <div class="h2top">
       <h1>O seu edital, item por item, <span class="hl">já pronto</span> para estudar.</h1>
-      <p class="lead">Baralhos Anki por concurso, na ordem do edital, com questões reais identificadas por banca, órgão e ano. Pagamento único e 7 dias de garantia.</p>
-      <p class="pick">Qual é o seu concurso?</p>
-      <div class="pickgrid" id="pickgrid"></div>
-      <p class="soft" style="margin:14px 0 0;font-size:15px">Guarda Municipal de Marabá em Anki: em breve. Outro concurso? <a href="#avulsas" data-ev="hero-avulsas" style="text-decoration:underline">Veja as 16 disciplinas isoladas</a>.</p>
-      <div class="proof"><span><b class="num">18.849</b> cards no combo Auditor</span><span><b class="num">5.688</b> questões reais</span><span><b>16.254</b> cards no combo PC-TO</span><span><b>7 dias</b> de garantia</span></div>
+      <p class="lead">Baralhos Anki por concurso, na ordem do edital, com questões reais identificadas por banca, órgão e ano. Escolha o seu:</p>
     </div>
-    <div class="demo"><p class="pick">Este é o card que você recebe. Responda agora, sem baixar nada:</p>
+    <div class="leque" id="leque"></div>
+    <div class="proof h2proof"><span><b>Pagamento único</b> na Hotmart</span><span><b>7 dias</b> de garantia</span><span><b>Acesso</b> logo após a compra</span><span>Computador e celular</span></div>
+  </div>
+  <div class="wrap hero" id="experimente">
+    <div class="heroleft">
+      <h2>Este é o card que <span class="hl g">você recebe</span></h2>
+      <p class="lead soft" style="margin-top:10px">Responda agora, sem baixar nada. É o mesmo card que abre no aplicativo Anki.</p>
+      <ul class="tick"><li>Questão real, com banca, órgão e ano</li><li>Comentário em cada alternativa, certa ou errada</li><li>A lei e o esquema dentro do "Ver mais"</li><li>O Anki traz o card de volta na hora de revisar</li></ul>
+      <div class="pickgrid" id="pickgrid" hidden></div>
+      <p style="margin:20px 0 0"><a class="btn alt" href="#anki" data-ev="hero-outras">Testar as 16 disciplinas</a></p>
+    </div>
+    <div class="demo">
       <div id="ank-home"><div id="ankw">
   <div class="ankhead" id="ankhead" hidden></div>
   <div class="chips" id="ankchips" hidden></div>
@@ -485,8 +529,11 @@ body.in-ank .buybar.show{display:none}
 
   <div class="band"><div class="wrap">
     <h2>Por dentro de <span class="hl b">um card</span></h2>
-    <p class="lead soft">O mesmo card, nas três camadas que você vê no Anki. Nada de resumo solto: questão de prova, comentário por alternativa e a lei, na mesma tela.</p>
-    <div class="inside" id="inside"></div>
+    <p class="lead soft">O card do baralho, nas três telas que você vê no Anki: a questão de prova, o comentário de cada alternativa e a lei. Nada aqui é desenho, é o card de verdade.</p>
+    <div class="inside real" id="inside"></div>
+    <h3 class="tstit">Escolha o que <span class="hl">testar</span></h3>
+    <p class="soft tssub">Cada combo abre com 5 cards de cada disciplina. As isoladas abrem com 8 cards cada.</p>
+    <div class="leque teste" id="leque2"></div>
   </div></div>
 
   <div class="band tint" id="testar" hidden style="display:none"><div class="wrap">
@@ -727,6 +774,16 @@ amp.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ampShow(ampK-1);if(e.k
 /* entrada por concurso e menu: saem da tabela P, então um combo novo aparece sozinho */
 const vend=Object.keys(P).filter(k=>P[k].buy);
 $("pickgrid").innerHTML=vend.map(k=>{const [o,c]=P[k].titulo.split(": ");return `<a href="#${k}" data-ev="hero-${k}"><b>${o}</b><small>${c?c+" · ":""}<span style="white-space:nowrap">${brl(P[k].valor)}</span></small></a>`}).join("");
+/* leque do topo: um cartão por produto à venda, o card real no meio */
+(()=>{const nC=p=>{const L=p.disc?p.disc.map(d=>d[2]):p.pcto?PCD.map(d=>d[1]):p.pf?PFD.map(d=>d[1]):p.pmpe?PMD.map(d=>d[1]):null;return L?[L.reduce((a,b)=>a+b,0),L.length]:null};
+ const T=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="leque-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${fmt(n[0])} cards</li><li>${n[1]} disciplinas</li>`:""}<li>5 cards para testar</li></ul><span class="pz"><strong>${brl(p.valor)}</strong><span>Ver</span></span></a>`});
+ T.push(`<a class="lq c${T.length%3+1}" href="#avulsas" data-ev="leque-isoladas"><span class="k">isoladas · Anki</span><b>Uma disciplina só</b><span class="cg">16 disciplinas</span><ul><li>Para qualquer concurso</li><li>8 cards para testar</li></ul><span class="pz"><strong>R$ 50</strong><span>Ver</span></span></a>`);
+ const m=Math.ceil(T.length/2);T.splice(m,0,`<a class="lq mid" href="#anki" id="lqmid" data-ev="leque-testar"><span class="k">sem baixar nada</span><b>Responda um card real agora</b><p>O mesmo card que abre no Anki, com a questão, o comentário e a lei.</p><span class="go">Testar agora</span></a>`);
+ $("leque").innerHTML=T.join("");[...$("leque").children].forEach((e,i)=>{e.style.setProperty("--d",i-m);e.style.setProperty("--a",Math.abs(i-m));if(i!==m)e.classList.add(i<m?"L":"R")});
+ const T2=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="testar-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${n[1]} disciplinas</li>`:""}<li>5 cards de cada</li></ul><span class="go">Testar</span></a>`});
+ T2.push(`<a class="lq c${T2.length%3+1}" href="#anki" data-ev="testar-isoladas"><span class="k">isoladas · Anki</span><b>Disciplinas isoladas</b><ul><li>16 disciplinas</li><li>8 cards de cada</li></ul><span class="go">Testar</span></a>`);
+ const m2=(T2.length-1)/2;$("leque2").innerHTML=T2.join("");[...$("leque2").children].forEach((e,i)=>{e.style.setProperty("--d",i-m2);e.style.setProperty("--a",Math.abs(i-m2));if(i!==m2)e.classList.add(i<m2?"L":"R")});
+ $("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
 $("menu-conc").innerHTML=vend.map(k=>`<a href="#${k}"><span>${P[k].titulo}</span><span class="num">${brl(P[k].valor)}</span></a>`).join("");
 const menu=$("menu"),mb=$("mb");
 function menuSet(on,foco){menu.classList.toggle("on",on);mb.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)$("menu-x").focus();else if(foco)mb.focus()}
@@ -741,11 +798,14 @@ const step=d=>{const w=car.querySelector(".slide").offsetWidth+18;car.scrollBy({
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 car.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 /* por dentro de um card: 3 camadas do mesmo card real */
-{const c=CARDS.find(x=>x.ID==="EM-AD-03-053")||CARDS[0];const ce=c.CE==="1";const opts=ce?["A","B"]:"ABCDE".split("").filter(x=>c[x]);
- $("inside").innerHTML=`
- <div class="zoom"><span class="note">1 · a frente</span><h3>Questão de prova, com origem</h3><div class="paper"><div class="mono" style="font-size:12px;color:var(--soft);margin-bottom:6px">${c.Fonte}</div><div class="q">${c.Enunciado}</div>${opts.map(x=>`<div class="alt"><b>${ce?(x==="A"?"C":"E"):x}</b><span>${c[x]}</span></div>`).join("")}</div><p class="soft" style="margin:12px 0 0;font-size:14.5px">Banca, órgão e ano em todo card real. Sem isso, o card é autoral e diz que é.</p></div>
- <div class="zoom g"><span class="note">2 · o verso</span><h3>Por que cada alternativa cai</h3><div class="paper">${opts.map(x=>`<div class="alt ${x===c.Letra?"ok":"no"}"><b>${ce?(x==="A"?"C":"E"):x}</b><span>${c["Com"+x]||""}</span></div>`).join("")}<div style="margin-top:8px;font-size:14px">${c.Comentario}</div></div><p class="soft" style="margin:12px 0 0;font-size:14.5px">O comentário é nosso e ataca o erro mais provável, não só o gabarito.</p></div>
- <div class="zoom b"><span class="note">3 · ver mais</span><h3>A lei e o esquema, no mesmo card</h3><div class="paper"><div class="mono" style="font-size:12px;margin-bottom:6px">${c.LeiRotulo}</div><div class="lei">${c.Lei}</div><div class="mapa">${c.Mapa}</div></div><p class="soft" style="margin:12px 0 0;font-size:14.5px">Texto legal e mapa de revisão ficam atrás de "Ver mais": você só abre quando precisa.</p></div>`}
+$("inside").innerHTML=[["","1 · a frente","Questão de prova, com origem","Banca, órgão e ano em todo card real. Sem isso, o card é autoral e diz que é."],["g","2 · o verso","Por que cada alternativa cai","O comentário é nosso e ataca o erro mais provável, não só o gabarito."],["b","3 · ver mais","A lei, no mesmo card","O texto legal fica atrás de \"Ver mais\": você só abre quando precisa."]].map((x,k)=>`<div class="zoom ${x[0]}"><span class="note">${x[1]}</span><h3>${x[2]}</h3><iframe class="realf" data-k="${k}" title="${x[2]}" loading="lazy"></iframe><p class="soft" style="margin:12px 0 0;font-size:14.5px">${x[3]}</p></div>`).join("");
+/* desenha as 3 telas com o modelo real do baralho (mesmos dados do player) */
+function insideDraw(){const D=window.EMDEMOS&&window.EMDEMOS["iso-04"];if(!D||insideDraw.ok)return;insideDraw.ok=true;
+ const c=D.groups[0].cards[2],T=D.tpls[c._t],front=ankTpl(T.q,c),back=ankTpl(T.a,c,front);
+ try{sessionStorage.setItem("em_pick_"+c.ID,c.Letra+"|"+Date.now())}catch(e){}
+ document.querySelectorAll("#inside .realf").forEach(f=>{const k=+f.dataset.k;
+  f.onload=()=>{const d=f.contentDocument;if(!d||!d.body)return;if(k===2){const m=d.querySelector("details.mais");if(m){m.open=true;const go=()=>{d.scrollingElement.scrollTop=m.getBoundingClientRect().top+d.scrollingElement.scrollTop-10};go();setTimeout(go,300)}}};
+  f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${document.baseURI}"><style>${T.css}html,body{margin:0}.card{min-height:0;font-size:16px}.enun{font-size:17px}</style></head><body class="card">${k?back:front}</body></html>`})}
 /* contagem até a prova */
 const hoje=new Date(),h0=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()),prova=new Date(2027,2,21);
 const dd=Math.max(0,Math.round((prova-h0)/864e5));$("dias").textContent=dd;
@@ -888,7 +948,7 @@ function ankEnd(){const ct=[0,0,0,0];Object.values(ANK.log).forEach(v=>ct[v]++);
  <p style="margin:0 0 16px">${tem}</p>
  <div class="btns">${b}<button type="button" class="btn alt" id="ankre2">Fazer de novo</button></div>`}
 function ankStart(key,g){key=key||ANK.key;g=g||0;ANK.want=key+"/"+g;
- const go=()=>{if(ANK.want!==key+"/"+g)return;ANK.key=key;ANK.g=g;if(key.startsWith("iso-"))ANK.iso=key;const C=ankG().cards;ANK.n=C.length;ANK.q=C.map((c,i)=>i);ANK.i=0;ANK.side="q";ANK.log={};ANK.ok=true;$("ank").hidden=false;$("ankend").hidden=true;ankChips();ankDraw()};
+ const go=()=>{if(ANK.want!==key+"/"+g)return;ANK.key=key;ANK.g=g;if(key.startsWith("iso-"))ANK.iso=key;const C=ankG().cards;ANK.n=C.length;ANK.q=C.map((c,i)=>i);ANK.i=0;ANK.side="q";ANK.log={};ANK.ok=true;$("ank").hidden=false;$("ankend").hidden=true;ankChips();ankDraw();if(typeof insideDraw==="function")insideDraw()};
  if(window.EMDEMOS&&window.EMDEMOS[key])return go();
  $("ankpos").textContent="Carregando";if(ANK.load[key]){ANK.load[key].push(go);return}ANK.load[key]=[go];
  const s=document.createElement("script");s.src="demo/"+key+".js";s.onload=()=>{const q=ANK.load[key];q.forEach(f=>f())};s.onerror=()=>{delete ANK.load[key];$("ankpos").textContent="Não carregou. Atualize a página."};document.head.appendChild(s)}
