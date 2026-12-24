@@ -817,8 +817,8 @@ const dd=Math.max(0,Math.round((prova-h0)/864e5));$("dias").textContent=dd;
 function card(k){const p=P[k];let li;const c=CUP[p.cup]||null;
  if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Formato","Anki (.apkg)"]]}
  else if(p.pcto)li=[["Cards","16.254"],["Disciplinas do edital","12"],["Questões reais","6.016"],["Formato","Anki (.apkg)"]];
- else if(p.prf)li=[["Cards","13.973"],["Disciplinas do programa","15"],["Questões reais","4.066"],["Formato","Anki (.apkg)"]];
- else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.326"],["Formato","Anki (.apkg)"]];
+ else if(p.prf)li=[["Cards","13.973"],["Disciplinas do programa","15"],["Questões reais","4.055"],["Formato","Anki (.apkg)"]];
+ else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.310"],["Formato","Anki (.apkg)"]];
  else if(p.pmpe)li=[["Cards","7.149"],["Disciplinas do edital","6"],["Questões reais","2.539"],["Formato","Anki (.apkg)"]];
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
  const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf;const pv=c?comCupom(p):p.valor;
