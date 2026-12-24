@@ -9,6 +9,9 @@
 /* Endereço que não existe: tira o prefixo do endereço antigo (/Feed-edital-mapeado/), se houver, ou volta para o início.
    A consulta (?b=...) e a âncora (#...) seguem junto. */
 (function () {
+  if (location.protocol === 'http:' && /(^|\.)editalmapeado\.app\.br$/.test(location.hostname)) {
+    location.replace('https://' + location.host + location.pathname + location.search + location.hash); return;
+  }
   var p = location.pathname.replace(/^\/Feed-edital-mapeado(?=\/|$)/i, '');
   if (p !== location.pathname) { location.replace((p || '/') + location.search + location.hash); return; }
   location.replace('/');
