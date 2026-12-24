@@ -1214,6 +1214,8 @@ function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
    Chaves: iso-NN (uma disciplina isolada, 8 cards) e a chave do combo em P (5 cards por disciplina). */
 const ANK={i:0,q:[],side:"q",log:{},n:0,ok:false,key:"",g:0,ctx:"",iso:"iso-04",load:{}};
 window.ANK=ANK;
+/* amostras/ manda para cá com ?iso=NN#anki: abre o player já na disciplina pedida */
+try{const qi=new URLSearchParams(location.search).get("iso");if(qi&&AVULSAS.some(a=>a[4].slice(0,2)===qi))ANK.iso="iso-"+qi}catch(e){}
 const ANKB=[["De novo","<1 min"],["Difícil","<10 min"],["Bom","1 dia"],["Fácil","4 dias"]];
 const ankPark=()=>{const w=$("ankw");if(w&&w.parentNode!==$("ank-home"))$("ank-home").append(w)};
 const ankIso=k=>AVULSAS.find(a=>a[4].slice(0,2)===k.slice(4));
@@ -1442,6 +1444,9 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-card]");if
 addEventListener("hashchange",vende);
 if(window.MutationObserver)[$("produto"),$("pane-receita")].forEach(e=>e&&new MutationObserver(vende).observe(e,{childList:true}));
 vende();
+/* amostras/ manda para a página do combo com ?cards=1: desce direto até o card e se corrige enquanto a página toma altura */
+if(/[?&]cards=1(&|$)/.test(location.search)){const q=()=>document.querySelector(".view.on .ankslot"),y=e=>Math.round(scrollY+e.getBoundingClientRect().top-84);
+ requestAnimationFrame(()=>{const e=q();if(!e)return;scrollTo(0,y(e));let y0=scrollY;[480,1300].forEach(t=>setTimeout(()=>{const f=q();if(f&&Math.abs(scrollY-y0)<3&&Math.abs(f.getBoundingClientRect().top-84)>4){scrollTo(0,y(f));y0=scrollY}},t))})}
 }
 </script>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Cookies de medição (Google, Meta e TikTok) só com o seu aceite. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn xs" id="c-ok">Aceitar</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
