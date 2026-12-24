@@ -72,6 +72,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2a
 .consent{position:fixed;left:14px;bottom:14px;z-index:60;max-width:340px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:13.5px;box-shadow:0 14px 30px -18px rgba(22,22,22,.35)}
 .consent p{margin:0 0 10px}.consent .row{display:flex;gap:8px;flex-wrap:wrap}.consent a{text-decoration:underline}
 @media(max-width:860px){.consent{left:10px;right:10px;max-width:none;bottom:78px}}
+.fecha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin:34px auto 0;max-width:none;font-weight:700}.fecha span{max-width:34ch}.fecha.ink{justify-content:flex-start;margin-top:22px}.fecha.ink .direto{margin:0;color:var(--paper)}@media(max-width:560px){.fecha{flex-direction:column;align-items:stretch;text-align:center}.fecha .btn{text-align:center}}
 .direto{display:block;margin-top:10px;font-size:14.5px;text-decoration:underline;text-align:center}
 .proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15.5px;color:var(--soft)}
 .proof b{color:var(--ink);font-weight:800}
@@ -508,7 +509,7 @@ body.in-ank .buybar.show{display:none}
     </div>
   </div></div>
 
-  <div class="band tint"><div class="wrap">
+  <div class="band tint" id="estante"><div class="wrap">
     <h2>Combos <span class="hl">por concurso</span></h2>
     <p class="lead soft">Um preço, o edital inteiro do cargo. Pagamento e acesso pela Hotmart.</p>
     <div class="shelf" id="prods"></div>
@@ -534,6 +535,7 @@ body.in-ank .buybar.show{display:none}
     <h3 class="tstit">Escolha o que <span class="hl">testar</span></h3>
     <p class="soft tssub">Cada combo abre com 5 cards de cada disciplina. As isoladas abrem com 8 cards cada.</p>
     <div class="leque teste" id="leque2"></div>
+    <p class="fecha"><span>Já viu o card por dentro. Agora veja o edital inteiro do seu cargo.</span><a class="btn y" href="#inicio" id="irest" data-ev="fecha-card">Ver os combos e os preços</a></p>
   </div></div>
 
   <div class="band tint" id="testar" hidden style="display:none"><div class="wrap">
@@ -558,6 +560,7 @@ body.in-ank .buybar.show{display:none}
       <h3>Quantos cards novos por dia para ver o combo Auditor inteiro antes da prova</h3>
       <div class="meter" id="meter"></div>
       <p class="soft" style="font-size:15px;margin-top:14px">Conta simples: 18.849 cards divididos pelos dias que faltam. Quanto mais tarde você começa, mais pesado fica cada dia.</p>
+      <p class="fecha ink"><a class="btn y" href="#receita-auditor" data-ev="fecha-prazo">Começar hoje no combo Auditor-Fiscal</a><a class="direto" href="#receita-analista">Vou de Analista-Tributário</a></p>
     </div>
   </div></div>
 
@@ -783,7 +786,7 @@ $("pickgrid").innerHTML=vend.map(k=>{const [o,c]=P[k].titulo.split(": ");return 
  const T2=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="testar-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${n[1]} disciplinas</li>`:""}<li>5 cards de cada</li></ul><span class="go">Testar</span></a>`});
  T2.push(`<a class="lq c${T2.length%3+1}" href="#anki" data-ev="testar-isoladas"><span class="k">isoladas · Anki</span><b>Disciplinas isoladas</b><ul><li>16 disciplinas</li><li>8 cards de cada</li></ul><span class="go">Testar</span></a>`);
  const m2=(T2.length-1)/2;$("leque2").innerHTML=T2.join("");[...$("leque2").children].forEach((e,i)=>{e.style.setProperty("--d",i-m2);e.style.setProperty("--a",Math.abs(i-m2));if(i!==m2)e.classList.add(i<m2?"L":"R")});
- $("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
+ $("irest").addEventListener("click",e=>{e.preventDefault();const r=$("estante").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});$("lqmid").addEventListener("click",e=>{e.preventDefault();const r=$("experimente").getBoundingClientRect();scrollTo({top:scrollY+r.top-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})();
 $("menu-conc").innerHTML=vend.map(k=>`<a href="#${k}"><span>${P[k].titulo}</span><span class="num">${brl(P[k].valor)}</span></a>`).join("");
 const menu=$("menu"),mb=$("mb");
 function menuSet(on,foco){menu.classList.toggle("on",on);mb.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)$("menu-x").focus();else if(foco)mb.focus()}
@@ -814,10 +817,10 @@ const vals=cen.map(x=>Math.ceil(18849/x[1])),mx=Math.max(...vals);
 $("meter").innerHTML=cen.map((x,k)=>`<div class="row"><span>${x[0]}</span><span class="track"><i style="width:${(vals[k]/mx*100).toFixed(1)}%"></i></span><span class="v num">${vals[k]}/dia</span></div>`).join("");
 /* estante de combos */
 function card(k){const p=P[k];let li;const c=CUP[p.cup]||null;
- if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Acesso","12 meses"]]}
- else if(p.pcto)li=[["Cards","16.254"],["Disciplinas do edital","12"],["Formato","Anki (.apkg)"],["Banca","Cebraspe"]];
- else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Formato","Anki (.apkg)"],["Banca","Cebraspe"]];
- else if(p.pmpe)li=[["Cards","7.149"],["Disciplinas do edital","6"],["Formato","Anki (.apkg)"],["Banca","Instituto AOCP"]];
+ if(p.disc){const[t,r]=tot(p.disc);li=[["Cards",fmt(t)],["Disciplinas do edital",p.disc.length],["Questões reais",fmt(r)],["Formato","Anki (.apkg)"]]}
+ else if(p.pcto)li=[["Cards","16.254"],["Disciplinas do edital","12"],["Questões reais","6.016"],["Formato","Anki (.apkg)"]];
+ else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.326"],["Formato","Anki (.apkg)"]];
+ else if(p.pmpe)li=[["Cards","7.149"],["Disciplinas do edital","6"],["Questões reais","2.539"],["Formato","Anki (.apkg)"]];
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
  const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf;const pv=c?comCupom(p):p.valor;
  const preco=gm?`<s>${brl(p.valor)}</s>${brl(pv)}`:brl(p.valor);
