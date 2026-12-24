@@ -375,6 +375,10 @@ dialog.amp::backdrop{background:rgba(22,22,22,.62)}
 .ankbot button small{font:600 11.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
 .ankbot button.show{max-width:320px;background:var(--y);font-size:17px}
 .ankbot button:active{transform:scale(.98)}
+#ank-home .ank,#ank-home .ankend{margin-top:0;max-width:none}
+#ank-home #ankf{height:460px}
+body.in-ank .buybar.show{display:none}
+@media(max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1{order:1}.hero .lead{order:2}.hero .demo{order:3;margin:22px 0 6px}.hero>div:first-child>*{order:4}.hero>div:first-child>h1{order:1}.hero>div:first-child>.lead{order:2;margin-bottom:0}}
 .ankend{max-width:760px;margin-top:26px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:26px 24px}
 .ankend h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 8px}
 .ankend ul{list-style:none;margin:16px 0 20px;padding:0;border-top:1px solid var(--rule)}
@@ -431,8 +435,17 @@ dialog.amp::backdrop{background:rgba(22,22,22,.62)}
       <p class="soft" style="margin:14px 0 0;font-size:15px">Guarda Municipal de Marabá em Anki: em breve. Outro concurso? <a href="#avulsas" data-ev="hero-avulsas" style="text-decoration:underline">Veja as 16 disciplinas isoladas</a>.</p>
       <div class="proof"><span><b class="num">18.849</b> cards no combo Auditor</span><span><b class="num">5.688</b> questões reais</span><span><b>16.254</b> cards no combo PC-TO</span><span><b>7 dias</b> de garantia</span></div>
     </div>
-    <div class="demo"><p class="pick">Abra um card real do combo. Toque numa disciplina:</p><div class="chips" id="hero-chips" role="group" aria-label="Trocar a disciplina do card"></div>
-    <div class="fan"><span class="stamp">questão real<br>banca · órgão · ano</span><div id="hero-card"></div></div></div>
+    <div class="demo"><p class="pick">Este é o card que você recebe. Responda agora, sem baixar nada:</p>
+      <div id="ank-home">
+  <div class="ank" id="ank">
+    <div class="ankbar"><span class="mono" id="ankpos">Carregando</span><span class="ankprog" aria-hidden="true"><i id="ankfill"></i></span><button type="button" id="ankre">Recomeçar</button></div>
+    <iframe id="ankf" title="Card de Direito Constitucional no formato do Anki"></iframe>
+    <div class="ankbot" id="ankbot"></div>
+  </div>
+  <div class="ankend" id="ankend" hidden></div>
+      </div>
+      <p class="hint">Questão real de Direito Constitucional, no mesmo formato do baralho. São 8 nesta demonstração. <a href="#anki" style="text-decoration:underline">Abrir em página inteira</a></p>
+      <div hidden><div class="chips" id="hero-chips"></div><div id="hero-card"></div></div></div>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -552,12 +565,7 @@ dialog.amp::backdrop{background:rgba(22,22,22,.62)}
   <p class="mono soft" style="font-size:14px;margin-bottom:8px">demonstração · Direito Constitucional · 8 cards reais</p>
   <h1>Use o <span class="hl">Anki</span> sem precisar baixar</h1>
   <p class="lead soft" style="max-width:760px">Este é o nosso card, igual ao que abre no aplicativo. Responda, veja a explicação e marque como foi. Não precisa instalar nada.</p>
-  <div class="ank" id="ank">
-    <div class="ankbar"><span class="mono" id="ankpos">Carregando</span><span class="ankprog" aria-hidden="true"><i id="ankfill"></i></span><button type="button" id="ankre">Recomeçar</button></div>
-    <iframe id="ankf" title="Card de Direito Constitucional no formato do Anki"></iframe>
-    <div class="ankbot" id="ankbot"></div>
-  </div>
-  <div class="ankend" id="ankend" hidden></div>
+  <div id="ank-page"></div>
   <p class="soft" style="font-size:15px;max-width:760px;margin-top:22px">Demonstração no navegador com 8 questões reais do baralho de Direito Constitucional. O baralho completo roda no aplicativo Anki, que guarda o seu progresso e agenda cada revisão. Atalhos no computador: espaço mostra a resposta, 1 a 4 dão a nota.</p>
 </div></div></section>
 <section class="view" id="v-avulsas"><div class="band"><div class="wrap">
@@ -852,7 +860,7 @@ function ankEnd(){const ct=[0,0,0,0];Object.values(ANK.log).forEach(v=>ct[v]++);
  e.innerHTML=`<h2>Você revisou os ${ANK.n} cards</h2><p class="soft" style="margin:0">No aplicativo, o Anki guardaria as suas notas e traria cada card de volta assim:</p>
  <ul><li><span>Fácil, voltam em 4 dias</span><b>${ct[3]}</b></li><li><span>Bom, voltam em 1 dia</span><b>${ct[2]}</b></li><li><span>Difícil, voltam em menos de 10 minutos</span><b>${ct[1]}</b></li><li><span>Vezes que você pediu "De novo"</span><b>${rep}</b></li></ul>
  <p style="margin:0 0 16px">O baralho completo de Direito Constitucional tem <b>1.706 cards</b>, neste mesmo formato.</p>
- <div class="btns"><a class="btn y" href="#avulsas" data-ev="anki-fim-isoladas">Ver as disciplinas isoladas</a><a class="btn alt" href="amostras/" data-ev="anki-fim-amostras">Baixar amostra grátis</a><button type="button" class="btn alt" id="ankre2">Fazer de novo</button></div>`}
+ <div class="btns"><a class="btn y" href="#avulsas" data-ev="anki-fim-isoladas">Ver as disciplinas isoladas</a><a class="btn" href="#fiscal" data-ev="anki-fim-combos">Ver os combos</a><a class="btn alt" href="amostras/" data-ev="anki-fim-amostras">Baixar amostra grátis</a><button type="button" class="btn alt" id="ankre2">Fazer de novo</button></div>`}
 function ankStart(){const go=()=>{const D=window.EMDEMO;ANK.n=D.cards.length;ANK.q=D.cards.map((c,i)=>i);ANK.i=0;ANK.side="q";ANK.log={};ANK.ok=true;$("ank").hidden=false;$("ankend").hidden=true;ankDraw()};
  if(window.EMDEMO)return go();if(ANK.loading)return;ANK.loading=true;
  const s=document.createElement("script");s.src="demo/anki-dc.js";s.onload=go;s.onerror=()=>{ANK.loading=false;$("ankpos").textContent="Não carregou. Atualize a página."};document.head.appendChild(s)}
@@ -860,7 +868,10 @@ function ankKey(e){if((location.hash.slice(1)||"")!=="anki"&&alias[location.hash
  if(e.key===" "||e.key==="Enter"){if(ANK.side==="q"){e.preventDefault();ankAct("show")}}else if(/^[1-4]$/.test(e.key)&&ANK.side==="a")ankAct(+e.key-1)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ankbot button");if(b)ankAct(b.dataset.a);if(e.target.closest&&e.target.closest("#ankre,#ankre2")){ANK.ok=false;ankStart()}});
 addEventListener("keydown",ankKey);
-const ankMaybe=()=>{const h=location.hash.slice(1);if((alias[h]||h)==="anki"&&!ANK.ok)ankStart()};addEventListener("hashchange",ankMaybe);ankMaybe();
+const ankMaybe=()=>{const h=location.hash.slice(1)||"inicio",v=alias[h]||h,slot=$(v==="anki"?"ank-page":"ank-home");
+ if(v==="anki"||v==="inicio"||(!views.includes(v)&&!P[v])){if($("ank").parentNode!==slot){slot.append($("ank"),$("ankend"));if(ANK.ok&&!$("ank").hidden)ankDraw()}if(!ANK.ok)ankStart()}};
+addEventListener("hashchange",ankMaybe);ankMaybe();
+if(window.IntersectionObserver)new IntersectionObserver(es=>document.body.classList.toggle("in-ank",es[0].isIntersecting),{rootMargin:"0px 0px -90px 0px"}).observe($("ank"));
 addEventListener("hashchange",route);route();
 }
 </script>
