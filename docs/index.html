@@ -457,8 +457,43 @@ body.in-ank .buybar.show{display:none}
 .hcta{justify-content:center;margin-top:26px}
 .hproof{justify-content:center;margin-top:18px;font-size:14.5px}
 @media(max-width:1320px){.hcta,.hproof{justify-content:flex-start}}
+/* leque: no computador os dois lados do cartão escuro têm o mesmo número de cartões (ver o script).
+   .fora = cartão que só aparece na fila do celular; .todos = cartão "todos os combos", só no computador;
+   .l4 = quatro por lado, em cartões mais estreitos e sem a lista de números. */
+.hfora{position:relative;z-index:3;margin:4px 0 0;max-width:none;font-size:15.5px;color:var(--soft)}
+.hfora a{color:var(--ink);font-weight:700}
+.leque .lq.todos{display:none}
+@media(min-width:1321px){
+ .hfora{text-align:center;margin-top:10px}
+ .leque .lq.fora{display:none}
+ .leque .lq.todos{display:flex}
+ .leque.l4 .lq{width:min(168px,11.2vw);min-height:226px;transform:rotate(calc(var(--d)*3.3deg)) translateY(calc(var(--a)*var(--a)*4.6px))}
+ .leque.l4 .lq.mid{width:min(204px,14.4vw);min-height:258px}
+ .leque.l4 .lq b{font-size:18px}.leque.l4 .lq.mid b{font-size:22px}
+ .leque.l4 .lq .cg{font-size:13.5px}.leque.l4 .lq .k{white-space:nowrap}
+ .leque.l4 .lq:not(.mid) ul{display:none}
+ .leque.l4 .lq:hover{transform:rotate(0) translateY(-12px)}
+ .leque.l4 .lq:active{transform:rotate(0) translateY(-6px) scale(.985)}
+}
 @media(max-width:560px){.hcta .btn{flex:1 1 100%}.hproof{gap:4px 18px}.hproof span:nth-child(n+3){display:none}}
 .lq{position:relative}
+/* artes da marca: parada (imagem) e movimento (vídeo por cima, só enquanto toca), as duas sobre o mesmo papel */
+.arte{position:relative;display:block;flex:none;line-height:0}
+.arte img{display:block;width:auto;height:auto;max-width:100%}
+.arte video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;pointer-events:none}
+.arte.on video{opacity:1}
+/* capa: a arte da área no alto de cada cartão do leque */
+.lq .cap{display:flex;align-items:center;justify-content:center;height:98px;margin:-16px -16px 4px;background:var(--paper);border-bottom:1.5px solid rgba(22,22,22,.14);border-radius:14px 14px 0 0}
+.lq .cap .arte img{height:80px}
+.lq.ca .k{display:none}
+.leque:not(.teste) .lq.ca li:nth-child(3){display:none}
+@media(min-width:1321px){
+ .leque.art{margin-top:24px}.leque.art .lq.ca{min-height:298px}.leque.art .lq.mid{min-height:330px}
+ .lq.L .cap{margin-right:-32px;padding-right:30px}.lq.R .cap{margin-left:-34px;padding-left:30px}
+ .leque.l4 .lq .cap{height:80px}.leque.l4 .lq .cap .arte img{height:64px}
+ .leque.l4.art .lq.ca{min-height:248px}.leque.l4.art .lq.mid{min-height:280px}
+}
+@media(max-width:1320px){.leque.art{align-items:stretch}.leque.art .lq.L,.leque.art .lq.R{padding:16px}.leque.art .lq.ca{min-height:266px}.lq .cap{height:88px}.lq .cap .arte img{height:70px}}
 .lq::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
 .lq li::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.4l3 3 6-6.6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.4l3 3 6-6.6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 /* a virada: texto grande que acende conforme a leitura */
@@ -524,6 +559,17 @@ body.in-ank .buybar.show{display:none}
 .arf{position:relative;background:#fff;border:1.5px solid var(--rule);border-radius:0 var(--r) var(--r) var(--r);box-shadow:var(--sh)}
 .arf::before{content:attr(data-aba);position:absolute;left:-1.5px;top:-32px;height:32px;padding:0 16px;border:1.5px solid var(--rule);border-bottom:0;border-radius:10px 10px 0 0;background:var(--c,var(--y));font:600 13.5px/32px var(--mono);letter-spacing:.02em;white-space:nowrap}
 .arf.g{--c:var(--g)}.arf.b{--c:var(--b)}
+.arf.tem{display:grid;grid-template-columns:172px minmax(0,1fr)}
+.arcap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 14px;background:var(--paper);border-right:1px solid var(--rule);border-radius:0 0 0 calc(var(--r) - 2px)}
+.arcap .arte img{width:124px}
+.arcap .arte+.arte img{width:112px}
+.arcap .cx{margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:var(--soft);max-width:none}
+.arcap .cx b{display:block;font-size:15px;color:var(--ink)}
+.lins{min-width:0}
+.minis{display:flex;gap:8px}
+.minis .arte{padding:5px 8px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.minis .arte img{height:44px}
+@media(max-width:900px){.arf.tem{display:block}.arcap{flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 18px;border-right:0;border-bottom:1px solid var(--rule);border-radius:0 calc(var(--r) - 2px) 0 0}.arcap .arte img,.arcap .arte+.arte img{width:auto;height:58px}.arcap .cx{text-align:left;margin-left:2px}}
 .lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 30px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--rule)}
 .lin:last-child{border-bottom:0;border-radius:0 0 var(--r) var(--r)}
 .lin h3{font-size:clamp(19px,1.9vw,22px);margin:0 0 5px;line-height:1.2}
@@ -580,6 +626,59 @@ body.in-ank .buybar.show{display:none}
  .yband .hl.sw.in::before{clip-path:inset(-30% -10% -30% -10%)}
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:1321px){.mo .hv7 .leque .lq{animation:deal .75s var(--out) backwards;animation-delay:calc(.2s + var(--a)*65ms)}}
+/* página do combo: topo de venda (preço e botão antes de qualquer rolagem) e fecho com passos, garantia, perguntas e chamada */
+.ptopo{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"h c" "f c";grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,60px);align-items:start;margin-bottom:clamp(36px,5vw,60px)}
+.pt-l{grid-area:h;min-width:0}
+.pt-l h1,.pt-l h2{margin:0}
+.pt-l .lead{margin-top:12px}
+.pt-h{margin:14px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:600;max-width:30em}
+.pt-l h2{font-size:clamp(30px,4vw,48px)}
+.ptopo>.figs{grid-area:f;margin:30px 0 0!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ptopo>.figs strong{font-size:clamp(30px,3.1vw,44px)}
+.ptopo>.figs span{font-size:15px}
+.pt-f{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;margin:22px 0 0;padding:0;font-size:16.5px;color:var(--soft)}
+.pt-f b{color:var(--ink);font-weight:800}
+.ptopo.tf .pt-f{display:none}
+.pt-c{grid-area:c;position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.pt-c .cap{display:flex;align-items:center;justify-content:center;height:116px;margin:-20px -20px 18px;background:var(--paper);border-bottom:1.5px solid rgba(22,22,22,.14);border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+.pt-c .cap .arte img{height:92px}
+.pt-p strong{display:block;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.cupl{display:block;margin-top:9px;font-size:15px;line-height:1.35;color:var(--ok);font-weight:700}
+.cupl code{font:600 13px var(--mono);background:var(--okbg);padding:2px 7px;border-radius:6px;border:1px dashed var(--ok)}
+.pt-c .btn{margin:16px 0 0;width:100%;padding-inline:12px}
+.pt-s{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--soft);text-align:center;max-width:none}
+.pt-c .direto{margin-top:12px}
+.vertudo{display:none}
+.pcomo{max-width:860px}.pcomo .rows{margin-top:16px}.pcomo .rows h3{margin:0 0 4px}.pcomo .rows p{margin:0}
+.faq details ul{margin:0 0 16px;padding-left:20px;color:#33332f}
+.faq details li{margin-top:4px}
+#pfim .yband .btns,#pfim-f .yband .btns{margin-top:28px}
+@media(max-width:860px){
+ #v-produto>.band:first-child{padding-top:26px}
+ .ptopo{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "c";grid-template-rows:auto;row-gap:20px}
+ .ptopo>.figs,.pt-h{display:none}
+ .pt-f,.ptopo.tf .pt-f{display:flex;margin-top:14px;font-size:15.5px;gap:4px 18px}
+ .pt-c{padding:16px}
+ .pt-c .cap{position:absolute;right:12px;top:12px;height:auto;margin:0;border:1px solid var(--rule);border-radius:12px}
+ .pt-c .cap{padding:4px 7px}
+ .pt-c .cap .arte img{height:46px}
+ .pt-p strong{font-size:38px;padding-right:86px}
+ .cupl{margin-top:14px}
+ .disc.corta>li:nth-child(n+7){display:none}
+ .vertudo{display:inline-flex;margin-top:14px}
+}
+/* aviso de medição: curto e sem a cor do botão de compra. No celular só entra depois da primeira rolagem, sai da frente
+   enquanto o card está na tela e não esconde mais a barra de compra */
+.consent p{max-width:none}
+@media(max-width:860px){
+ .consent{display:flex;align-items:center;gap:10px;left:8px;right:8px;bottom:8px;padding:8px 8px 8px 12px;border-width:1.5px}
+ .consent[hidden],body:not(.scrolled) .consent,body.in-ank .consent{display:none}
+ .consent p{margin:0;flex:1;font-size:12.5px;line-height:1.35}
+ .consent .row{flex:none;flex-wrap:nowrap;gap:6px}
+ .consent .btn.xs{min-height:40px;padding:0 12px;font-size:14px}
+ body.tem-barra.scrolled .consent{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ body.has-consent.scrolled:not(.in-ank) .buybar.show{display:flex}
+}
 </style>
 </head>
 <body>
@@ -628,6 +727,7 @@ body.in-ank .buybar.show{display:none}
       <div class="proof hproof"><span><b>Pagamento único</b> na Hotmart</span><span><b>7 dias</b> de garantia</span><span><b>Acesso</b> logo após a compra</span><span>Computador e celular</span></div>
     </div>
     <div class="leque" id="leque"></div>
+    <p class="hfora">Seu concurso ainda não está aqui? <a href="#avulsas" data-ev="hero-isoladas">Comece por uma disciplina isolada, por R$ 50</a></p>
   </div>
   <div class="wrap hero" id="experimente">
     <div class="heroleft">
@@ -764,14 +864,14 @@ body.in-ank .buybar.show{display:none}
 
   <div class="band"><div class="wrap faq" style="max-width:860px">
     <h2>Perguntas <span class="hl b">frequentes</span></h2>
-    <details id="faq-cupom" hidden><summary>Como uso o cupom?</summary><p>Copie o código e cole no campo "cupom de desconto" do checkout da Hotmart antes de pagar. O botão "Quero meu desconto" já abre o checkout com o código preenchido. O desconto vale só nos combos.</p></details>
-    <details><summary>Nunca usei o Anki. Vou conseguir?</summary><p>Vai. São 4 passos, mostrados nesta página com telas reais do aplicativo. O guia "Comece aqui" e o vídeo também ficam na área de membros. <a href="#tutorial" data-go="tutorial">Ver os 4 passos</a></p></details>
-    <details><summary>As questões são de prova mesmo?</summary><p>Cada questão real vem com banca, órgão e ano. São 5.688 no combo Auditor e 4.619 no Analista. Quando não havia questão real de um tópico, o card é nosso e vem marcado como autoral.</p></details>
-    <details><summary>Quando recebo?</summary><p>Logo depois da confirmação do pagamento, na área de membros da Hotmart. Nos combos da Receita, a Parte 1 fica liberada na hora e a Parte 2 no 8º dia após a compra. Nas disciplinas isoladas e nos combos policiais, tudo é liberado na hora.</p></details>
+    <details id="faq-cupom" data-f="cupom" hidden><summary>Como uso o cupom?</summary><p>Copie o código e cole no campo "cupom de desconto" do checkout da Hotmart antes de pagar. O botão "Quero meu desconto" já abre o checkout com o código preenchido. O desconto vale só nos combos.</p></details>
+    <details data-f="anki"><summary>Nunca usei o Anki. Vou conseguir?</summary><p>Vai. São 4 passos, mostrados nesta página com telas reais do aplicativo. O guia "Comece aqui" e o vídeo também ficam na área de membros. <a href="#tutorial" data-go="tutorial">Ver os 4 passos</a></p></details>
+    <details data-f="reais"><summary>As questões são de prova mesmo?</summary><p>Cada questão real vem com banca, órgão e ano. São 5.688 no combo Auditor e 4.619 no Analista. Quando não havia questão real de um tópico, o card é nosso e vem marcado como autoral.</p></details>
+    <details data-f="quando"><summary>Quando recebo?</summary><p>Logo depois da confirmação do pagamento, na área de membros da Hotmart. Em alguns combos a entrega vem em duas partes: a Parte 1 na hora e a Parte 2 no 8º dia após a compra. A página de cada combo diz como é a dele. As disciplinas isoladas são liberadas na hora.</p></details>
     <details><summary>Comprei uma isolada e quero o combo. Perco o que estudei?</summary><p>Não. Os cards em comum têm a mesma identidade nos dois arquivos. Ao importar o combo, o Anki reconhece os que você já tem e mantém o histórico de revisão.</p></details>
-    <details><summary>E se a lei mudar?</summary><p>Durante os 12 meses de acesso, as versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.</p></details>
+    <details data-f="lei"><summary>E se a lei mudar?</summary><p>Durante os 12 meses de acesso, as versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.</p></details>
     <details><summary>Funciona no celular?</summary><p>Sim. O AnkiDroid, no Android, é grátis. No iPhone, o AnkiMobile é pago na loja da Apple. Também dá para estudar no computador.</p></details>
-    <details><summary>Qual a diferença entre o combo Auditor e o Analista?</summary><p>Cada um segue as disciplinas do edital do seu cargo: 15 no Auditor-Fiscal e 11 no Analista-Tributário. O Analista não tem Economia, Auditoria nem Comércio Internacional, e a Contabilidade tem escopo menor.</p></details>
+    <details data-f="rfb"><summary>Qual a diferença entre o combo Auditor e o Analista?</summary><p>Cada um segue as disciplinas do edital do seu cargo: 15 no Auditor-Fiscal e 11 no Analista-Tributário. O Analista não tem Economia, Auditoria nem Comércio Internacional, e a Contabilidade tem escopo menor.</p></details>
     <details><summary>Promete aprovação?</summary><p>Não. O material organiza a revisão e treina questão de prova. A aprovação depende do seu estudo.</p></details>
   </div></div>
 
@@ -833,7 +933,7 @@ body.in-ank .buybar.show{display:none}
     <li><span class="dot">1</span><div><h2 class="h3">Compra na Hotmart</h2><p>O botão de compra abre o checkout da Hotmart, por Pix ou cartão. Se tiver cupom, ele vai preenchido.</p></div></li>
     <li><span class="dot">2</span><div><h2 class="h3">Área de membros</h2><p>O acesso chega no seu e-mail, com login da Hotmart, e vale por 12 meses.</p></div></li>
     <li><span class="dot">3</span><div><h2 class="h3">Guia e vídeo "Comece aqui"</h2><p>Mostram como instalar o Anki e importar o arquivo, no computador e no celular.</p></div></li>
-    <li><span class="dot">4</span><div><h2 class="h3">Baixe e importe</h2><p>Nos combos da Receita, a Parte 1 fica liberada na hora e a Parte 2 no 8º dia. Isoladas e combos policiais liberam tudo na hora.</p></div></li>
+    <li><span class="dot">4</span><div><h2 class="h3">Baixe e importe</h2><p>Em alguns combos a entrega vem em duas partes: a Parte 1 na hora e a Parte 2 no 8º dia. A página de cada combo diz como é a dele. As isoladas liberam tudo na hora.</p></div></li>
     <li><span class="dot">5</span><div><h2 class="h3">Atualizações</h2><p>Versão nova sai na área de membros. Importe por cima: o Anki atualiza os cards e mantém o seu histórico.</p></div></li>
   </ol>
 </div></div></section>
@@ -1173,6 +1273,14 @@ addEventListener("hashchange",route);route();
 /* v7: página de venda. Faixa de prazo, oferta por área, rodapé, rolagem até a seção e movimento.
    Tudo o que lista combos sai da tabela P e dos cards da estante: um combo novo aparece sozinho. */
 const MO=document.documentElement.classList.contains("mo");
+/* artes da marca, uma por área: traço preto com passada de marca-texto, sobre papel.
+   [largura, altura, tem movimento, cor do cartão]. Parada em img/arte/, movimento em media/arte/ (vídeo curto, sem som). */
+const ARTE={planilha:[314,274,1,"c1"],digital:[302,222,1,"c3"],cadeado:[440,302,1,"c2"],prancheta:[310,270,1,"c2"],livro:[304,220,0,"c1"],grafico:[286,220,0,"c3"]};
+const arteDe=k=>k==="avulsas"?"prancheta":!P[k]?"":P[k].area==="fiscal"?"planilha":/^pf-/.test(k)?"digital":P[k].area==="policial"?"cadeado":"";
+let ligaArte=()=>{},desligaArte=()=>{};
+/* números de um combo, lidos do card da estante: [["Cards","18.849"],["Disciplinas do edital","15"],…] */
+const ficha=k=>{const tp=$("prods"),a=tp&&tp.content&&[...tp.content.querySelectorAll("article.prod")].find(x=>x.querySelector(`a.btn[href="#${k}"]`));return a?[...a.querySelectorAll("li")].map(li=>[li.children[0].textContent.trim(),li.children[1].textContent.trim()]):[]};
+const arte=a=>{const d=ARTE[a];return d?`<span class="arte"${d[2]?` data-a="${a}"`:""}><img src="img/arte/${a}.webp" width="${d[0]}" height="${d[1]}" alt="" decoding="async"></span>`:""};
 /* dentro da home a rolagem é suave. Vindo de outra página o salto é direto e se corrige uma vez,
    porque os cards reais ainda estão tomando altura quando a home volta a aparecer. */
 const vai=(id,suave)=>{const el=$(id);if(!el)return;const y=()=>Math.round(scrollY+el.getBoundingClientRect().top-72);
@@ -1184,19 +1292,39 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!
 const SEC=["estante","experimente","tutorial","por-que-anki"];
 const secao=()=>{const h=location.hash.slice(1);if(SEC.includes(h)&&$("v-inicio").classList.contains("on"))requestAnimationFrame(()=>vai(h))};
 addEventListener("hashchange",secao);secao();
-/* faixa do topo: só prazo e cupom que existem de verdade */
-(()=>{const s=$("strip");if(!s)return;if(dd<1){s.hidden=true;return}
- $("sprazo").innerHTML=`Faltam <b>${dd+(dd===1?" dia":" dias")}</b> para a prova da Receita<span class="x"> Federal</span>`;const c=CUP.rfb,sc=$("scup");
- if(CUPONS_ATIVOS&&c)sc.innerHTML=`Cupom <code>${c.code}</code> dá ${c.pct}%<span class="x"> de desconto nos combos da Receita</span>`;else sc.hidden=true})();
+/* leque do topo no computador: o cartão escuro fica no centro e cada lado leva o mesmo número de cartões.
+   As isoladas só entram quando fecham a conta par (a linha abaixo do leque sempre leva a elas).
+   Até 6 cartões são 3 por lado; com 8, 4 por lado; acima disso o último vira "todos os combos".
+   No celular a fila continua com todos os produtos. */
+(()=>{const lq=$("leque"),mid=$("lqmid");if(!lq||!mid)return;
+ /* capa: a arte da área no alto de cada cartão, e a cor do cartão acompanha a cor da arte */
+ const veste=(t,capa)=>{if(t===mid)return;const h=t.getAttribute("href")||"",a=arteDe(t.dataset.ev==="testar-isoladas"?"avulsas":h.slice(1));if(!a)return;
+  t.classList.remove("c1","c2","c3");t.classList.add(ARTE[a][3]);if(capa){t.classList.add("ca");t.insertAdjacentHTML("afterbegin",`<span class="cap">${arte(a)}</span>`)}};
+ [...lq.children].forEach(t=>veste(t,true));lq.classList.toggle("art",!!lq.querySelector(".cap"));const l2=$("leque2");if(l2)[...l2.children].forEach(t=>veste(t,false));
+ const its=[...lq.children].filter(e=>e!==mid),iso=its.find(e=>e.getAttribute("href")==="#avulsas"),cs=its.filter(e=>e!==iso);
+ let ver=cs.length%2&&iso?[...cs,iso]:cs.slice();
+ if(ver.length>8){ver=cs.slice(0,7);const t=document.createElement("a");t.className="lq c2 todos";t.href="#estante";t.dataset.go="estante";t.dataset.ev="leque-todos";
+  t.innerHTML=`<span class="k">combos · Anki</span><b>Todos os ${cs.length} combos</b><span class="cg">a partir de ${brl(Math.min(...vend.map(k=>P[k].valor)))}</span><span class="pz"><strong>por área</strong><span>Ver</span></span>`;lq.append(t);ver.push(t)}
+ if(ver.length%2)ver.pop();
+ const m=ver.length/2;its.forEach(e=>e.classList.toggle("fora",!ver.includes(e)));lq.insertBefore(mid,ver[m]||null);
+ ver.forEach((e,i)=>{const d=i<m?i-m:i-m+1;e.style.setProperty("--d",d);e.style.setProperty("--a",Math.abs(d));e.classList.toggle("L",d<0);e.classList.toggle("R",d>0)});
+ mid.style.setProperty("--d",0);mid.style.setProperty("--a",0);lq.classList.toggle("l4",m>3);
+ /* cartão de combo sem os números (a tabela P muda de formato a cada combo): completa com os da estante */
+ const tp=$("prods"),num=k=>{const a=tp&&tp.content&&[...tp.content.querySelectorAll("article.prod")].find(x=>x.querySelector(`a.btn[href="#${k}"]`));const o={};
+  if(a)a.querySelectorAll("li").forEach(li=>{const l=li.children[0].textContent.trim().toLowerCase(),v=li.children[1].textContent.trim();if(l==="cards")o.c=v;else if(l.startsWith("disciplinas"))o.d=v});return o};
+ [[lq,"5 cards para testar",true],[$("leque2"),"5 cards de cada",false]].forEach(([box,fim,comCards])=>{if(box)[...box.querySelectorAll('a.lq[href^="#"]')].forEach(t=>{const k=t.getAttribute("href").slice(1),ul=t.querySelector("ul");
+  if(!P[k]||!ul||ul.children.length>(comCards?2:1))return;const o=num(k);if(!o.d)return;ul.innerHTML=(comCards&&o.c?`<li>${o.c} cards</li>`:"")+`<li>${o.d} disciplinas</li><li>${fim}</li>`})})})();
 /* oferta por área: cada linha é lida do card da estante (template #prods) */
 (()=>{const tp=$("prods"),box=$("areas");if(!tp||!box||!tp.content)return;
  const fato=li=>{const l=li.children[0].textContent.trim().toLowerCase(),v=li.children[1].textContent.trim();
   if(l==="formato")return"";if(l==="cards")return`<b>${v}</b> cards`;if(l.startsWith("disciplinas"))return`<b>${v}</b> disciplinas`;if(l.startsWith("questões"))return`<b>${v}</b> questões reais`;return`<b>${v}</b> ${l}`};
  const linha=a=>{const k=a.querySelector("a.btn").getAttribute("href").slice(1),d=a.querySelector(".direto"),cup=a.querySelector(".cup"),dia=a.querySelector(".dia");
-  return[P[k]?P[k].area:"",`<div class="lin"><div><h3><a href="#${k}">${a.querySelector("h3").textContent}</a></h3><p class="ft num">${[...a.querySelectorAll("li")].map(fato).filter(Boolean).join(" · ")}</p>${cup?`<div class="cup">${cup.innerHTML}</div>`:""}</div><div class="pz"><div class="pv"><strong class="num">${a.querySelector(".preco").innerHTML}</strong><small>${dia?dia.textContent.split(" · garantia")[0]:""}</small></div><div class="ac"><a class="btn y sm" href="#${k}" data-ev="oferta-${k}">Ver o combo</a>${d?`<a class="direto" href="${d.getAttribute("href")}" data-pos="oferta-home">Comprar agora</a>`:""}</div></div></div>`]};
+  return[P[k]?P[k].area:"",`<div class="lin"><div><h3><a href="#${k}">${a.querySelector("h3").textContent}</a></h3><p class="ft num">${[...a.querySelectorAll("li")].map(fato).filter(Boolean).join(" · ")}</p>${cup?`<div class="cup">${cup.innerHTML}</div>`:""}</div><div class="pz"><div class="pv"><strong class="num">${a.querySelector(".preco").innerHTML}</strong><small>${dia?dia.textContent.split(" · garantia")[0]:""}</small></div><div class="ac"><a class="btn y sm" href="#${k}" data-ev="oferta-${k}">Ver o combo</a>${d?`<a class="direto" href="${d.getAttribute("href")}" data-pos="oferta-home">Comprar agora</a>`:""}</div></div></div>`,k]};
  const L=[...tp.content.querySelectorAll("article.prod:not(.soon)")].map(linha);
- const bloco=(a,aba,cl)=>{const r=L.filter(x=>x[0]===a).map(x=>x[1]).join("");return r?`<div class="arf ${cl}" data-aba="${aba}" role="group" aria-label="${aba}">${r}</div>`:""};
- box.innerHTML=bloco("fiscal","área fiscal","")+bloco("policial","área policial","g")+`<div class="arf b" data-aba="uma disciplina só" role="group" aria-label="Disciplinas isoladas e próximos combos"><div class="lin"><div><h3><a href="#avulsas">Disciplinas isoladas</a></h3><p class="ft num"><b>${AVULSAS.length}</b> disciplinas · uma por vez · para qualquer concurso</p></div><div class="pz"><div class="pv"><strong class="num">R$ 50</strong><small>cada disciplina · 12 meses de acesso</small></div><div class="ac"><a class="btn y sm" href="#avulsas" data-ev="oferta-isoladas">Ver as ${AVULSAS.length}</a></div></div></div><div class="lin soon"><div><h3>Tribunais, bancária e outras carreiras</h3><p class="ft">Em breve, no mesmo formato. As disciplinas em comum já estão prontas nas isoladas.</p></div><div class="pz"><div class="ac"><a class="btn alt sm" href="#avulsas">Começar pelas isoladas</a></div></div></div></div>`;
+ const capa=(as,b,x)=>`<div class="arcap">${as.map(arte).join("")}<p class="cx"><b>${b}</b>${x}</p></div>`;
+ const bloco=(a,aba,cl,pri)=>{const r=L.filter(x=>x[0]===a);if(!r.length)return"";const ks=r.map(x=>x[2]),as=[...new Set(ks.map(arteDe).filter(Boolean))].sort((x,y)=>(y===pri)-(x===pri));
+  return`<div class="arf tem ${cl}" data-aba="${aba}" role="group" aria-label="${aba}">${capa(as,r.length+(r.length>1?" combos":" combo"),"a partir de "+brl(Math.min(...ks.map(k=>P[k].valor))))}<div class="lins">${r.map(x=>x[1]).join("")}</div></div>`};
+ box.innerHTML=bloco("fiscal","área fiscal","")+bloco("policial","área policial","b","digital")+`<div class="arf tem g" data-aba="uma disciplina só" role="group" aria-label="Disciplinas isoladas e próximos combos">${capa(["prancheta"],AVULSAS.length+" disciplinas","R$ 50 cada")}<div class="lins"><div class="lin"><div><h3><a href="#avulsas">Disciplinas isoladas</a></h3><p class="ft">Uma por vez, para qualquer concurso</p></div><div class="pz"><div class="pv"><strong class="num">R$ 50</strong><small>cada disciplina · 12 meses de acesso</small></div><div class="ac"><a class="btn y sm" href="#avulsas" data-ev="oferta-isoladas">Ver as ${AVULSAS.length}</a></div></div></div><div class="lin soon"><div><h3>Tribunais, bancária e outras carreiras</h3><p class="ft">Em breve, no mesmo formato. As disciplinas em comum já estão prontas nas isoladas.</p></div><div class="pz"><div class="minis">${arte("livro")}${arte("grafico")}</div><div class="ac"><a class="btn alt sm" href="#avulsas">Começar pelas isoladas</a></div></div></div></div></div>`;
  const au=P["receita-auditor"];if(au&&au.disc){const[t,r]=tot(au.disc);$("ofnum").innerHTML=`Só no combo Auditor-Fiscal são <b>${fmt(t)}</b> cards, <b>${fmt(r)}</b> deles questões reais de prova.`}})();
 /* vídeo do tutorial: botão próprio no lugar dos controles até a pessoa tocar */
 (()=>{const v=$("tutv"),b=$("vplay");if(!v||!b)return;v.controls=false;b.hidden=false;b.addEventListener("click",()=>{b.hidden=true;v.controls=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})})})();
@@ -1226,9 +1354,88 @@ if(MO&&window.IntersectionObserver){
  (()=>{const el=$("dias"),box=$("count");if(!el||!box||dd<1)return;const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
   const de=dd+9,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de-(de-dd)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5});io.observe(box)})();
 }
+/* artes paradas por padrão. O movimento só toca com o ponteiro em cima do cartão ou com a ficha da área no meio da tela,
+   termina a volta antes de parar, e não toca com movimento reduzido nem com economia de dados. */
+(()=>{const c=navigator.connection;if(!MO||!window.IntersectionObserver||(c&&c.saveData))return;
+ const liga=ligaArte=el=>{if(el._on)return;el._on=1;let v=el._v;
+  if(!v){v=el._v=document.createElement("video");v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");v.disablePictureInPicture=true;v.tabIndex=-1;v.preload="auto";
+   v.addEventListener("playing",()=>{if(el._on)el.classList.add("on")});v.addEventListener("ended",()=>{el.classList.remove("on");v.currentTime=0});v.src=`media/arte/${el.dataset.a}.mp4`;el.append(v)}
+  v.loop=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+ const desliga=desligaArte=el=>{if(!el._on)return;el._on=0;const v=el._v;if(!v)return;if(v.paused||!el.classList.contains("on")){v.pause();el.classList.remove("on")}else v.loop=false};
+ if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".lq .arte[data-a]").forEach(a=>{const t=a.closest(".lq");
+  t.addEventListener("pointerenter",()=>liga(a));t.addEventListener("pointerleave",()=>desliga(a));t.addEventListener("focus",()=>liga(a));t.addEventListener("blur",()=>desliga(a))});
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?liga(e.target):desliga(e.target)),{rootMargin:"-28% 0px -28% 0px"});
+ document.querySelectorAll(".arcap .arte[data-a]").forEach(a=>io.observe(a))})();
+/* dias até a prova: a da Receita vem da contagem do site; nas outras, da data que a própria página do combo informa */
+const MES={janeiro:0,fevereiro:1,"março":2,abril:3,maio:4,junho:5,julho:6,agosto:7,setembro:8,outubro:9,novembro:10,dezembro:11};
+const diasProva=(p,box)=>{if(p.area==="fiscal")return dd;const m=/prova prevista para (\d{1,2}) de ([a-zç]+) de (\d{4})/i.exec(box&&box.textContent||""),mm=m?MES[m[2].toLowerCase()]:null;if(mm==null)return 0;
+ const h=new Date();return Math.max(0,Math.round((new Date(+m[3],mm,+m[1])-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5))};
+const daProva=p=>p.area==="fiscal"?"da Receita":"da "+p.cod.split(" · ")[0];
+const nDias=n=>n+(n===1?" dia":" dias");
+/* faixa do topo: só prazo e cupom que existem de verdade, e sempre os do concurso que está na tela */
+const faixa=()=>{const s=$("strip");if(!s)return;let k=location.hash.slice(1);k=alias[k]||k;const p=P[k],sp=$("sprazo"),sc=$("scup"),u=s.querySelector("u");
+ const cup=c=>c&&CUPONS_ATIVOS?`Cupom <code>${c.code}</code> dá ${c.pct}%<span class="x"> de desconto ${c.label}</span>`:"";
+ let prazo="",cu="";
+ if(p&&p.area!=="fiscal"){const n=diasProva(p,$("produto"));prazo=n>0?`Faltam <b>${nDias(n)}</b> para a prova ${daProva(p)}`:"";cu=cup(CUP[p.cup]);s.href="#"+k}
+ else if(k==="policial"){s.href="#policial"}
+ else{prazo=dd>0?`Faltam <b>${nDias(dd)}</b> para a prova da Receita<span class="x"> Federal</span>`:"";cu=prazo?cup(CUP.rfb):"";s.href=p?"#"+k:"#fiscal"}
+ sp.innerHTML=prazo;sp.hidden=!prazo;sc.innerHTML=cu;sc.hidden=!cu;if(u)u.hidden=!!p||k==="fiscal";s.hidden=!prazo&&!cu};
+/* página do combo como página de venda. produto() e ankiPane() desenham a ficha técnica e outra frente de trabalho mexe nelas,
+   então isto monta por cima do que já está na tela, sem tocar nas funções: preço e botão sobem para o topo (lidos do quadro de
+   compra da própria página) e, no fim, entram os 3 passos, a garantia, as perguntas e a chamada final. Vale na página de cada
+   combo e na aba aberta da área fiscal. */
+const topo=(box,k)=>{const p=P[k];if(!p||!p.buy||!box||box.querySelector(".ptopo"))return;
+ const qd=box.querySelector("aside.box"),bt=qd&&qd.querySelector('a.btn.y[href^="http"]');if(!bt)return;
+ const h1=box.querySelector("h1"),cod=h1&&h1.previousElementSibling,lead=h1&&h1.nextElementSibling,figs=box.querySelector(".figs");
+ const c=CUPONS_ATIVOS&&CUP[p.cup]||null,a=arteDe(k),temCard=!!box.querySelector(".ankslot");
+ const fs=ficha(k).filter(x=>x[0]!=="Formato").map(x=>`<li><b class="num">${x[1]}</b> ${x[0].toLowerCase()}</li>`).join("");
+ const t=document.createElement("div");t.className="ptopo"+(figs?" tf":"");
+ t.innerHTML=`<div class="pt-l"></div><aside class="pt-c" aria-label="Comprar ${p.curto}">${a?`<span class="cap">${arte(a)}</span>`:""}<div class="pt-p"><strong class="num">${brl(p.valor)}</strong>${c?`<span class="cupl"><b class="num">${brl(comCupom(p))}</b> com o cupom <code>${c.code}</code></span>`:""}</div><a class="btn y" href="${bt.getAttribute("href")}" data-pos="${h1?"produto":"area"}-topo">${bt.textContent}</a><p class="pt-s">${p.disc?"Pagamento único na Hotmart<br>12 meses de acesso · 7 dias de garantia":"Pagamento único na Hotmart · 7 dias de garantia"}</p>${temCard?`<a class="direto" href="#" data-card>Responder 5 cards antes de comprar</a>`:""}</aside>`;
+ const L=t.firstChild;
+ if(h1){if(cod&&cod.classList.contains("mono"))L.append(cod);L.append(h1);if(lead&&lead.classList.contains("lead"))L.append(lead)}
+ else L.innerHTML=`<h2>${p.curto}</h2><p class="lead soft">${p.sub}</p>`;
+ L.insertAdjacentHTML("beforeend",`<p class="pt-h">Você responde, e o Anki traz cada card de volta antes de você esquecer.</p>`+(fs?`<ul class="pt-f">${fs}</ul>`:""));
+ if(figs)t.append(figs);
+ box.prepend(t);
+ const ar=t.querySelector(".arte[data-a]"),cx=t.querySelector(".pt-c");if(ar){cx.addEventListener("pointerenter",()=>ligaArte(ar));cx.addEventListener("pointerleave",()=>desligaArte(ar));
+  /* uma volta do desenho quando o quadro aparece, depois para */
+  if(box.closest(".view.on")){ligaArte(ar);setTimeout(()=>desligaArte(ar),700)}}
+ /* no celular a lista de disciplinas abre com 6 linhas, para o quadro de compra completo não ficar a 15 linhas de distância */
+ const dl=box.querySelector("ol.disc");if(dl&&dl.children.length>8&&!dl.classList.contains("corta")){dl.classList.add("corta");const b=document.createElement("button");b.type="button";b.className="btn alt sm vertudo";b.textContent=`Ver as ${dl.children.length} disciplinas`;b.onclick=()=>{dl.classList.remove("corta");b.remove()};dl.after(b)}};
+const fecho=(fim,k,box)=>{const p=P[k],qd=box&&box.querySelector("aside.box"),bt=qd&&qd.querySelector('a.btn.y[href^="http"]');
+ if(!p||!bt){fim.innerHTML="";delete fim.dataset.k;return}
+ if(fim.dataset.k===k)return;fim.dataset.k=k;
+ const c=CUPONS_ATIVOS&&CUP[p.cup]||null,temCard=!!box.querySelector(".ankslot"),dp=diasProva(p,box),pos=fim.id==="pfim"?"produto-final":"area-final";
+ const clona=q=>{const e=document.querySelector("#v-inicio "+q),b=e&&e.closest(".band").cloneNode(true);if(b){b.removeAttribute("id");b.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));b.querySelectorAll(".arm,.sw").forEach(x=>x.classList.remove("arm","go","sw","in"))}return b};
+ const g=clona(".guar"),f=clona(".faq"),pq=clona("#por-que-anki>.wrap");
+ /* o porquê do Anki fecha com o card deste combo, sem mandar o visitante para outra página */
+ if(pq){const fe=pq.querySelector(".fecha");if(fe){if(temCard)fe.innerHTML=`<a class="btn y" href="#" data-card>Responder 5 cards deste combo</a>`;else fe.remove()}}
+ if(f){const q=n=>f.querySelector(`[data-f="${n}"]`),tx=(n,h)=>{const e=q(n);if(e)e.querySelector("p").innerHTML=h},tira=n=>{const e=q(n);if(e)e.remove()};
+  if(c)tx("cupom",`O botão de compra desta página já abre o checkout da Hotmart com o código <code>${c.code}</code> preenchido, com ${c.pct}% de desconto. Se preferir, copie o código e cole no campo "cupom de desconto" antes de pagar.`);else tira("cupom");
+  const an=q("anki");if(an)an.querySelector("p").innerHTML=an.querySelector("p").innerHTML.replace("mostrados nesta página","mostrados na página inicial");
+  if(p.area!=="fiscal"){tira("rfb");const r=ficha(k).find(x=>/^quest/i.test(x[0]));tx("reais",`Cada questão real vem com banca, órgão e ano.${r?` São ${r[1]} neste combo.`:""} Quando não havia questão real de um tópico, o card é nosso e vem marcado como autoral.`)}
+  if(!p.disc)tx("lei","As versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.");
+  const en=[...qd.querySelectorAll("li")].map(li=>li.textContent.trim()).filter(x=>/liberad|arquivo/i.test(x)),qe=q("quando");
+  if(qe){qe.querySelector("p").textContent="O acesso chega por e-mail logo depois da confirmação do pagamento, na área de membros da Hotmart."+(en.length?" Neste combo:":"");if(en.length)qe.insertAdjacentHTML("beforeend",`<ul>${en.map(x=>`<li>${x}</li>`).join("")}</ul>`)}}
+ const compra=cl=>`<a class="btn${cl}" href="${bt.getAttribute("href")}" data-pos="${pos}">${bt.textContent}</a>`;
+ fim.innerHTML=(pq?pq.outerHTML:"")+`<div class="band"><div class="wrap pcomo"><h2>Do pagamento ao primeiro card em <span class="hl">3 passos</span></h2>
+  <ol class="rows"><li><span class="dot">1</span><div><h3 class="h3">Compra na Hotmart</h3><p>O botão abre o checkout da Hotmart, por Pix ou cartão.${c?` O cupom ${c.code} já vai preenchido.`:""}</p></div></li>
+  <li><span class="dot">2</span><div><h3 class="h3">Acesso no seu e-mail</h3><p>O login da área de membros chega logo depois da confirmação do pagamento.</p></div></li>
+  <li><span class="dot">3</span><div><h3 class="h3">Importa no Anki e responde o primeiro card</h3><p>O passo a passo de instalar e importar está neste site, com telas reais, no computador e no celular. <a href="#tutorial" data-go="tutorial">Ver os 4 passos</a></p></div></li></ol></div></div>`
+  +(g?g.outerHTML:"")+(f?f.outerHTML:"")
+  +`<div class="band yband"><div class="wrap"><h2>Está tudo pronto. Só falta você responder o <span class="hl">primeiro card</span></h2><p class="lead">${dp>0?`Faltam ${nDias(dp)} para a prova ${daProva(p)}. `:""}Comece hoje e teste no seu Anki, com 7 dias de garantia.</p><div class="btns" style="justify-content:center">${compra("")}${temCard?`<a class="btn alt" href="#" data-card>Responder 5 cards antes</a>`:""}</div></div></div>`};
+const vende=()=>{let k=location.hash.slice(1);k=alias[k]||k;const sec=$("v-produto"),box=$("produto");
+ if(sec&&box){let fim=$("pfim");if(!fim){fim=document.createElement("div");fim.id="pfim";sec.append(fim)}if(P[k]){topo(box,k);fecho(fim,k,box)}else{fim.innerHTML="";delete fim.dataset.k}}
+ const fs=$("v-fiscal"),pr=$("pane-receita"),aba=fs&&fs.querySelector('.tabs [aria-selected="true"]'),pane=pr&&pr.querySelector(".pane");
+ if(fs&&pane&&aba){let fim=$("pfim-f");if(!fim){fim=document.createElement("div");fim.id="pfim-f";fs.firstElementChild.after(fim)}topo(pane,aba.dataset.t);fecho(fim,aba.dataset.t,pane)}
+ document.body.classList.toggle("tem-barra",$("buybar").classList.contains("show"));faixa()};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-card]");if(!a)return;e.preventDefault();const q=document.querySelector(".view.on .ankslot");if(q)scrollTo({top:Math.round(scrollY+q.getBoundingClientRect().top-84),behavior:MO?"smooth":"auto"})});
+addEventListener("hashchange",vende);
+if(window.MutationObserver)[$("produto"),$("pane-receita")].forEach(e=>e&&new MutationObserver(vende).observe(e,{childList:true}));
+vende();
 }
 </script>
-<div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Usamos medição de visitas (Google Analytics, Pixel da Meta e Pixel do TikTok) para melhorar o site. Só gravamos cookies se você aceitar. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn y xs" id="c-ok">Aceitar medição</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Cookies de medição (Google, Meta e TikTok) só com o seu aceite. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn xs" id="c-ok">Aceitar</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
 <script>
 /* MEDIÇÃO. Cole os IDs para ligar; vazio = nada é carregado e nada é medido.
    GA4_ID: "G-XXXXXXXXXX" (Google Analytics 4). PIXEL_ID: número do Pixel da Meta. */
@@ -1284,7 +1491,7 @@ function pos(a){if(a.dataset.pos)return a.dataset.pos;
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href*='pay.hotmart.com']");
   if(a){const[prod,val]=prodOf(a.href);const po=pos(a);
-    try{const u=new URL(a.href);u.searchParams.set("src","site_"+(prod==="gm-maraba"?"gm":prod==="receita-auditor"?"aud":prod==="receita-analista"?"ana":"x")+"_"+po);if(utm)u.searchParams.set("sck",utm.slice(0,40));a.href=u.toString()}catch(x){}
+    try{const u=new URL(a.href);u.searchParams.set("src","site_"+(prod==="gm-maraba"?"gm":prod==="receita-auditor"?"aud":prod==="receita-analista"?"ana":prod==="outro"?"x":prod.split("-")[0])+"_"+po);if(utm)u.searchParams.set("sck",utm.slice(0,40));a.href=u.toString()}catch(x){}
     const cupom=/offDiscount=/.test(a.href);
     ev("checkout_click",{produto:prod,posicao:po,cupom:cupom?"sim":"nao",value:val});
     if(cupom)ev("cupom_no_checkout",{produto:prod,posicao:po});
