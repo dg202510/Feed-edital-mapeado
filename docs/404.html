@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edital Mapeado</title>
+<script>
+/* Endereço que não existe: tira o prefixo do endereço antigo (/Feed-edital-mapeado/), se houver, ou volta para o início.
+   A consulta (?b=...) e a âncora (#...) seguem junto. */
+(function () {
+  var p = location.pathname.replace(/^\/Feed-edital-mapeado(?=\/|$)/i, '');
+  if (p !== location.pathname) { location.replace((p || '/') + location.search + location.hash); return; }
+  location.replace('/');
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+<style>body{margin:0;padding:48px 24px;background:#FBFBF8;color:#161616;font:18px/1.5 system-ui,sans-serif}a{color:#161616}</style>
+</head>
+<body>
+<p>Esta página não existe. <a href="/">Ir para o início do Edital Mapeado</a></p>
+</body>
+</html>
