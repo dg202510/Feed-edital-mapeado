@@ -717,6 +717,7 @@ body.in-ank .buybar.show{display:none}
     <a href="#fiscal">Área fiscal</a>
     <a href="#policial">Área policial</a>
     <a href="#bancos">Área bancária</a>
+    <a href="#educacao">Educação</a>
     <a href="#tribunais">Tribunais</a>
     <a href="#avulsas">Disciplinas isoladas</a>
     <a href="#anki">Anki sem baixar</a>
@@ -732,6 +733,7 @@ body.in-ank .buybar.show{display:none}
   <a href="#fiscal">Área fiscal<span class="num">Receita Federal</span></a>
   <a href="#policial">Área policial<span class="num">PF, PM e Polícia Civil</span></a>
   <a href="#bancos">Área bancária<span class="num">Banco do Brasil e BNB</span></a>
+  <a href="#educacao">Área de educação<span class="num">SEEDF-DF Pedagogia</span></a>
   <a href="#tribunais">Tribunais<span class="num">em breve</span></a>
   <a href="#em-breve">Caixa e INSS<span class="num">em breve</span></a>
   <p class="grp">por concurso</p>
@@ -935,6 +937,13 @@ body.in-ank .buybar.show{display:none}
   <div class="shelf" id="prods-bancos"></div>
 </div></div></section>
 
+<section class="view" id="v-educacao"><div class="band"><div class="wrap">
+  <p class="mono soft" style="font-size:14px;margin-bottom:8px">área de educação · Secretaria de Educação do Distrito Federal, Edital nº 50/2026 (Instituto Quadrix)</p>
+  <h1>Área de <span class="hl">educação</span></h1>
+  <p class="lead soft">Professor de Educação Básica, Pedagogia, da SEEDF-DF, em Anki. O edital já foi publicado: o combo segue o programa do cargo 68. A Parte 1 é liberada na compra e as Partes 2 e 3, 8 dias depois. Só combo completo.</p>
+  <div class="shelf" id="prods-educacao"></div>
+</div></div></section>
+
 <section class="view" id="v-tribunais"><div class="band"><div class="wrap">
   <p class="mono soft" style="font-size:14px;margin-bottom:8px">tribunais · técnico e analista judiciário</p>
   <h1><span class="hl b">Tribunais</span></h1>
@@ -1048,7 +1057,7 @@ const ANA=[["PT","Língua Portuguesa",813,87],["IN","Língua Inglesa",249,51],["
 /* cupons: código e percentual decididos pelo Douglas; precisam existir na Hotmart antes de o site ir ao ar */
 /* CUPONS_ATIVOS=false esconde popup, tíquete, preço riscado e parâmetro no checkout até os cupons existirem na Hotmart. Para voltar: true. */
 const CUPONS_ATIVOS=true;
-const CUP={rfb:{code:"EDITAL10",pct:10,label:"nos combos da Receita"},gm:{code:"MARABA30",pct:30,label:"no combo GM Marabá"},pc:{code:"PCTO10",pct:10,label:"no combo PC-TO"},bancos:{code:"EDITAL10",pct:10,label:"nos combos de bancos"}};
+const CUP={rfb:{code:"EDITAL10",pct:10,label:"nos combos da Receita"},gm:{code:"MARABA30",pct:30,label:"no combo GM Marabá"},pc:{code:"PCTO10",pct:10,label:"no combo PC-TO"},bancos:{code:"EDITAL10",pct:10,label:"nos combos de bancos"},edu:{code:"EDITAL10",pct:10,label:"no combo de Pedagogia da SEEDF"}};
 const PCD=[["Informática",3482],["Língua Portuguesa",1044],["Matemática e Raciocínio Lógico",1176],["Contabilidade Geral",1079],["Direitos Humanos",664],["Estatística",970],["História e Geografia do Tocantins",258],["Legislação Especial e Estatuto da PC-TO",743],["Direito Administrativo",2436],["Direito Constitucional",1706],["Direito Penal",1371],["Direito Processual Penal",1325]];
 
 const PRD=[["Língua Portuguesa (com Redação Oficial)",990],["Raciocínio Lógico",843],["Inglês",250],["Informática",852],["Ética e Cidadania",319],["Física",419],["Geopolítica",286],["Língua Espanhola (opcional)",311],["Legislação de Trânsito",857],["Noções de Direito Administrativo",2436],["Noções de Direito Constitucional",1706],["Noções de Direito Penal",1371],["Noções de Direito Processual Penal",1229],["Legislação Especial",1440],["Direitos Humanos",664]];
@@ -1058,6 +1067,8 @@ const PMD=[["Língua Portuguesa",813],["História de Pernambuco",440],["Raciocí
 const BBD=[["Língua Portuguesa",813,87,1],["Língua Inglesa",250,52,1],["Matemática e Matemática Financeira",1373,425,2],["Atualidades do Mercado Financeiro",622,33,1],["Conhecimentos Bancários",897,130,1],["Conhecimentos de Informática",1366,971,2],["Vendas e Negociação",783,107,1]];
 const BND=[["Língua Portuguesa",813,87,1],["Raciocínio Lógico e Quantitativo",1186,416,2],["Noções de TI e Competências Digitais",1102,948,2],["Conhecimentos Bancários",1150,130,1],["Atualidades do Mercado Financeiro",622,33,1]];
 
+/* SEEDF Pedagogia: [disciplina, cards, questões de prova, parte]. Contado no combo montado em 26/12/2026 (4.445 cards). Só Português tem questão de prova (87); o resto é autoral. */
+const SED=[["Conhecimentos Específicos Comuns do Magistério",1131,0,3],["Conhecimentos Básicos e Normas da Carreira",824,0,1],["Língua Portuguesa (com complemento Quadrix)",945,87,2],["Pedagogia",812,0,1],["Educação Inclusiva, Equidade e Direitos Humanos",733,0,2]];
 const P={
  "receita-auditor":{area:"fiscal",cup:"rfb",cod:"RFB · Anki",titulo:"Receita Federal: Auditor-Fiscal",curto:"Combo Auditor",sub:"Edital 1/2026, as 15 disciplinas do cargo.",disc:AUD,valor:250,star:true,p1:"01 a 07",p2:"08 a 15",buy:"https://pay.hotmart.com/Y109068216K?off=17e7nswv"},
  "receita-analista":{area:"fiscal",cup:"rfb",ids:true,cod:"RFB · Anki",titulo:"Receita Federal: Analista-Tributário",curto:"Combo Analista",sub:"Edital 1/2026, as 11 disciplinas do cargo.",disc:ANA,valor:200,p1:"01 a 06",p2:"07 a 11",buy:"https://pay.hotmart.com/W109068264A?off=3mqqdviw"},
@@ -1066,6 +1077,7 @@ const P={
  "pf-agente-escrivao":{area:"policial",pf:true,cod:"PF · Anki · pré-edital",titulo:"Polícia Federal: Agente e Escrivão",curto:"Combo PF",sub:"Pré-edital. As 12 disciplinas do programa do Edital 1/2025 (Cebraspe), em baralhos do Anki.",valor:200,buy:"https://pay.hotmart.com/K109160064R"},
  "pcto-oficial":{area:"policial",cup:"pc",pcto:true,cod:"PC-TO · Anki",titulo:"Polícia Civil do Tocantins: Oficial Investigador",curto:"Combo PC-TO",sub:"Edital 1/2026, Cebraspe. As 12 disciplinas do edital, em baralhos do Anki.",valor:150,buy:"https://pay.hotmart.com/J109088294U"},
  "bb-escriturario":{area:"bancos",cup:"bancos",banco:true,bd:BBD,cod:"BB · Anki · pré-edital",titulo:"Banco do Brasil: Escriturário",curto:"Combo BB",sub:"Pré-edital. As disciplinas do programa do Edital 2022/001 (Cesgranrio), em baralhos do Anki.",banca:["Cesgranrio","banca do edital 2022/001"],pre:"O edital novo do Banco do Brasil ainda não saiu. O combo segue o programa do último concurso de Escriturário, perfil Agente Comercial (Edital 2022/001, Cesgranrio), que pode mudar quando o próximo edital for publicado.",intro:"Na ordem do programa do Edital 2022/001, perfil Agente Comercial. Matemática e Matemática Financeira, que o edital separa, vêm no mesmo baralho. Cards de teoria, de certo ou errado e de múltipla escolha.",valor:120,buy:"https://pay.hotmart.com/L109175031F?off=3vgnrsq5"},
+ "seedf-pedagogia":{area:"educacao",cup:"edu",edu:true,bd:SED,cod:"SEEDF-DF · Anki · edital publicado",titulo:"SEEDF-DF: Professor de Educação Básica, Pedagogia",curto:"Combo SEEDF",sub:"Edital nº 50/2026, banca Instituto Quadrix, cargo 68. O programa do cargo em baralhos do Anki, na ordem do edital.",valor:120,buy:"https://pay.hotmart.com/Q109192677R"},
  "bnb-analista-bancario":{area:"bancos",cup:"bancos",banco:true,bd:BND,cod:"BNB · Anki · pré-edital",titulo:"Banco do Nordeste: Analista Bancário",curto:"Combo BNB",sub:"Pré-edital. As matérias previstas para o concurso (banca FGV), em baralhos do Anki.",banca:["FGV","banca contratada"],pre:"O edital do Banco do Nordeste ainda não saiu. O combo segue as matérias previstas para o concurso, que será organizado pela FGV. O edital pode mudar disciplinas, pesos e itens.",intro:"As matérias previstas para o cargo de Analista Bancário, uma por baralho. Atualidades do Mercado Financeiro entra como complemento de Conhecimentos Bancários. Cards de teoria, de certo ou errado e de múltipla escolha.",valor:120,buy:"https://pay.hotmart.com/L109175059T"},
 };
 /* combos da área bancária, na ordem da tabela */
@@ -1161,11 +1173,12 @@ function card(k){const p=P[k];let li;const c=CUP[p.cup]||null;
  else if(p.prf)li=[["Cards","13.973"],["Disciplinas do programa","15"],["Questões reais","4.055"],["Formato","Anki (.apkg)"]];
  else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.310"],["Formato","Anki (.apkg)"]];
  else if(p.pmpe)li=[["Cards","7.109"],["Disciplinas do edital","6"],["Questões reais","2.534"],["Formato","Anki (.apkg)"]];
+ else if(p.edu)li=[["Cards","4.445"],["Disciplinas do edital","5"],["Questões de prova","87"],["Formato","Anki (.apkg)"]];
  else if(p.banco)li=[["Cards",fmt(p.bd.reduce((a,x)=>a+x[1],0))],["Disciplinas",p.bd.length],["Questões reais",fmt(p.bd.reduce((a,x)=>a+x[2],0))],["Formato","Anki (.apkg)"]];
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
- const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf||p.banco;const pv=c?comCupom(p):p.valor;
+ const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf||p.banco||p.edu;const pv=c?comCupom(p):p.valor;
  const preco=gm?`<s>${brl(p.valor)}</s>${brl(pv)}`:brl(p.valor);
- const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:(p.pcto?"à vista ou em até 3x (com juros)":(p.pmpe||p.pf||p.prf||p.banco)?"à vista ou parcelado (com juros)":"pagamento único"));
+ const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:(p.pcto?"à vista ou em até 3x (com juros)":(p.pmpe||p.pf||p.prf||p.banco||p.edu)?"à vista ou parcelado (com juros)":"pagamento único"));
  return `<article class="prod ${p.star?"star":""}"><span class="flag ${p.cup==="gm"||pcx?"g":""}">${p.cup==="gm"||pcx?(gm?c.pct+"% de desconto":(pcx?"Combo completo em Anki":"Combo completo em PDF")):"Completo: todas as disciplinas do cargo"}</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b class="num">${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco num">${preco}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a>${p.buy?`<a class="direto" href="${buyUrl(p,true)}">Ir direto ao checkout</a>`:""}${CUPONS_ATIVOS&&c?`<div class="cup">cupom <code>${c.code}</code> ${c.pct}% ${p.cup==="gm"?"no checkout":"de desconto"}</div>`:""}</div></article>`}
 $("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Tribunais, Caixa, INSS e outras carreiras</h3><p>Novos combos no mesmo formato, item por item do edital. As disciplinas em comum já estão prontas.</p><div class="pr"><a class="btn alt" href="#avulsas">Começar pelas isoladas</a></div></article>`;
 /* isoladas */
@@ -1177,6 +1190,7 @@ function montaAv(gid,nid){const g=$(gid);const n=$(nid);const render=f=>{g.inner
  render("all");g.closest(".wrap").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{g.closest(".wrap").querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.f)})}
 montaAv("avgrid2","avnote2");
 $("prods-policial").innerHTML=card("pf-agente-escrivao")+card("prf-policial-rodoviario")+card("pmpe-soldado")+card("pcto-oficial")+`<article class="prod soon"><div class="cod">em breve</div><h3>Guarda Municipal de Marabá</h3><p>Baralho Anki do Edital 01/2026 (Fadesp), na ordem do edital. Acompanhe pelo Instagram.</p></article>`;
+$("prods-educacao").innerHTML=card("seedf-pedagogia");
 $("prods-bancos").innerHTML=BANK.map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Caixa: Técnico Bancário</h3><p>Combo pré-edital em preparação, no mesmo formato.</p><div class="pr"><a class="btn alt" href="amostras/?c=Caixa#cap" data-ev="breve_caixa_area">Avise-me por e-mail</a></div></article>`;
 /* tíquete */
 function ticket(p){const c=CUP[p.cup];return `<div class="ticket"><div class="l"><div class="k">cupom ${c.label}</div><div class="code"><b>${c.code}</b><button type="button" class="copy" data-code="${c.code}">Copiar</button></div></div><div class="r"><b>${c.pct}%</b><span>de desconto</span></div></div>`}
@@ -1217,6 +1231,13 @@ function produto(k){ankPark();const p=P[k];let h=`<div class="mono soft" style="
  <p class="soft" style="margin-top:14px;font-size:15px">Prova objetiva de 60 questões de múltipla escolha, com 5 alternativas, mais redação, conforme o edital 001/2026 (Instituto AOCP). Prova prevista para 21 de fevereiro de 2027.</p>
  <p class="soft" style="margin-top:10px;font-size:15px">Inclui o Estatuto dos Militares de Pernambuco (Lei estadual 6.783/1974) dentro de Direitos Humanos e Legislação Extravagante.</p></div>
  <aside class="box"><div class="preco num">${brl(p.valor)}</div><p class="soft" style="margin:6px 0 16px">à vista ou parcelado no cartão (com juros) · garantia de 7 dias</p><ul><li>Um arquivo do Anki (.apkg) com um subbaralho por disciplina, na ordem do edital</li><li>Liberado logo após a compra, na área de membros</li><li>Atualizações sem custo até a data da prova</li><li>Importa no Anki do computador, Android e iPhone</li></ul>${buy(p,"Comprar na Hotmart")}</aside></div>`}
+ else if(p.edu){const D=p.bd,m=Math.max(...D.map(x=>x[1])),soma=a=>fmt(a.reduce((t,x)=>t+x[1],0)),pt=n=>D.filter(x=>x[3]===n),nomes=n=>pt(n).map(x=>x[0]).join("; "),c=CUPONS_ATIVOS&&CUP[p.cup];h+=`<div class="figs" style="margin:0 0 40px"><div><strong class="num">4.445</strong><span class="soft">cards</span></div><div><strong>5</strong><span class="soft">disciplinas do edital</span></div><div><strong>Quadrix</strong><span class="soft">banca do edital nº 50/2026</span></div></div>
+ <div style="margin:0 0 34px;border:1.5px solid var(--line,#e5e5df);border-radius:14px;padding:16px 20px;background:#fff"><b>Edital já publicado.</b> O combo segue o programa do cargo 68 (Professor de Educação Básica, Pedagogia) do Edital nº 50/2026, publicado no DODF de 22/12/2026. A legislação está atualizada até a data do edital: mudança de lei depois de 22/12/2026 não está nos cards. Prova objetiva do Magistério: prova prevista para 16 de maio de 2027 (data provável). Inscrições de 26/01 a 08/03/2027.</div>
+ <div class="two"><div><h2>O combo inteiro, em <span class="hl g">três partes</span></h2><p class="soft" style="margin:0 0 14px">Cinco disciplinas do programa do cargo, cada uma dividida pelos tópicos do edital. Língua Portuguesa traz 132 cards de complemento para a Quadrix.</p><ol class="disc">${D.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[0]}</span><span class="n">${fmt(d[1])}</span><span class="bar"><i style="width:${(d[1]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>cards · Parte ${d[3]}, ${d[3]===1?"liberada na compra":"liberada 8 dias depois"}</small></li>`).join("")}</ol>
+ <p class="soft" style="margin-top:14px;font-size:15px">A prova da Quadrix neste edital é toda de itens Certo ou Errado: cada acerto vale 1 ponto e cada erro desconta 1 (item 12.4.2 do edital). No combo, 2.222 cards são de resposta direta (teoria), 1.312 são itens de Certo ou Errado e 911 são de múltipla escolha, para treinar a mesma regra por outro ângulo.</p>
+ <p class="soft" style="margin-top:10px;font-size:15px"><b>Sobre as questões.</b> As 87 questões de provas anteriores estão todas em Língua Portuguesa, com banca, órgão e ano. Nas outras disciplinas as questões são autorais e vêm marcadas como autorais no próprio card: boa parte das normas do edital é de 2025 e 2026 e ainda não foi cobrada em prova. O combo não tem videoaulas, PDFs nem simulados. Material independente, sem vínculo com a SEEDF nem com a Quadrix.</p>
+ <p style="margin-top:20px"><a class="btn alt sm" href="amostras/?b=seedf">Baixar a amostra grátis (150 cards)</a></p></div>
+ <aside class="box"><div class="preco num">${brl(p.valor)}</div><p class="soft" style="margin:6px 0 16px">à vista ou parcelado no cartão (com juros) · garantia de 7 dias</p>${c?ticket(p)+`<p class="soft" style="margin:10px 0 14px;font-size:14px">Com o cupom: <b class="num" style="color:var(--ink)">${brl(comCupom(p))}</b>. O botão abaixo já leva o código para o checkout.</p>`:""}<ul><li>Arquivos do Anki (.apkg), com um subbaralho por disciplina; dá para importar o combo inteiro ou as três partes, sem duplicar cards</li><li>Parte 1, liberada na compra (${soma(pt(1))} cards): ${nomes(1)}</li><li>Parte 2, liberada 8 dias depois da compra (${soma(pt(2))} cards): ${nomes(2)}</li><li>Parte 3, liberada 8 dias depois da compra (${soma(pt(3))} cards): ${nomes(3)}</li><li>Guia "Comece aqui" em PDF e tutorial para instalar o Anki e importar</li><li>Importa no Anki do computador, Android e iPhone</li></ul>${buy(p,c?"Comprar com "+c.pct+"% de desconto":"Comprar na Hotmart")}</aside></div>`}
  else if(p.banco){const D=p.bd,m=Math.max(...D.map(x=>x[1])),soma=a=>fmt(a.reduce((t,x)=>t+x[1],0)),pt=n=>D.filter(x=>x[3]===n),nomes=n=>pt(n).map(x=>x[0]).join("; "),c=CUPONS_ATIVOS&&CUP[p.cup];h+=`<div class="figs" style="margin:0 0 40px"><div><strong class="num">${soma(D)}</strong><span class="soft">cards</span></div><div><strong>${D.length}</strong><span class="soft">disciplinas</span></div><div><strong>${p.banca[0]}</strong><span class="soft">${p.banca[1]}</span></div></div>
  <div style="margin:0 0 34px;border:1.5px solid var(--line,#e5e5df);border-radius:14px;padding:16px 20px;background:#fff"><b>Material pré-edital.</b> ${p.pre}</div>
  <div class="two"><div><h2>O combo inteiro, em <span class="hl g">duas partes</span></h2><p class="soft" style="margin:0 0 14px">${p.intro}</p><ol class="disc">${D.map((d,i)=>`<li><span class="mono">${String(i+1).padStart(2,"0")}</span><span>${d[0]}</span><span class="n">${fmt(d[1])}</span><span class="bar"><i style="width:${(d[1]/m*100).toFixed(1)}%;--c:${cores[i%3]}"></i></span><small>cards · Parte ${d[3]}, ${d[3]===1?"liberada na compra":"liberada 8 dias depois"}</small></li>`).join("")}</ol>
@@ -1234,7 +1255,7 @@ if(CUPONS_ATIVOS)$("faq-cupom").hidden=false;
 document.querySelectorAll("#v-fiscal .tabs button").forEach(b=>b.onclick=()=>receita(b.dataset.t));
 /* popup do cupom: uma vez por visitante, por produto */
 let popT;const seen=k=>{try{return localStorage.getItem("em-cupom-"+k)}catch(e){return 1}};const mark=k=>{try{localStorage.setItem("em-cupom-"+k,"1")}catch(e){}};
-function popupFor(k){const p=P[k];if(!p||!p.buy||!p.cup)return;const c=CUP[p.cup];
+function popupFor(k){const p=P[k];if(!p||!p.buy||!p.cup||p.edu)return;const c=CUP[p.cup];
  $("popk").textContent=(p.cup==="gm"?"Guarda Municipal · Marabá":p.cup==="pc"?"Polícia Civil · Tocantins":p.cup==="bancos"?"Área bancária · pré-edital":"Área fiscal · Receita Federal");
  $("poph").innerHTML=p.cup==="gm"?`Combo <span class="hl g">GM Marabá</span>`:p.cup==="pc"?`Combo <span class="hl">PC-TO</span>`:p.cup==="bancos"?`${BANK.length>1?"Combos de":"Combo do"} <span class="hl b">${BANK.length>1?"bancos":P[BANK[0]].titulo.split(": ")[0]}</span>`:`Combos da <span class="hl">Receita</span>`;
  $("popp").innerHTML=`Seu cupom de <b>${c.pct}% de desconto</b> ${c.label}. Copie o código ou siga pelo botão: ele já vai preenchido no checkout.`;
@@ -1244,18 +1265,18 @@ function popupFor(k){const p=P[k];if(!p||!p.buy||!p.cup)return;const c=CUP[p.cup
 function closePop(){const pop=$("pop");pop.classList.remove("on");pop.hidden=true}
 $("popx").onclick=closePop;$("poplater").onclick=closePop;$("pop").addEventListener("click",e=>{if(e.target===$("pop"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
-function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||!p.cup||seen(p.cup))return;const go=()=>{if(document.body.classList.contains("in-ank")){popT=setTimeout(go,9000);return}popupFor(k)};popT=setTimeout(go,9000)}
+function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||!p.cup||p.edu||seen(p.cup))return;const go=()=>{if(document.body.classList.contains("in-ank")){popT=setTimeout(go,9000);return}popupFor(k)};popT=setTimeout(go,9000)}
 /* rotas */
-const views=["inicio","anki","fiscal","policial","bancos","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki",testar:"anki",bancaria:"bancos",banco:"bancos"};
-function setBar(pk){const pp=P[pk];$("bbt").textContent=pp.curto;$("bbp").textContent=((pp.pcto||pp.pmpe||pp.banco)?brl(pp.valor)+" · pagamento único":pp.cup==="gm"?(CUPONS_ATIVOS?brl(comCupom(pp))+" com cupom":brl(pp.valor)+" · pagamento único"):brl(pp.valor)+" · 12 meses");const bl=$("bbl");bl.href=buyUrl(pp,!!pp.cup);bl.textContent="Comprar"}
+const views=["inicio","anki","fiscal","policial","bancos","educacao","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={educacao:"educacao",seedf:"seedf-pedagogia",pedagogia:"seedf-pedagogia",receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki",testar:"anki",bancaria:"bancos",banco:"bancos"};
+function setBar(pk){const pp=P[pk];$("bbt").textContent=pp.curto;$("bbp").textContent=((pp.pcto||pp.pmpe||pp.banco||pp.edu)?brl(pp.valor)+" · pagamento único":pp.cup==="gm"?(CUPONS_ATIVOS?brl(comCupom(pp))+" com cupom":brl(pp.valor)+" · pagamento único"):brl(pp.valor)+" · 12 meses");const bl=$("bbl");bl.href=buyUrl(pp,!!pp.cup);bl.textContent="Comprar"}
 function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
  if(P[h]){produto(h);v="produto"}else if(!views.includes(h))v="inicio";
  if(v==="fiscal")receita(document.querySelector("#v-fiscal .tabs [aria-selected=true]").dataset.t);
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  const cur=P[h]?P[h].area:h;
  document.querySelectorAll("header nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+cur));
- $("buybar").classList.toggle("show",["inicio","produto","fiscal","policial","bancos"].includes(v));
- if(P[h])setBar(h);else if(v==="policial")setBar("pcto-oficial");else if(v==="bancos")setBar(BANK[0]);else if(v!=="fiscal"){const bl=$("bbl");$("bbt").textContent="Combo Auditor";$("bbp").textContent="R$ 250 · 12 meses";bl.href="#fiscal";bl.textContent="Quero o meu"}
+ $("buybar").classList.toggle("show",["inicio","produto","fiscal","policial","bancos","educacao"].includes(v));
+ if(P[h])setBar(h);else if(v==="policial")setBar("pcto-oficial");else if(v==="bancos")setBar(BANK[0]);else if(v==="educacao")setBar("seedf-pedagogia");else if(v!=="fiscal"){const bl=$("bbl");$("bbt").textContent="Combo Auditor";$("bbp").textContent="R$ 250 · 12 meses";bl.href="#fiscal";bl.textContent="Quero o meu"}
  if(P[h])armPop(h);else if(v==="fiscal")armPop("receita-auditor");else if(v==="policial")armPop("pcto-oficial");else if(v==="bancos")armPop(BANK[0]);else clearTimeout(popT);
  if(typeof ankMaybe==="function")ankMaybe();
  window.scrollTo(0,0)}
@@ -1336,7 +1357,7 @@ const MO=document.documentElement.classList.contains("mo");
 /* artes da marca, uma por área: traço preto com passada de marca-texto, sobre papel.
    [largura, altura, tem movimento, cor do cartão]. Parada em img/arte/, movimento em media/arte/ (vídeo curto, sem som). */
 const ARTE={planilha:[314,274,1,"c1"],digital:[302,222,1,"c3"],cadeado:[440,302,1,"c2"],prancheta:[310,270,1,"c2"],livro:[304,220,0,"c1"],grafico:[286,220,0,"c3"]};
-const arteDe=k=>k==="avulsas"?"prancheta":!P[k]?"":P[k].area==="fiscal"?"planilha":/^pf-/.test(k)?"digital":P[k].area==="policial"?"cadeado":P[k].area==="bancos"?"grafico":"";
+const arteDe=k=>k==="avulsas"?"prancheta":!P[k]?"":P[k].area==="fiscal"?"planilha":/^pf-/.test(k)?"digital":P[k].area==="policial"?"cadeado":P[k].area==="bancos"?"grafico":P[k].area==="educacao"?"livro":"";
 let ligaArte=()=>{},desligaArte=()=>{};
 /* números de um combo, lidos do card da estante: [["Cards","18.849"],["Disciplinas do edital","15"],…] */
 const ficha=k=>{const tp=$("prods"),a=tp&&tp.content&&[...tp.content.querySelectorAll("article.prod")].find(x=>x.querySelector(`a.btn[href="#${k}"]`));return a?[...a.querySelectorAll("li")].map(li=>[li.children[0].textContent.trim(),li.children[1].textContent.trim()]):[]};
@@ -1389,7 +1410,7 @@ addEventListener("hashchange",secao);secao();
  const EB=[["bnb","Banco do Nordeste","Analista Bancário","pré-edital",1],["bb","Banco do Brasil","Escriturário","pré-edital",1],["trt","TRT","Técnico e Analista Judiciário","banca FCC",0],["tjsp","TJ-SP","Escrevente Técnico Judiciário","banca Vunesp",0],["caixa","Caixa","Técnico Bancário","pré-edital",0],["inss","INSS","Técnico do Seguro Social","pré-edital",0]]
   .filter(([,n])=>!Object.values(P).some(x=>(x.titulo||"").includes(n)));
  const breve=EB.length?`<div class="arf tem eb" id="em-breve" data-aba="em breve" role="group" aria-label="Combos em preparação">${capa(BANK.length?["livro"]:["livro","grafico"],EB.length+(EB.length>1?" combos":" combo"),"em preparação")}<div class="lins">${EB.map(([k,n,c,q,pr])=>`<div class="lin"><div><h3>${n}<span class="ebs${pr?" on":""}">${pr?"em produção":"na fila"}</span></h3><p class="ft ebd"><span>${c}</span> <span>${q}</span></p></div><div class="ac"><a class="btn alt sm" href="amostras/?c=${encodeURIComponent(n)}#cap" data-ev="breve_${k}" aria-label="Avise-me quando sair o combo: ${n}">Avise-me</a></div></div>`).join("")}<div class="lin ebf"><p class="ft">Português, Raciocínio Lógico e outras disciplinas em comum já estão prontas.</p><div class="ac"><a class="btn alt sm" href="#avulsas" data-ev="breve_isoladas">Começar pelas isoladas</a></div></div></div></div>`:"";
- box.innerHTML=bloco("fiscal","área fiscal","")+bloco("policial","área policial","b","digital")+bloco("bancos","área bancária","")+`<div class="arf tem g" data-aba="uma disciplina só" role="group" aria-label="Disciplinas isoladas">${capa(["prancheta"],AVULSAS.length+" disciplinas","R$ 50 cada")}<div class="lins"><div class="lin"><div><h3><a href="#avulsas">Disciplinas isoladas</a></h3><p class="ft">Uma por vez, para qualquer concurso</p></div><div class="pz"><div class="pv"><strong class="num">R$ 50</strong><small>cada disciplina · 12 meses de acesso</small></div><div class="ac"><a class="btn y sm" href="#avulsas" data-ev="oferta-isoladas">Ver as ${AVULSAS.length}</a></div></div></div></div></div>`+breve;
+ box.innerHTML=bloco("fiscal","área fiscal","")+bloco("policial","área policial","b","digital")+bloco("bancos","área bancária","")+bloco("educacao","área de educação","")+`<div class="arf tem g" data-aba="uma disciplina só" role="group" aria-label="Disciplinas isoladas">${capa(["prancheta"],AVULSAS.length+" disciplinas","R$ 50 cada")}<div class="lins"><div class="lin"><div><h3><a href="#avulsas">Disciplinas isoladas</a></h3><p class="ft">Uma por vez, para qualquer concurso</p></div><div class="pz"><div class="pv"><strong class="num">R$ 50</strong><small>cada disciplina · 12 meses de acesso</small></div><div class="ac"><a class="btn y sm" href="#avulsas" data-ev="oferta-isoladas">Ver as ${AVULSAS.length}</a></div></div></div></div></div>`+breve;
  const au=P["receita-auditor"];if(au&&au.disc){const[t,r]=tot(au.disc);$("ofnum").innerHTML=`Só no combo Auditor-Fiscal são <b>${fmt(t)}</b> cards, <b>${fmt(r)}</b> deles questões reais de prova.`}})();
 /* vídeo do tutorial: botão próprio no lugar dos controles até a pessoa tocar */
 (()=>{const v=$("tutv"),b=$("vplay");if(!v||!b)return;v.controls=false;b.hidden=false;b.addEventListener("click",()=>{b.hidden=true;v.controls=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})})})();
@@ -1444,6 +1465,7 @@ const faixa=()=>{const s=$("strip");if(!s)return;let k=location.hash.slice(1);k=
  if(p&&p.area!=="fiscal"){const n=diasProva(p,$("produto"));prazo=n>0?`Faltam <b>${nDias(n)}</b> para a prova ${daProva(p)}`:"";cu=cup(CUP[p.cup]);s.href="#"+k}
  else if(k==="policial"){s.href="#policial"}
  else if(k==="bancos"){cu=cup(CUP.bancos);s.href="#bancos"}
+ else if(k==="educacao"){cu=cup(CUP.edu);s.href="#educacao"}
  else{prazo=dd>0?`Faltam <b>${nDias(dd)}</b> para a prova da Receita<span class="x"> Federal</span>`:"";cu=prazo?cup(CUP.rfb):"";s.href=p?"#"+k:"#fiscal"}
  sp.innerHTML=prazo;sp.hidden=!prazo;sc.innerHTML=cu;sc.hidden=!cu;if(u)u.hidden=!!p||k==="fiscal";s.hidden=!prazo&&!cu};
 /* página do combo como página de venda. produto() e ankiPane() desenham a ficha técnica e outra frente de trabalho mexe nelas,
@@ -1456,7 +1478,7 @@ const topo=(box,k)=>{const p=P[k];if(!p||!p.buy||!box||box.querySelector(".ptopo
  const c=CUPONS_ATIVOS&&CUP[p.cup]||null,a=arteDe(k),temCard=!!box.querySelector(".ankslot");
  const fs=ficha(k).filter(x=>x[0]!=="Formato").map(x=>`<li><b class="num">${x[1]}</b> ${x[0].toLowerCase()}</li>`).join("");
  const t=document.createElement("div");t.className="ptopo"+(figs?" tf":"");
- t.innerHTML=`<div class="pt-l"></div><aside class="pt-c" aria-label="Comprar ${p.curto}">${a?`<span class="cap">${arte(a)}</span>`:""}<div class="pt-p"><strong class="num">${brl(p.valor)}</strong>${c?`<span class="cupl"><b class="num">${brl(comCupom(p))}</b> com o cupom <code>${c.code}</code></span>`:""}</div><a class="btn y" href="${bt.getAttribute("href")}" data-pos="${h1?"produto":"area"}-topo">${bt.textContent}</a><p class="pt-s">${p.disc?"Pagamento único na Hotmart<br>12 meses de acesso · 7 dias de garantia":"Pagamento único na Hotmart · 7 dias de garantia"}${p.banco?"<br>Parte 1 na compra · Parte 2 em 8 dias":""}</p>${temCard?`<a class="direto" href="#" data-card>Responder 5 cards antes de comprar</a>`:""}</aside>`;
+ t.innerHTML=`<div class="pt-l"></div><aside class="pt-c" aria-label="Comprar ${p.curto}">${a?`<span class="cap">${arte(a)}</span>`:""}<div class="pt-p"><strong class="num">${brl(p.valor)}</strong>${c?`<span class="cupl"><b class="num">${brl(comCupom(p))}</b> com o cupom <code>${c.code}</code></span>`:""}</div><a class="btn y" href="${bt.getAttribute("href")}" data-pos="${h1?"produto":"area"}-topo">${bt.textContent}</a><p class="pt-s">${p.disc?"Pagamento único na Hotmart<br>12 meses de acesso · 7 dias de garantia":"Pagamento único na Hotmart · 7 dias de garantia"}${p.banco?"<br>Parte 1 na compra · Parte 2 em 8 dias":""}${p.edu?"<br>Parte 1 na compra · Partes 2 e 3 em 8 dias":""}</p>${temCard?`<a class="direto" href="#" data-card>Responder 5 cards antes de comprar</a>`:""}</aside>`;
  const L=t.firstChild;
  if(h1){if(cod&&cod.classList.contains("mono"))L.append(cod);L.append(h1);if(lead&&lead.classList.contains("lead"))L.append(lead)}
  else L.innerHTML=`<h2>${p.curto}</h2><p class="lead soft">${p.sub}</p>`;
@@ -1479,8 +1501,9 @@ const fecho=(fim,k,box)=>{const p=P[k],qd=box&&box.querySelector("aside.box"),bt
  if(f){const q=n=>f.querySelector(`[data-f="${n}"]`),tx=(n,h)=>{const e=q(n);if(e)e.querySelector("p").innerHTML=h},tira=n=>{const e=q(n);if(e)e.remove()};
   if(c)tx("cupom",`O botão de compra desta página já abre o checkout da Hotmart com o código <code>${c.code}</code> preenchido, com ${c.pct}% de desconto. Se preferir, copie o código e cole no campo "cupom de desconto" antes de pagar.`);else tira("cupom");
   const an=q("anki");if(an)an.querySelector("p").innerHTML=an.querySelector("p").innerHTML.replace("mostrados nesta página","mostrados na página inicial");
-  if(p.area!=="fiscal"){tira("rfb");const r=ficha(k).find(x=>/^quest/i.test(x[0]));tx("reais",`Cada questão real vem com banca, órgão e ano.${r?` São ${r[1]} neste combo.`:""} Quando não havia questão real de um tópico, o card é nosso e vem marcado como autoral.`)}
-  if(!p.disc)tx("lei","As versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.");
+  if(p.area!=="fiscal"){tira("rfb");const r=ficha(k).find(x=>/^quest/i.test(x[0]));if(!p.edu)tx("reais",`Cada questão real vem com banca, órgão e ano.${r?` São ${r[1]} neste combo.`:""} Quando não havia questão real de um tópico, o card é nosso e vem marcado como autoral.`)}
+  if(p.edu){tx("reais","Cada questão de prova vem com banca, órgão e ano. São 87 neste combo, todas em Língua Portuguesa. Nas outras disciplinas as questões são autorais e vêm marcadas como autorais no próprio card, porque boa parte das normas do edital é de 2025 e 2026 e ainda não foi cobrada em prova.");tx("lei","Os cards seguem a legislação vigente até 22/12/2026, data do edital. Mudança de lei depois dessa data não está nos cards. Se achar um erro, avise pelo suporte da Hotmart: as versões corrigidas saem na área de membros e você importa por cima.")}
+  else if(!p.disc)tx("lei","As versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.");
   /* só o combo Analista tem as mesmas notas das isoladas (conferido nos arquivos entregues); os outros são baralhos independentes */
   tx("isolada",p.ids?"Não. Neste combo, os cards em comum têm a mesma identidade da isolada. Ao importar o combo, o Anki reconhece os que você já tem e mantém o histórico de revisão.":"Não. O que você estudou na isolada continua guardado no baralho dela, com o histórico de revisão. Este combo é um baralho independente: entra no seu Anki como baralho novo, e nele os cards começam do zero.");
   const en=[...qd.querySelectorAll("li")].map(li=>li.textContent.trim()).filter(x=>/liberad|arquivo/i.test(x)),qe=q("quando");
