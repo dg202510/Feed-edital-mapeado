@@ -931,9 +931,9 @@ body.in-ank .buybar.show{display:none}
 </div></div></section>
 
 <section class="view" id="v-bancos"><div class="band"><div class="wrap">
-  <p class="mono soft" style="font-size:14px;margin-bottom:8px">área bancária · Banco do Brasil (programa do Edital 2022/001, Cesgranrio) e Banco do Nordeste (banca FGV, edital ainda não publicado)</p>
+  <p class="mono soft" style="font-size:14px;margin-bottom:8px">área bancária · Banco do Brasil (programa do Edital 2022/001, Cesgranrio), Banco do Nordeste (banca FGV, edital ainda não publicado) e Banco Central (editais 1/2026 e 2/2026, banca FGV)</p>
   <h1>Área <span class="hl b">bancária</span></h1>
-  <p class="lead soft">Banco do Brasil (Escriturário) e Banco do Nordeste (Analista Bancário) em Anki. Os dois combos são pré-edital: os editais novos ainda não saíram. Em cada um, a Parte 1 é liberada na compra e a Parte 2, 8 dias depois. Só combos completos.</p>
+  <p class="lead soft">Banco do Brasil (Escriturário), Banco do Nordeste (Analista Bancário) e Banco Central (Auditor e Técnico) em Anki. Os combos do BB e do BNB são pré-edital: os editais novos ainda não saíram. Os dois do Banco Central seguem os editais 1/2026 e 2/2026, já publicados. Em cada um, a Parte 1 é liberada na compra e a Parte 2, 8 dias depois. Só combos completos.</p>
   <div class="shelf" id="prods-bancos"></div>
 </div></div></section>
 
@@ -1180,11 +1180,11 @@ function card(k){const p=P[k];let li;const c=CUP[p.cup]||null;
  else if(p.pf)li=[["Cards","15.653"],["Disciplinas do programa","12"],["Questões reais","6.310"],["Formato","Anki (.apkg)"]];
  else if(p.pmpe)li=[["Cards","7.109"],["Disciplinas do edital","6"],["Questões reais","2.534"],["Formato","Anki (.apkg)"]];
  else if(p.edu)li=[["Cards","4.445"],["Disciplinas do edital","5"],["Questões de prova","87"],["Formato","Anki (.apkg)"]];
- else if(p.banco)li=[["Cards",fmt(p.bd.reduce((a,x)=>a+x[1],0))],["Disciplinas",p.bd.length],["Questões reais",fmt(p.bd.reduce((a,x)=>a+x[2],0))],["Formato","Anki (.apkg)"]];
+ else if(p.banco||p.bcb||p.gmi)li=[["Cards",fmt(p.bd.reduce((a,x)=>a+x[1],0))],["Disciplinas",p.bd.length],["Questões reais",fmt(p.bd.reduce((a,x)=>a+x[2],0))],["Formato","Anki (.apkg)"]];
  else li=[["Itens do edital","70"],["Formato","PDF"],["Páginas por item","1 a 5"],["Atualização","até a prova"]];
- const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf||p.banco||p.edu;const pv=c?comCupom(p):p.valor;
+ const gm=p.cup==="gm"&&CUPONS_ATIVOS;const pcx=p.pcto||p.pmpe||p.pf||p.prf||p.banco||p.edu||p.bcb||p.gmi;const pv=c?comCupom(p):p.valor;
  const preco=gm?`<s>${brl(p.valor)}</s>${brl(pv)}`:brl(p.valor);
- const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:(p.pcto?"à vista ou em até 3x (com juros)":(p.pmpe||p.pf||p.prf||p.banco||p.edu)?"à vista ou parcelado (com juros)":"pagamento único"));
+ const sub=gm?`com o cupom de ${c.pct}% · pagamento único`:(p.disc?`R$ ${dia(p.valor)} por dia em 12 meses`:((p.pcto||p.bcb)?"à vista ou em até 3x (com juros)":(p.pmpe||p.pf||p.prf||p.banco||p.edu||p.gmi)?"à vista ou parcelado (com juros)":"pagamento único"));
  return `<article class="prod ${p.star?"star":""}"><span class="flag ${p.cup==="gm"||pcx?"g":""}">${p.cup==="gm"||pcx?(gm?c.pct+"% de desconto":(pcx?"Combo completo em Anki":"Combo completo em PDF")):"Completo: todas as disciplinas do cargo"}</span><div class="cod">${p.cod}</div><h3>${p.titulo}</h3><p>${p.sub}</p><ul>${li.map(x=>`<li><span>${x[0]}</span><b class="num">${x[1]}</b></li>`).join("")}</ul><div class="pr"><div class="preco num">${preco}</div><div class="dia">${sub} · garantia de 7 dias</div><a class="btn y" href="#${k}">Ver o combo</a>${p.buy?`<a class="direto" href="${buyUrl(p,true)}">Ir direto ao checkout</a>`:""}${CUPONS_ATIVOS&&c?`<div class="cup">cupom <code>${c.code}</code> ${c.pct}% ${p.cup==="gm"?"no checkout":"de desconto"}</div>`:""}</div></article>`}
 $("prods").innerHTML=Object.keys(P).map(card).join("")+`<article class="prod soon"><div class="cod">em breve</div><h3>Tribunais, Caixa, INSS e outras carreiras</h3><p>Novos combos no mesmo formato, item por item do edital. As disciplinas em comum já estão prontas.</p><div class="pr"><a class="btn alt" href="#avulsas">Começar pelas isoladas</a></div></article>`;
 /* isoladas */
