@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O material por dentro | Edital Mapeado</title>
+<meta name="description" content="Abra o material antes de comprar: veja as disciplinas do seu concurso e responda cards reais, no mesmo formato do Anki. Sem cadastro, sem baixar nada.">
+<link rel="canonical" href="https://editalmapeado.app.br/por-dentro/">
+<style>
+@font-face{font-family:Atk;src:url(../demo/_atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atk;src:url(../demo/_atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#161616;--paper:#FBFBF8;--y:#FFE45C;--g:#A8E6A1;--line:#d9d8cf;--soft:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Atk,system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.br svg{width:34px;height:34px}
+.back{font-size:15px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;margin:28px 0 10px}
+h2{font-size:21px;margin:0 0 10px}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 94%,transparent 94%)}
+.hl.g{background:linear-gradient(transparent 58%,var(--g) 58%,var(--g) 94%,transparent 94%)}
+.lead{color:var(--soft);margin:0 0 6px}
+.step{margin:26px 0 8px;font-weight:700;display:flex;gap:10px;align-items:center}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.disc button{font:inherit;cursor:pointer}
+.chips button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--y)}
+.tot{margin:14px 0 6px;font-size:15px;color:var(--soft)}
+.tot b{color:var(--ink)}
+.disc{list-style:none;margin:0;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.disc li+li{border-top:1px solid var(--line)}
+.disc button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;background:#fff;padding:13px 14px;font-size:16px}
+.disc button[aria-pressed=true]{background:var(--y);font-weight:700}
+.disc .n{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.disc button[aria-pressed=true] .n{color:var(--ink)}
+.ank{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;margin-top:6px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font:700 14px ui-monospace,monospace}
+.prog{flex:1;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);width:0}
+.bar button{font:inherit;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+iframe{display:block;width:100%;border:0;min-height:300px}
+.bot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper)}
+.bot button{flex:1;font:700 15px Atk,sans-serif;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:10px 4px;cursor:pointer}
+.bot button small{display:block;font:400 12px ui-monospace,monospace;color:var(--soft)}
+.bot button.show{background:var(--y);font-size:17px;padding:14px}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.end{border:2px solid var(--ink);border-radius:14px;padding:18px;background:#fff;margin-top:6px}
+.end p{margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;border:2px solid var(--ink);border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;background:#fff;cursor:pointer;font:700 16px Atk,sans-serif}
+.btn.y{background:var(--y)}
+.cta{margin:30px 0 40px;padding:18px;background:var(--y);border:2px solid var(--ink);border-radius:14px}
+.cta p{margin:0 0 12px}
+footer{padding:20px 0 40px;font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="br" href="../"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#FFE45C"/><g fill="none" stroke="#1B1F3B" stroke-width="15" stroke-linecap="round"><path d="M32 24V96"/><path d="M32 24H76"/><path d="M32 60H66"/><path d="M32 96H76"/></g><circle cx="84" cy="24" r="12" fill="#1B1F3B"/><circle cx="76" cy="60" r="13" fill="#FBFAF6" stroke="#1B1F3B" stroke-width="5"/><circle cx="84" cy="96" r="12" fill="#1B1F3B"/></svg>Edital Mapeado</a>
+ <a class="back" href="../">Ver o site</a>
+</div></header>
+<main class="w">
+ <h1>Veja o material <span class="hl g">por dentro</span> antes de comprar</h1>
+ <p class="lead">O Edital Mapeado transforma o edital do seu concurso em cards do Anki: questão real de prova, comentário em cada alternativa, explicação, mapa do tópico e a lei no &ldquo;Ver mais&rdquo;. Escolha o concurso, veja as disciplinas e responda cards de verdade. Sem cadastro, sem baixar nada.</p>
+
+ <div class="step"><i>1</i>Escolha o seu concurso</div>
+ <div class="chips" id="chips"></div>
+
+ <div class="step"><i>2</i>O que vem dentro do combo</div>
+ <p class="tot" id="tot"></p>
+ <ul class="disc" id="disc"></ul>
+
+ <div class="step"><i>3</i><span id="s3">Responda os cards desta disciplina</span></div>
+ <div class="ank" id="ank" hidden>
+  <div class="bar"><span id="pos">Carregando</span><span class="prog"><i id="fill"></i></span><button type="button" id="re">Recomeçar</button></div>
+  <iframe id="f" title="Card no formato do Anki"></iframe>
+  <div class="bot" id="bot"></div>
+ </div>
+ <div class="end" id="end" hidden></div>
+ <p class="hint" id="hint">Depois da resposta, role o card até o fim: a explicação, o mapa do tópico e o &ldquo;Ver mais&rdquo; são os mesmos do baralho que você recebe.</p>
+
+ <div class="cta">
+  <p><b>Gostou do que viu?</b> Cada disciplina do seu edital está assim, no mesmo formato.</p>
+  <div class="btns"><a class="btn y" id="ver" href="../#estante">Ver o combo</a><a class="btn" id="amostra" href="../amostras/">Baixar amostra grátis</a></div>
+ </div>
+</main>
+<footer><div class="w">Material protegido pela Lei 9.610/98, de uso individual. Os cards desta página são o recorte de demonstração; o baralho completo está no combo.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("pt-BR");
+const COMBOS=[
+ ["receita-auditor","Receita Federal · Auditor"],["receita-analista","Receita Federal · Analista"],
+ ["pcto-oficial","PC-TO"],["pmpe-soldado","PM-PE"],["pf-agente-escrivao","Polícia Federal"],["prf-policial-rodoviario","PRF"],
+ ["bb-escriturario","Banco do Brasil"],["bnb-analista-bancario","Banco do Nordeste"],["bcb-tecnico","Banco Central"]];
+const AMOSTRA={"receita-auditor":"rfb","receita-analista":"analista","pcto-oficial":"pcto","pmpe-soldado":"pmpe","pf-agente-escrivao":"pf","prf-policial-rodoviario":"prf","bb-escriturario":"bb","bnb-analista-bancario":"bnb"};
+window.EMDEMOS=window.EMDEMOS||{};
+const S={key:"",g:0,i:0,q:[],side:"q",log:{},n:0,want:""};
+const BT=[["De novo","<1 min"],["Difícil","<10 min"],["Bom","1 dia"],["Fácil","4 dias"]];
+function tpl(t,c,front){let o=t.replace(/\{\{FrontSide\}\}/g,()=>front||""),a;const has=k=>(c[k]||"").trim();
+ do{a=o;o=o.replace(/\{\{#(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?b:"").replace(/\{\{\^(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?"":b)}while(o!==a);
+ return o.replace(/\{\{(\w+)\}\}/g,(m,k)=>c[k]||"")}
+function load(key,cb){if(window.EMDEMOS[key])return cb();const s=document.createElement("script");s.src="../demo/"+key+".js";s.onload=cb;s.onerror=()=>{$("pos").textContent="Não carregou. Atualize a página."};document.head.appendChild(s)}
+const D=()=>window.EMDEMOS[S.key];
+function chips(){$("chips").innerHTML=COMBOS.map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="${c[0]===S.key}">${c[1]}</button>`).join("")}
+function disc(){const d=D();let tot=0;d.groups.forEach(g=>tot+=g.n);
+ $("tot").innerHTML=`<b>${d.groups.length} disciplinas</b> do edital · <b>${fmt(tot)}</b> cards no combo`;
+ $("disc").innerHTML=d.groups.map((g,i)=>`<li><button type="button" data-g="${i}" aria-pressed="${i===S.g}"><span>${g.nome}</span><span class="n">${fmt(g.n)} cards</span></button></li>`).join("");
+ const k=S.key,a=AMOSTRA[k];$("ver").href="../#"+k;$("amostra").href=a?"../amostras/?b="+a:"../amostras/";$("amostra").hidden=false}
+function start(key,g,scroll){S.key=key;S.g=g||0;chips();
+ load(key,()=>{if(S.key!==key)return;disc();const C=D().groups[S.g].cards;S.n=C.length;S.q=C.map((c,i)=>i);S.i=0;S.side="q";S.log={};
+  $("s3").textContent="Responda 5 cards de "+D().groups[S.g].nome;$("ank").hidden=false;$("end").hidden=true;draw();
+  try{history.replaceState(null,"","?c="+key+(S.g?"&d="+S.g:""))}catch(e){}
+  if(scroll)$("ank").scrollIntoView({behavior:"smooth",block:"start"})})}
+function draw(){const c=D().groups[S.g].cards[S.q[S.i]],T=D().tpls[c._t],f=$("f");
+ const front=tpl(T.q,c),body=S.side==="q"?front:tpl(T.a,c,front);
+ f.onload=()=>{const d=f.contentDocument;if(!d||!d.body)return;const fit=()=>{f.style.height=Math.max(300,Math.ceil(d.body.getBoundingClientRect().height))+"px"};fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(d.body);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);d.addEventListener("toggle",fit,true)};
+ f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${new URL("../",location.href)}"><style>${T.css}html,body{margin:0}.card{min-height:0}</style></head><body class="card">${body}</body></html>`;
+ const done=Object.keys(S.log).length;$("pos").textContent="Card "+Math.min(done+1,S.n)+" de "+S.n;$("fill").style.width=(100*done/S.n)+"%";
+ $("bot").innerHTML=S.side==="q"?`<button type="button" class="show" data-a="show">Mostrar resposta</button>`:BT.map((b,k)=>`<button type="button" data-a="${k}"><small>${b[1]}</small>${b[0]}</button>`).join("")}
+function act(a){if(a==="show"){if(S.side!=="q")return;S.side="a";draw();return}
+ if(S.side!=="a")return;const id=S.q[S.i];if(+a===0)S.q.push(id);else S.log[id]=+a;S.i++;S.side="q";if(S.i>=S.q.length)return fim();draw()}
+function fim(){const L=D().groups,nx=(S.g+1)%L.length;$("ank").hidden=true;$("hint").hidden=true;const e=$("end");e.hidden=false;
+ e.innerHTML=`<h2>Você revisou os ${S.n} cards de ${L[S.g].nome}</h2><p>No combo, esta disciplina tem <b>${fmt(L[S.g].n)} cards</b>, neste mesmo formato. No Anki, cada card volta na hora certa de revisar.</p><div class="btns">${L.length>1?`<button class="btn y" data-g="${nx}" id="nx">Ver ${L[nx].nome}</button>`:""}<button class="btn" id="again">Fazer de novo</button></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target;if(!t||!t.closest)return;
+ let b;if(b=t.closest("#bot button"))return act(b.dataset.a);
+ if(b=t.closest("#chips button"))return start(b.dataset.k,0,false);
+ if(b=t.closest("#disc button"))return start(S.key,+b.dataset.g,true);
+ if(t.closest("#re"))return start(S.key,S.g,false);
+ if(t.closest("#again")){$("hint").hidden=false;return start(S.key,S.g,true)}
+ if(b=t.closest("#nx")){$("hint").hidden=false;return start(S.key,+b.dataset.g,true)}});
+const q=new URLSearchParams(location.search),k0=q.get("c");
+start(COMBOS.some(c=>c[0]===k0)?k0:"receita-auditor",+q.get("d")||0,false);
+</script>
+</body>
+</html>
