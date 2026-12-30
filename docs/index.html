@@ -254,6 +254,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2a
 .pop .stack .mini b{display:block;font:600 11px "IBM Plex Mono",monospace;background:var(--tint);padding:2px 6px;border-radius:4px;margin-bottom:6px;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop .later{display:block;text-align:center;margin-top:12px;font-size:15px;color:var(--soft);background:transparent;border:0;cursor:pointer;width:100%;min-height:40px}
 .pop .btn{width:100%;margin-top:14px}
+/* WhatsApp da marca */
+.wa{display:inline-block;margin-top:10px;font-weight:700;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.wabox{margin:0 0 18px;padding:14px 16px;border:2px solid var(--ink,#161616);border-radius:12px;background:#fff;max-width:560px}.wabox p{margin:0 0 10px;font-size:15px}.wabox .fh{margin:0 0 6px}
 /* garantia, faq, rodapé */
 .guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
 .seal{width:150px;height:150px;border-radius:50%;border:4px solid var(--ok);color:var(--ok);display:grid;place-items:center;text-align:center;font:600 14px/1.25 "IBM Plex Mono",monospace;transform:rotate(-8deg);text-transform:uppercase;background:#fff}
@@ -901,6 +904,7 @@ body.in-ank .buybar.show{display:none}
     <details data-f="lei"><summary>E se a lei mudar?</summary><p>Durante os 12 meses de acesso, as versões corrigidas saem na área de membros. Você importa por cima e o Anki mantém o seu histórico.</p></details>
     <details><summary>Funciona no celular?</summary><p>Sim. O AnkiDroid, no Android, é grátis. No iPhone, o AnkiMobile é pago na loja da Apple. Também dá para estudar no computador.</p></details>
     <details data-f="rfb"><summary>Qual a diferença entre o combo Auditor e o Analista?</summary><p>Cada um segue as disciplinas do edital do seu cargo: 15 no Auditor-Fiscal e 11 no Analista-Tributário. O Analista não tem Economia, Auditoria nem Comércio Internacional, e a Contabilidade tem escopo menor.</p></details>
+    <details data-f="whats"><summary>Posso falar com alguém antes de comprar?</summary><p>Pode, pelo <a href="https://wa.me/message/3TFK2S6QJOOJG1" target="_blank" rel="noopener" data-ev="whatsapp-faq">WhatsApp</a>. O atendimento é feito por pessoas, que ajudam a escolher o combo do seu concurso e a começar a usar o baralho. Pagamento, reembolso e problema de acesso seguem pela Hotmart, que processa a sua compra.</p></details>
     <details><summary>Promete aprovação?</summary><p>Não. O material organiza a revisão e treina questão de prova. A aprovação depende do seu estudo.</p></details>
   </div></div>
 
@@ -1046,6 +1050,7 @@ body.in-ank .buybar.show{display:none}
   <div><p class="fh">Para estudar</p><nav aria-label="Para estudar"><a href="#avulsas">Disciplinas isoladas</a><a href="#anki">Anki sem baixar</a><a href="amostras/">Amostras grátis</a><a href="#tutorial" data-go="tutorial">Como instalar e usar o Anki</a></nav></div>
   <div><p class="fh">Ajuda</p><nav aria-label="Ajuda"><a href="#como-funciona">Como funciona a compra</a><a href="#suporte">Suporte</a><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade</a></nav></div>
  </div>
+ <div class="wabox"><p class="fh">Dúvidas antes de comprar?</p><p>Fale com a gente no WhatsApp para tirar dúvidas sobre o seu concurso, escolher o combo ou começar a usar o baralho. Pagamento, reembolso e problema de acesso são tratados pela Hotmart, que é quem processa a sua compra.</p><a class="btn y" href="https://wa.me/message/3TFK2S6QJOOJG1" target="_blank" rel="noopener" data-ev="whatsapp-rodape">Chamar no WhatsApp</a></div>
  <div class="fine2"><p>Pagamento, acesso e reembolso pela Hotmart. Material sem vínculo com bancas, órgãos públicos ou com o aplicativo Anki.</p><p>© 2026 Edital Mapeado</p></div>
 </div></footer>
 
@@ -1485,6 +1490,15 @@ const diasProva=(p,box)=>{if(p.area==="fiscal")return dd;const m=/prova prevista
 const daProva=p=>p.area==="fiscal"?"da Receita":"da "+p.cod.split(" · ")[0];
 const nDias=n=>n+(n===1?" dia":" dias");
 /* faixa do topo: só prazo e cupom que existem de verdade, e sempre os do concurso que está na tela */
+/* concurso da semana (plano de funil de 30/12): datas de inscrição e prova dos editais; fora da grade, volta à faixa da Receita */
+const semana=()=>{const h=new Date(),hj=new Date(h.getFullYear(),h.getMonth(),h.getDate()),D=(m,d)=>new Date(2027,m-1,d),dias=x=>Math.round((x-hj)/864e5),
+ pl=n=>n+(n===1?" dia":" dias");
+ if(hj<D(1,7))return{k:"bcb-auditor-supervisao",t:hj<D(1,4)?"Banco Central: inscrições abrem em <b>04/01/2027</b>":`Banco Central: inscrições até <b>04/02/2027</b> (faltam ${pl(dias(D(2,4)))})`};
+ if(hj<D(1,14))return{k:"pcto-oficial",t:hj<D(1,11)?"PC-TO: inscrições abrem em <b>11/01/2027</b>":`PC-TO: inscrições até <b>01/02/2027</b> (faltam ${pl(dias(D(2,1)))})`};
+ if(hj<D(1,21))return{k:"gm-imperatriz",t:hj<D(1,18)?"GM Imperatriz: inscrições abrem em <b>18/01/2027</b>":`GM Imperatriz: inscrições até <b>08/03/2027</b> (faltam ${pl(dias(D(3,8)))})`};
+ if(hj<D(1,28))return{k:"pmpe-soldado",t:`PM-PE Soldado: faltam <b>${pl(dias(D(2,21)))}</b> para a prova`};
+ if(hj<D(2,4))return{k:"bcb-auditor-supervisao",t:`Banco Central: inscrições até <b>04/02/2027</b> (faltam ${pl(dias(D(2,4)))})`};
+ return null};
 const faixa=()=>{const s=$("strip");if(!s)return;let k=location.hash.slice(1);k=alias[k]||k;const p=P[k],sp=$("sprazo"),sc=$("scup"),u=s.querySelector("u");
  const cup=c=>c&&CUPONS_ATIVOS?`Cupom <code>${c.code}</code> dá ${c.pct}%<span class="x"> de desconto ${c.label}</span>`:"";
  let prazo="",cu="";
@@ -1492,6 +1506,7 @@ const faixa=()=>{const s=$("strip");if(!s)return;let k=location.hash.slice(1);k=
  else if(k==="policial"){s.href="#policial"}
  else if(k==="bancos"){cu=cup(CUP.bancos);s.href="#bancos"}
  else if(k==="educacao"){cu=cup(CUP.edu);s.href="#educacao"}
+ else if(!k&&semana()){const w=semana(),q=P[w.k];prazo=w.t;cu=q?cup(CUP[q.cup]):"";s.href="#"+w.k}
  else{prazo=dd>0?`Faltam <b>${nDias(dd)}</b> para a prova da Receita<span class="x"> Federal</span>`:"";cu=prazo?cup(CUP.rfb):"";s.href=p?"#"+k:"#fiscal"}
  sp.innerHTML=prazo;sp.hidden=!prazo;sc.innerHTML=cu;sc.hidden=!cu;if(u)u.hidden=!!p||k==="fiscal";s.hidden=!prazo&&!cu};
 /* página do combo como página de venda. produto() e ankiPane() desenham a ficha técnica e outra frente de trabalho mexe nelas,
@@ -1511,6 +1526,7 @@ const topo=(box,k)=>{const p=P[k];if(!p||!p.buy||!box||box.querySelector(".ptopo
  L.insertAdjacentHTML("beforeend",`<p class="pt-h">Você responde, e o Anki traz cada card de volta antes de você esquecer.</p>`+(fs?`<ul class="pt-f">${fs}</ul>`:""));
  if(figs)t.append(figs);
  box.prepend(t);
+ {const pc=t.querySelector(".pt-c");if(pc)pc.insertAdjacentHTML("beforeend",`<a class="wa" href="https://wa.me/message/3TFK2S6QJOOJG1" target="_blank" rel="noopener" data-ev="whatsapp-combo">Dúvidas antes de comprar? Chame no WhatsApp</a>`)}
  const ar=t.querySelector(".arte[data-a]"),cx=t.querySelector(".pt-c");if(ar){cx.addEventListener("pointerenter",()=>ligaArte(ar));cx.addEventListener("pointerleave",()=>desligaArte(ar));
   /* uma volta do desenho quando o quadro aparece, depois para */
   if(box.closest(".view.on")){ligaArte(ar);setTimeout(()=>desligaArte(ar),700)}}
