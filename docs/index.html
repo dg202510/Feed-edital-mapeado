@@ -413,6 +413,7 @@ body.in-ank .buybar.show{display:none}
 .lq ul{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;color:#3d3d3a;display:grid;gap:3px}
 .lq li::before{content:"✓";margin-right:6px;font-weight:800;color:var(--ink)}
 .lq .pz{margin-top:auto;padding-top:10px;border-top:1.5px solid rgba(22,22,22,.16);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lq .pz{flex-wrap:wrap}.lq .pz .tc{order:3;flex:1 0 100%;text-align:center;text-decoration:none;border:1.5px solid var(--ink,#161616);border-radius:8px;padding:6px 4px;background:#fff;white-space:nowrap}
 .lq .pz strong{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.lq .pz span{font-size:13px;font-weight:700;text-decoration:underline}
 .lq.c1{background:#FFF3B0}.lq.c2{background:#D9F4D5}.lq.c3{background:#D8EDFA}
 .lq.mid{background:var(--ink);color:#fff;width:214px;min-height:290px;margin-top:-14px;z-index:12}
@@ -1147,8 +1148,10 @@ amp.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ampShow(ampK-1);if(e.k
 const vend=Object.keys(P).filter(k=>P[k].buy);
 $("pickgrid").innerHTML=vend.map(k=>{const [o,c]=P[k].titulo.split(": ");return `<a href="#${k}" data-ev="hero-${k}"><b>${o}</b><small>${c?c+" · ":""}<span style="white-space:nowrap">${brl(P[k].valor)}</span></small></a>`}).join("");
 /* leque do topo: um cartão por produto à venda, o card real no meio */
-(()=>{const nC=p=>{const L=p.disc?p.disc.map(d=>d[2]):p.pcto?PCD.map(d=>d[1]):p.pf?PFD.map(d=>d[1]):p.pmpe?PMD.map(d=>d[1]):p.bd?p.bd.map(d=>d[1]):null;return L?[L.reduce((a,b)=>a+b,0),L.length]:null};
- const T=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="leque-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${fmt(n[0])} cards</li><li>${n[1]} disciplinas</li>`:""}<li>5 cards para testar</li></ul><span class="pz"><strong>${brl(p.valor)}</strong><span>Ver</span></span></a>`});
+(()=>{const TC=new Set(["receita-auditor","receita-analista","pcto-oficial","pmpe-soldado","pf-agente-escrivao","prf-policial-rodoviario","bb-escriturario","bnb-analista-bancario","bcb-tecnico","bcb-auditor-supervisao","gm-imperatriz","pol-penal-pe"]);
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tc]");if(t){e.preventDefault();e.stopPropagation();location.href="por-dentro/?c="+t.dataset.tc}},true);
+ const nC=p=>{const L=p.disc?p.disc.map(d=>d[2]):p.pcto?PCD.map(d=>d[1]):p.pf?PFD.map(d=>d[1]):p.pmpe?PMD.map(d=>d[1]):p.bd?p.bd.map(d=>d[1]):null;return L?[L.reduce((a,b)=>a+b,0),L.length]:null};
+ const T=vend.map((k,i)=>{const p=P[k],[o,c]=p.titulo.split(": "),n=nC(p);return `<a class="lq c${i%3+1}" href="#${k}" data-ev="leque-${k}"><span class="k">combo · Anki</span><b>${o}</b>${c?`<span class="cg">${c}</span>`:""}<ul>${n?`<li>${fmt(n[0])} cards</li><li>${n[1]} disciplinas</li>`:""}<li>5 cards para testar</li></ul><span class="pz"><strong>${brl(p.valor)}</strong>${TC.has(k)?`<span class="tc" data-tc="${k}">Testar cards</span>`:""}<span>Ver</span></span></a>`});
  T.push(`<a class="lq c${T.length%3+1}" href="#avulsas" data-ev="leque-isoladas"><span class="k">isoladas · Anki</span><b>Uma disciplina só</b><span class="cg">16 disciplinas</span><ul><li>Para qualquer concurso</li><li>8 cards para testar</li></ul><span class="pz"><strong>R$ 50</strong><span>Ver</span></span></a>`);
  const m=Math.ceil(T.length/2);T.splice(m,0,`<a class="lq mid" href="#anki" id="lqmid" data-ev="leque-testar"><span class="k">sem baixar nada</span><b>Responda um card real agora</b><p>O mesmo card que abre no Anki, com a questão, o comentário e a lei.</p><span class="go">Testar agora</span></a>`);
  $("leque").innerHTML=T.join("");[...$("leque").children].forEach((e,i)=>{e.style.setProperty("--d",i-m);e.style.setProperty("--a",Math.abs(i-m));if(i!==m)e.classList.add(i<m?"L":"R")});
