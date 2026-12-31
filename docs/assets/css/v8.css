@@ -1,0 +1,192 @@
+/* v8 (31/12/2026): carrossel no lugar do leque de teste, aba "Teste grátis", simulador até a prova e botões de contato.
+   Carregado depois do <style> da página: o que está aqui ajusta ou acrescenta, sem reescrever o que outras frentes editam. */
+
+/* cabeçalho: a marca não encolhe e os itens não se encostam */
+.brand svg{flex:none}
+header nav{gap:0}
+header nav a{padding:8px 10px}
+header nav a.navt{margin-left:8px;min-height:40px;padding:0 14px;border:2px solid var(--ink);background:var(--g);font-weight:800}
+header nav a.navt:hover,header nav a.navt[aria-current]{background:var(--y)}
+.h2top .rxl{margin:12px auto 0;max-width:none;color:var(--soft)}
+
+/* carrossel: fila única com setas, no lugar do leque que estourava a tela */
+.crs{position:relative;margin-top:26px}
+.crs-t{display:flex;gap:16px;margin:0;padding:10px 6px 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.crs-t::-webkit-scrollbar{display:none}
+.crs-t .lq{transform:none!important;animation:none!important;margin:0;width:216px;min-height:238px;padding:16px!important;scroll-snap-align:start;z-index:auto}
+.crs-t .lq b{font-size:19px}
+.crs-t .lq ul{display:grid!important;font-size:13.5px}
+.crs-t .lq .go{min-height:42px}
+.crs-t .lq[aria-current]{box-shadow:5px 5px 0 var(--ink);translate:-2px -2px}
+.crs-t .lq[aria-current] .go{background:var(--y);color:var(--ink)}
+@media(hover:hover){.crs-t .lq:hover{translate:0 -5px}.crs-t .lq[aria-current]:hover{translate:-2px -5px}}
+@media(prefers-reduced-motion:no-preference){.crs-t .lq{transition:translate .2s var(--out),box-shadow .2s var(--out)}}
+.crs-b{position:absolute;top:calc(50% - 6px);translate:0 -50%;z-index:3;width:50px;height:50px;padding:0;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.crs-b svg{width:20px;height:20px}
+.crs-b.p{left:-25px}.crs-b.n{right:-25px}
+.crs-b:hover{background:var(--y)}
+.crs-b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.crs-b[disabled]{opacity:0;pointer-events:none}
+.crs.fit .crs-b{display:none}
+@media(prefers-reduced-motion:no-preference){.crs-b{transition:opacity .2s linear,background .15s}}
+@media(min-width:861px){
+ .crs:not(.e):not(.fit) .crs-t{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+ .crs:not(.s):not(.fit) .crs-t{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 70px),transparent)}
+ .crs:not(.s):not(.e):not(.fit) .crs-t{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+}
+@media(max-width:1340px){.crs-b.p{left:-10px}.crs-b.n{right:-10px}}
+@media(max-width:860px){.crs-b{display:none}.crs-t{gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.crs-t .lq{width:188px;min-height:214px}}
+.tdb{padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px)}
+.tdb .fecha{margin-top:18px}
+
+/* aba Teste grátis: três caminhos numerados, um painel por vez */
+.tdtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0}
+.tdtabs button{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border:2px solid var(--ink);border-radius:16px;background:#fff;text-align:left;cursor:pointer;line-height:1.25}
+.tdtabs .n{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 17px var(--mono);background:var(--c)}
+.tdtabs button:nth-child(1){--c:var(--y)}.tdtabs button:nth-child(2){--c:var(--g)}.tdtabs button:nth-child(3){--c:var(--b)}
+.tdtabs b{display:block;font-size:18.5px;font-weight:800}
+.tdtabs small{display:block;margin-top:2px;font-size:14px;color:var(--soft)}
+.tdtabs button[aria-selected=true]{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--c)}
+.tdtabs button[aria-selected=true] small{color:#cfcfc8}
+.tdtabs button[aria-selected=true] .n{color:var(--ink);border-color:var(--paper)}
+.tdtabs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.tdtabs button[aria-selected=false]:hover{background:var(--c)}}
+@media(prefers-reduced-motion:no-preference){.tdtabs button{transition:background .15s,box-shadow .2s var(--out)}.tdp:not([hidden]){animation:tdin .28s var(--out) both}}
+@keyframes tdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tdp{margin-top:36px}
+.tdp[hidden]{display:none}
+.tdh{font-size:clamp(24px,3vw,34px);margin:0 0 4px}
+.td .crs{margin-top:10px}
+.td #ank-page{margin-top:10px}
+.tdnext{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;padding:16px 18px;border:2px dashed var(--ink);border-radius:14px;background:#fff}
+.tdnext p{margin:0;font-weight:800;flex:1 1 240px;max-width:none}
+.tdnext:empty{display:none}
+.tdrx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tdchips button[aria-pressed=true]{background:var(--g)}
+.rxdemo{padding:22px 22px 18px;border:2px solid var(--ink);border-radius:16px;background:#fff;transform:rotate(1.2deg)}
+.rxdemo .mono{margin:0 0 12px;font-size:13px;color:var(--soft)}
+.rxdemo ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-weight:700;font-size:17px}
+.rxdemo li{position:relative;z-index:0;width:max-content;max-width:100%;padding:1px 2px}
+.rxdemo li.ok::before,.rxdemo li.at::before,.rxleg span::before{content:"";position:absolute;inset:8% -6px 0;z-index:-1;background:var(--g);filter:url(#rough);border-radius:4px 12px 6px 14px}
+.rxdemo li.at::before,.rxleg span.at::before{background:var(--y)}
+.rxleg{display:flex;gap:22px;margin:16px 0 0;padding-top:12px;border-top:1.5px solid var(--rule);font-size:13.5px;color:var(--soft)}
+.rxleg span{position:relative;z-index:0;color:var(--ink)}
+.tdlab{font-size:13.5px;margin:26px 0 10px}
+.tdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tdgrid a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;text-decoration:none;line-height:1.25}
+.tdgrid a b{font-size:15.5px;font-weight:700}
+.tdgrid a span{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--mono);padding:5px 9px;border-radius:8px;background:var(--b);border:1.5px solid var(--ink)}
+@media(hover:hover){.tdgrid a:hover{background:var(--tint)}.tdgrid a:hover span{background:var(--y)}}
+@media(max-width:860px){.tdtabs{grid-template-columns:minmax(0,1fr);gap:10px}.tdtabs button{min-height:64px;padding:10px 14px}.tdrx{grid-template-columns:minmax(0,1fr)}.rxdemo{transform:none}.tdp{margin-top:28px}}
+
+/* simulador: quanto do edital cabe até a prova */
+.plano{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.plano h2{margin-bottom:.6em}
+.pl-f{display:block;margin:0 0 20px;font-weight:700;font-size:16px}
+.pl-f>span{display:block;margin-bottom:8px}
+.pl-f b{font-size:22px;font-weight:800;color:var(--y)}
+.pl-f select{width:100%;min-height:52px;padding:0 44px 0 14px;border:2px solid var(--paper);border-radius:12px;background:var(--ink) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23FBFBF8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/18px no-repeat;color:var(--paper);font:inherit;font-weight:700;appearance:none;-webkit-appearance:none;cursor:pointer}
+.pl-f select:focus-visible,.pl-f input:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.pl-f option{color:#161616;background:#fff}
+.plano .fine{font-size:14.5px}
+.pl-big{display:flex;align-items:flex-end;gap:16px;margin:0;max-width:none}
+.pl-big .big{font-size:clamp(64px,9vw,120px);color:var(--y)}
+.pl-big span{font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.15;padding-bottom:.35em;max-width:11em}
+.pl-sub{font-size:14.5px;margin:10px 0 0}
+.pl-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.pl-nums div{padding:14px 12px;border:2px solid #4a4a45;border-radius:14px}
+.pl-nums b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:var(--y);line-height:1.1}
+.pl-nums span{font-size:14px;color:#cfcfc8}
+.pl-wk{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.pl-wk i{width:22px;height:22px;border-radius:6px;background:var(--g)}
+.pl-wk i:nth-child(3n+2){background:var(--y)}.pl-wk i:nth-child(3n){background:var(--b)}
+.pl-wk[hidden]{display:none}
+.pl-msg{margin:20px 0 0;font-size:16.5px;max-width:none}
+.pl-msg b{color:var(--y)}
+@media(max-width:860px){.plano{grid-template-columns:minmax(0,1fr)}}
+
+/* contato: botões fixos (WhatsApp, Instagram, TikTok) e a mesma trinca no rodapé */
+.sdock{position:fixed;right:16px;bottom:16px;z-index:25;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sdock a,.soc a{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);text-decoration:none}
+.sdock a svg,.soc a svg{width:22px;height:22px}
+.sdock a.s-wa{width:58px;height:58px;background:var(--g)}
+.sdock a.s-wa svg{width:30px;height:30px}
+.sdock a:focus-visible,.soc a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.sdock a:hover,.soc a:hover{background:var(--y);translate:0 -2px}}
+@media(prefers-reduced-motion:no-preference){.sdock a,.soc a{transition:translate .15s var(--out),background .15s}.sdock{transition:opacity .2s linear,translate .25s var(--out)}}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{width:44px;height:44px}
+body.has-consent .sdock{opacity:0;pointer-events:none}
+@media(max-width:860px){
+ .sdock{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .sdock a:not(.s-wa){display:none}
+ .sdock a.s-wa{width:52px;height:52px}
+ body.tem-barra.scrolled .sdock{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ body.in-ank .sdock,body:not(.scrolled) .sdock{opacity:0;pointer-events:none;translate:0 12px}
+}
+
+/* ---------- visual v8 no site todo: papel, tinta e adesivo ----------
+   Borda de tinta, canto mais redondo e sombra chapada (sem degradê) no lugar da sombra esfumada. */
+:root{--r:18px}
+.btn{border-radius:14px}
+.btn.y{box-shadow:3px 3px 0 var(--ink)}
+.inkband .btn.y,.buybar .btn.y,.menu .btn.y,.lq .btn.y{box-shadow:none}
+@media(hover:hover){.btn.y:hover{box-shadow:5px 5px 0 var(--ink);translate:-1px -1px}.inkband .btn.y:hover,.buybar .btn.y:hover{box-shadow:none;translate:none}}
+.btn.y:active{box-shadow:0 0 0 var(--ink);translate:2px 2px}
+@media(prefers-reduced-motion:no-preference){.btn.y{transition:transform .15s,background .15s,box-shadow .15s var(--out),translate .15s var(--out)}}
+.top>.btn.y{box-shadow:none}
+
+/* selo do topo: o que existe hoje, contado da tabela de combos */
+.hbadge{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0 auto 18px;padding:7px 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-size:14.5px;font-weight:500;max-width:none;line-height:1.3}
+.hbadge b{font-weight:800}
+.hbadge i{font-style:normal;color:#9a9990}
+@media(max-width:860px){.hbadge{border-radius:14px;font-size:13.5px;padding:6px 12px;margin-bottom:14px;justify-content:flex-start}}
+
+/* card real: bloco de marca-texto atrás, para destacar do papel */
+#ank-home .ank,.td #ank-page .ank{box-shadow:8px 8px 0 var(--y)}
+@media(max-width:860px){#ank-home .ank,.td #ank-page .ank{box-shadow:5px 5px 0 var(--y)}}
+
+/* antes e depois: dois cartões de verdade */
+.ba{gap:clamp(18px,3vw,36px)}
+.ba>div{padding:22px 24px 8px;border:2px solid var(--ink);border-radius:var(--r);background:#fff}
+.ba .antes{border-style:dashed;border-color:#bdbcb4;background:transparent}
+.ba .depois{box-shadow:7px 7px 0 var(--g)}
+.ba li:last-child{border-bottom:0}
+
+/* por que Anki: três cartões numerados */
+.why{counter-reset:w;gap:clamp(14px,2vw,22px)}
+.why>div{counter-increment:w;border:2px solid #4a4a45;border-radius:var(--r);padding:22px 22px 24px}
+.why>div::before{content:counter(w);display:grid;place-items:center;width:40px;height:40px;margin-bottom:16px;border-radius:50%;background:var(--y);color:var(--ink);font:600 17px var(--mono)}
+.why>div:nth-child(2)::before{background:var(--g)}.why>div:nth-child(3)::before{background:var(--b)}
+@media(hover:hover){.why>div:hover{border-color:var(--paper)}}
+
+/* vitrine: fichas e cartões de combo */
+.arf{border:2px solid var(--ink);box-shadow:none}
+.arf::before{border:2px solid var(--ink);border-bottom:0;left:-2px;top:-33px}
+.lin:last-child{border-bottom:0}
+@media(hover:hover){.lin:hover{background:#fffdf2}}
+.shelf{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.prod{border:2px solid var(--ink);border-radius:var(--r);box-shadow:none}
+.prod.star{box-shadow:7px 7px 0 var(--y)}
+@media(hover:hover){.prod:not(.soon):hover{box-shadow:7px 7px 0 var(--y);translate:-2px -2px}}
+@media(prefers-reduced-motion:no-preference){.prod,.av .capa,.tdgrid a{transition:translate .2s var(--out),box-shadow .2s var(--out),background .15s}}
+.box,.pt-c{box-shadow:7px 7px 0 var(--y)}
+.av .capa{border:2px solid var(--ink);border-radius:14px;box-shadow:none}
+@media(hover:hover){.av:hover .capa{translate:-2px -2px;box-shadow:6px 6px 0 var(--g)}}
+.zoom{border:2px solid var(--ink);box-shadow:none}
+
+/* perguntas: cada uma no seu cartão */
+.faq details{margin-top:10px;padding:0 18px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.faq details[open]{box-shadow:5px 5px 0 var(--b);padding-bottom:6px}
+.faq summary{align-items:center;padding:14px 0}
+.faq summary::after{flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;font-size:20px;line-height:1;background:var(--paper)}
+.faq details[open] summary::after{background:var(--b)}
+@media(hover:hover){.faq details:not([open]):hover{background:#fffdf2}}
+
+/* garantia e fecho */
+.seal{box-shadow:6px 6px 0 var(--g)}
+.wabox{border-radius:var(--r);box-shadow:6px 6px 0 var(--g)}
+
+/* entrada das seções ao rolar (só com movimento permitido; a classe vem do script) */
+.rvl{opacity:0;translate:0 22px}
+.rvl.in{opacity:1;translate:none;transition:opacity .5s linear,translate .7s var(--out);transition-delay:calc(var(--rd,0)*70ms)}
