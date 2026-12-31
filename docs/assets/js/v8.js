@@ -3,7 +3,9 @@
    Um combo novo na tabela P aparece sozinho no carrossel, no raio-x e no simulador. */
 (()=>{
 const EM=window.EM;if(!EM)return;
-const {P,vend,brl,fmt,ficha,ANK,AVULSAS,MO}=EM,$=id=>document.getElementById(id);
+const {P,brl,fmt,ficha,ANK,AVULSAS,MO}=EM,$=id=>document.getElementById(id);
+/* venda pausada fica fora das listas daqui, como no leque da home; a amostra dela continua na aba de baixar */
+const PAUSA=["seedf-pedagogia"],vend=EM.vend.filter(k=>!PAUSA.includes(k));
 const WA="https://wa.me/message/3TFK2S6QJOOJG1",IG="https://www.instagram.com/editalmapeado.oficial",TT="https://www.tiktok.com/@edital.mapeado";
 
 /* ---------- carrossel ---------- */
@@ -61,7 +63,7 @@ if(rxb){rxb.innerHTML=RX.filter(k=>P[k]).map(k=>`<button type="button" data-k="$
   const go=$("tdrxgo");go.href="raio-x/"+(TD.rx?"?c="+TD.rx:"");go.textContent=TD.rx?"Fazer o raio-x: "+P[TD.rx].curto.replace("Combo ",""):"Fazer o raio-x agora"})}
 /* amostras para baixar: cada botão abre a página de amostras já na linha do arquivo */
 const BX=`<span><svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9l4.5 4.5L14.5 9M4 17h12"/></svg>Anki</span>`;
-if($("tddl-c"))$("tddl-c").innerHTML=vend.filter(k=>AM[k]).map(k=>`<a href="amostras/?b=${AM[k]}" data-ev="teste-dl-${k}"><b>${P[k].titulo.replace(": "," · ")}</b>${BX}</a>`).join("");
+if($("tddl-c"))$("tddl-c").innerHTML=EM.vend.filter(k=>AM[k]).map(k=>`<a href="amostras/?b=${AM[k]}" data-ev="teste-dl-${k}"><b>${P[k].titulo.replace(": "," · ")}</b>${BX}</a>`).join("");
 if($("tddl-i"))$("tddl-i").innerHTML=AVULSAS.map(a=>`<a href="amostras/?b=iso-${a[4].slice(0,2)}" data-ev="teste-dl-iso-${a[4].slice(0,2)}"><b>${a[0]}</b>${BX}</a>`).join("");
 
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
