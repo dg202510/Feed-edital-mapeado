@@ -102,6 +102,15 @@ details .ref{display:block;font-size:13.5px;color:var(--soft);margin-bottom:12px
 .cons button{border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;padding:8px 10px;min-height:40px}
 @media(min-width:720px){.sheet{padding:44px 52px 56px;margin-top:18px}.cta{margin:0 -52px;padding:32px 52px}.top{padding:18px 4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* card real em moldura, escolha de disciplina */
+#cf{display:block;width:calc(100% + 24px);margin:0 -12px;border:2px solid var(--ink);border-radius:14px;min-height:240px;background:#fff;box-shadow:6px 6px 0 #FFE45C}
+.real{margin:0 0 12px;font-size:15px;color:var(--soft)}.real b{color:var(--ink)}
+.sw{margin:-4px 0 14px;font-size:15px}.sw summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:flex;align-items:center}
+.sw div{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px}.sw button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;cursor:pointer}
+.dpick{margin-top:8px}.dpick li{list-style:none}.dpick button.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;background:none;border:0;cursor:pointer;color:inherit;min-height:48px}
+.dpick .r{font-size:13.5px;color:var(--soft);white-space:nowrap}
+@media(hover:hover){.dpick button.ln:hover .t{background:#FFE45C}.sw button:hover{background:#fff8d1}}
+@media(min-width:720px){#cf{width:calc(100% + 40px);margin:0 -20px}}
 </style>
 </head>
 <body>
@@ -126,7 +135,7 @@ const C={
 "pf-agente-escrivao":["Polícia Federal","Policial",12,"da Polícia Federal","pf"],
 "prf-policial-rodoviario":["Polícia Rodoviária Federal","Policial",15,"da Polícia Rodoviária Federal","prf"]};
 window.EMDEMOS=window.EMDEMOS||{};
-const S={k:"",qs:[],i:0,r:[],vez:0};
+const S={k:"",qs:[],i:0,r:[],vez:0,ord:[]};
 const q=new URLSearchParams(location.search),utm=q.get("utm_source");
 try{if(utm)sessionStorage.setItem("em-utm",utm)}catch(e){}
 /* medição: mesma regra da home, só com aceite */
@@ -147,27 +156,41 @@ function escolha(av){S.k="";document.title="Raio-x do edital: uma questão por d
 
 function abrir(k){S.k=k;tela(`<p class="lead" role="status">Abrindo as questões</p>`);load(k,()=>{if(S.k!==k)return;const G=EMDEMOS[k].groups;S.vez=0;document.title="Raio-x: "+C[k][0]+" | Edital Mapeado";
  try{history.replaceState(null,"","?c="+k+(utm?"&utm_source="+encodeURIComponent(utm):""))}catch(e){}
- tela(`<h1>O edital ${C[k][3].split(",")[0]} tem ${G.length} disciplinas. <span class="m">Quais te derrubam?</span></h1><p class="lead">Uma questão de cada. No fim, esta folha sai marcada: verde no que você lembrou, amarelo no que pede revisão.</p><button class="btn y" data-a="ini">Começar pela primeira</button><p class="small">${C[k][0]}. Sem cadastro. Você pode parar no meio e ver o resultado.</p><ul class="ed" style="margin-top:26px">${G.map(g=>`<li class="ln"><span class="t">${g.nome}</span></li>`).join("")}</ul><button class="link" data-a="troca">Meu concurso é outro</button>`+consHTML())})}
+ tela(`<h1>O edital ${C[k][3].split(",")[0]} tem ${G.length} disciplinas. <span class="m">Quais te derrubam?</span></h1><p class="lead">Uma questão de cada. No fim, esta folha sai marcada: verde no que você lembrou, amarelo no que pede revisão.</p><button class="btn y" data-a="ini">Começar pela primeira</button><p class="small">${C[k][0]}. Sem cadastro. Você pode parar no meio e ver o resultado.</p><h2 class="area" style="margin-top:28px">Ou comece pela disciplina que você quiser</h2><ul class="ed dpick">${G.map((g,i)=>`<li><button type="button" class="ln" data-a="ini" data-g="${i}"><span class="t">${g.nome}</span><span class="r">começar por esta</span></button></li>`).join("")}</ul><button class="link" data-a="troca">Meu concurso é outro</button>`+consHTML())})}
 
-/* uma questão por disciplina: objetiva e curta primeiro; a cada nova rodada, outra */
-function monta(){const G=EMDEMOS[S.k].groups;S.qs=G.map(g=>{const o=g.cards.filter(c=>txt(c.Letra));let b=o.filter(c=>txt(c.Enunciado).length<=330&&!/<img|<table/.test(c.Enunciado));if(!b.length)b=o.length?o:g.cards;
- b=b.slice().sort((x,y)=>/autoral/i.test(x.Fonte)-/autoral/i.test(y.Fonte));return b[S.vez%b.length]});S.i=0;S.r=[];ev("raiox_inicio",{concurso:S.k,rodada:S.vez+1});quest()}
-const prog=()=>`<div class="prog" role="img" aria-label="Questão ${Math.min(S.i+1,S.qs.length)} de ${S.qs.length}">${S.qs.map((_,i)=>`<i class="${S.r[i]===1?"ok":S.r[i]===0?"no":i===S.i?"at":""}"></i>`).join("")}</div>`;
-function quest(){const c=S.qs[S.i],g=EMDEMOS[S.k].groups[S.i],L=txt(c.Letra);
- const f=txt(c.Fonte),src=/autoral/i.test(f)?"Questão autoral Edital Mapeado":/^Resposta direta/i.test(f)||!L?"Card de resposta direta":f;
- tela(prog()+`<p class="qh"><span>${g.nome}</span><span>${S.i+1} de ${S.qs.length}</span></p><p class="src">${src}</p><div class="en">${c.Enunciado}</div>`+
- (L?`<div class="alts">${["A","B","C","D","E"].filter(l=>txt(c[l])).map(l=>`<button type="button" class="alt" data-a="alt" data-l="${l}"><b>${txt(c.CE)?(l==="A"?"C":"E"):l}</b><span>${c[l]}</span></button>`).join("")}</div>`
-   :`<button class="btn y" data-a="ver">Pensei. Mostrar resposta</button>`)+`<div id="com"></div>`+
- (S.i>=3?`<button class="link" data-a="fim" id="pare">Parar aqui e ver o resultado</button>`:""),"")}
-const mais=c=>(txt(c.Comentario)?`<details><summary>Explicação</summary>${c.Comentario}</details>`:"")+(txt(c.Lei)?`<details><summary>${txt(c.LeiRotulo)||"Base legal"}</summary>${c.Lei}</details>`:"");
-const prox=()=>`<div class="next"><button class="btn k" data-a="prox">${S.i+1<S.qs.length?"Próxima: "+EMDEMOS[S.k].groups[S.i+1].nome:"Ver o meu raio-x"}</button></div>`;
-function resp(l){const c=S.qs[S.i],g=txt(c.Letra).charAt(0).toUpperCase(),ok=l===g;S.r[S.i]=ok?1:0;
- document.querySelectorAll(".alt").forEach(b=>{b.disabled=true;if(b.dataset.l===g)b.classList.add("c");else if(b.dataset.l===l)b.classList.add("x")});
- const p=document.querySelectorAll(".prog i")[S.i];p.className=ok?"ok":"no";const pr=document.getElementById("pare");if(pr)pr.remove();
- const k=document.getElementById("com");k.className="com";k.innerHTML=`<p class="v">${ok?"Você lembrou.":"Essa pede revisão."}</p>`+(!ok&&txt(c["Com"+l])?`<div>${c["Com"+l]}</div>`:"")+(txt(c["Com"+g])?`<div style="margin-top:.6em">${c["Com"+g]}</div>`:"")+mais(c)+prox();
- k.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
-function ver(b){const c=S.qs[S.i];b.remove();const pr=document.getElementById("pare");if(pr)pr.remove();const k=document.getElementById("com");k.className="com";
- k.innerHTML=`<div>${txt(c.Resposta)?c.Resposta:c.Comentario}</div>${txt(c.Resposta)?mais(c):""}<p style="margin:18px 0 10px"><b>Era isso que você tinha pensado?</b></p><div class="alts"><button class="btn" data-a="auto" data-r="1">Sim, eu lembrava</button><button class="btn" data-a="auto" data-r="0">Não, preciso revisar</button></div>`}
+/* o card é desenhado com o modelo real do baralho (o mesmo que abre no Anki), dentro de uma moldura */
+function tpl(t,c,front){let o=t.replace(/\{\{FrontSide\}\}/g,()=>front||""),a;const has=k=>(c[k]||"").trim();
+ do{a=o;o=o.replace(/\{\{#(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?b:"").replace(/\{\{\^(\w+)\}\}((?:(?!\{\{[#^])[\s\S])*?)\{\{\/\1\}\}/g,(m,k,b)=>has(k)?"":b)}while(o!==a);
+ return o.replace(/\{\{(\w+)\}\}/g,(m,k)=>c[k]||"")}
+function card(c,verso,pronto){const f=document.getElementById("cf"),T=EMDEMOS[S.k].tpls[c._t],fr=tpl(T.q,c);
+ f.onload=()=>{const d=f.contentDocument;if(!d||!d.body)return;const fit=()=>{f.style.height=Math.max(240,Math.ceil(d.body.getBoundingClientRect().height))+"px"};fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(d.body);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);d.addEventListener("toggle",fit,true);if(pronto)pronto(d,f)};
+ f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${new URL("../",document.baseURI).href}"><style>${T.css.replace(/url\((['"]?)_atkinson/g,"url($1demo/_atkinson")}html,body{margin:0}.card{min-height:0}</style></head><body class="card">${verso?tpl(T.a,c,fr):fr}</body></html>`}
+const gab=c=>{const g=txt(c.Letra).charAt(0).toUpperCase();return txt(c.CE)?(g==="A"?"C":"E"):g};
+const mov=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+
+/* uma questão por disciplina: objetiva e curta primeiro; a cada nova rodada, outra. A pessoa escolhe por onde começar e pode trocar no meio. */
+function monta(g0){const G=EMDEMOS[S.k].groups;S.qs=G.map(g=>{const o=g.cards.filter(c=>txt(c.Letra));let b=o.filter(c=>txt(c.Enunciado).length<=330&&!/<img|<table/.test(c.Enunciado));if(!b.length)b=o.length?o:g.cards;
+ b=b.slice().sort((x,y)=>/autoral/i.test(x.Fonte)-/autoral/i.test(y.Fonte));return b[S.vez%b.length]});
+ S.ord=G.map((_,i)=>i);if(g0>0){S.ord.splice(g0,1);S.ord.unshift(g0)}S.i=0;S.r=[];ev("raiox_inicio",{concurso:S.k,rodada:S.vez+1});quest()}
+function pula(g){const j=S.ord.indexOf(g);if(j<=S.i)return;S.ord.splice(j,1);S.ord.splice(S.i,0,g);quest()}
+const prog=()=>`<div class="prog" role="img" aria-label="Questão ${Math.min(S.i+1,S.qs.length)} de ${S.qs.length}">${S.ord.map((g,i)=>`<i class="${S.r[g]===1?"ok":S.r[g]===0?"no":i===S.i?"at":""}"></i>`).join("")}</div>`;
+function quest(){const gi=S.ord[S.i],G=EMDEMOS[S.k].groups,c=S.qs[gi],g=G[gi],L=txt(c.Letra),resto=S.ord.slice(S.i+1);
+ tela(prog()+`<p class="qh"><span>${g.nome}</span><span>${S.i+1} de ${S.qs.length}</span></p>`+
+ (resto.length?`<details class="sw"><summary>Trocar de disciplina</summary><div>${resto.map(x=>`<button type="button" data-a="pula" data-g="${x}">${G[x].nome}</button>`).join("")}</div></details>`:"")+
+ `<p class="real"><b>Card real do combo</b>, do jeito que abre no seu Anki. ${L?"Toque na alternativa.":"Responda de cabeça."}</p><iframe id="cf" title="Card do baralho: ${g.nome}" scrolling="no"></iframe>`+
+ (L?"":`<button class="btn y" data-a="ver" style="margin-top:14px">Pensei. Mostrar resposta</button>`)+`<div id="com"></div>`+
+ (S.i>=3?`<button class="link" data-a="fim" id="pare">Parar aqui e ver o resultado</button>`:""),"");
+ card(c,false,d=>{if(!L)return;let ja=false;d.querySelectorAll("#emq .alt").forEach(a=>a.addEventListener("click",()=>{if(ja)return;ja=true;const l=a.getAttribute("data-l");setTimeout(()=>resp(l),450)}))})}
+const prox=()=>`<div class="next"><button class="btn k" data-a="prox">${S.i+1<S.qs.length?"Próxima: "+EMDEMOS[S.k].groups[S.ord[S.i+1]].nome:"Ver o meu raio-x"}</button></div>`;
+const some=()=>{const pr=document.getElementById("pare");if(pr)pr.remove();const sw=document.querySelector(".sw");if(sw)sw.remove()};
+const desce=(d,f)=>{const r=d.getElementById("emres");if(r)window.scrollTo({top:scrollY+f.getBoundingClientRect().top+r.getBoundingClientRect().top-70,behavior:mov})};
+function resp(l){const gi=S.ord[S.i],c=S.qs[gi],ok=l===gab(c);S.r[gi]=ok?1:0;some();
+ const p=document.querySelectorAll(".prog i")[S.i];p.className=ok?"ok":"no";
+ card(c,true,desce);const k=document.getElementById("com");k.className="com";
+ k.innerHTML=`<p class="v">${ok?"Você lembrou.":"Essa pede revisão."}</p><p class="small" style="margin:0">A explicação, o mapa e a lei acima fazem parte do card. No combo, todos os cards vêm assim.</p>`+prox()}
+function ver(b){const c=S.qs[S.ord[S.i]];b.remove();some();card(c,true,desce);const k=document.getElementById("com");k.className="com";
+ k.innerHTML=`<p style="margin:0 0 10px"><b>Era isso que você tinha pensado?</b></p><div class="alts"><button class="btn" data-a="auto" data-r="1">Sim, eu lembrava</button><button class="btn" data-a="auto" data-r="0">Não, preciso revisar</button></div>`}
 function prox2(){S.i++;S.i<S.qs.length?quest():fim()}
 
 function fim(){const G=EMDEMOS[S.k].groups,feitas=S.r.filter(x=>x!==undefined).length,ok=S.r.filter(x=>x===1).length,no=G.filter((g,i)=>S.r[i]===0),cards=no.reduce((a,g)=>a+g.n,0),tot=G.reduce((a,g)=>a+g.n,0),nm=C[S.k];
@@ -201,8 +224,8 @@ async function zap(){const url="https://editalmapeado.app.br/raio-x/?c="+S.k+"&u
  window.open("https://wa.me/?text="+encodeURIComponent(t+url),"_blank","noopener")}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
- if(a==="abrir")abrir(b.dataset.k);else if(a==="troca")escolha();else if(a==="ini")monta();else if(a==="alt")resp(b.dataset.l);else if(a==="ver")ver(b);
- else if(a==="auto"){S.r[S.i]=+b.dataset.r;prox2()}else if(a==="prox")prox2();else if(a==="fim")fim();else if(a==="outra"){S.vez++;monta()}else if(a==="zap")zap();
+ if(a==="abrir")abrir(b.dataset.k);else if(a==="troca")escolha();else if(a==="ini")monta(+b.dataset.g||0);else if(a==="pula")pula(+b.dataset.g);else if(a==="ver")ver(b);
+ else if(a==="auto"){S.r[S.ord[S.i]]=+b.dataset.r;prox2()}else if(a==="prox")prox2();else if(a==="fim")fim();else if(a==="outra"){S.vez++;monta()}else if(a==="zap")zap();
  else if(a==="combo"){try{const u=(sessionStorage.getItem("em-utm")||"direto").replace(/-raiox$/,"");sessionStorage.setItem("em-utm",u+"-raiox")}catch(x){}ev("raiox_combo",{concurso:S.k})}
  else if(a==="cy"||a==="cn"){try{localStorage.setItem("em-consent",a==="cy"?"yes":"no")}catch(x){}document.getElementById("cons").remove();ga()}});
 const k0=q.get("c");k0&&C[k0]?abrir(k0):escolha(!!k0);
