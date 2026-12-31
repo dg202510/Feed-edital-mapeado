@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raio-x do edital: uma questão por disciplina | Edital Mapeado</title>
+<meta name="description" content="Responda uma questão de cada disciplina do seu concurso e veja o seu edital marcado: o que você já lembra e o que precisa revisar. Sem cadastro.">
+<link rel="canonical" href="https://editalmapeado.app.br/raio-x/">
+<meta name="theme-color" content="#161616">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://editalmapeado.app.br/raio-x/">
+<meta property="og:title" content="Raio-x do edital: onde você perde ponto?">
+<meta property="og:description" content="Uma questão de cada disciplina do seu concurso. No fim, o seu edital sai marcado.">
+<meta property="og:image" content="https://editalmapeado.app.br/raio-x/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Atk;src:url(../demo/_atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atk;src:url(../demo/_atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#161616;--paper:#FBFBF8;--y:#FFE45C;--g:#A8E6A1;--b:#A9D8F5;--line:#dddcd3;--soft:#55554f;--desk:#161616;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+::selection{background:var(--y);color:var(--ink)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.5 Atk,system-ui,sans-serif;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.top{max-width:660px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;color:var(--paper)}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.br svg{width:32px;height:32px}
+.top>a:last-child{font-size:15px}
+/* a folha do edital */
+.sheet{position:relative;max-width:660px;margin:6px auto 0;background:var(--paper);border-radius:6px 6px 0 0;padding:30px 22px 44px;min-height:calc(100dvh - 66px)}
+h1{font-size:clamp(33px,9.4vw,50px);line-height:1.06;letter-spacing:-.022em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--soft);max-width:54ch}
+.lead b{color:var(--ink)}
+.m{position:relative;z-index:0;white-space:nowrap}
+.m::before{content:"";position:absolute;left:-.18em;right:-.18em;top:16%;bottom:4%;z-index:-1;background:var(--c,var(--y));filter:url(#rough);transform:rotate(-.8deg);border-radius:4px 14px 6px 16px}
+.m.g{--c:var(--g)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center;transition:background .2s var(--out),transform .2s var(--out)}
+.btn:active{transform:scale(.985)}
+.btn.y{background:var(--y)}.btn.k{background:var(--ink);color:var(--paper)}
+@media(hover:hover){.btn:hover{background:#f1f0e8}.btn.y:hover{background:#ffd92e}.btn.k:hover{background:#333}}
+.link{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+.small{font-size:14.5px;color:var(--soft);margin:12px 0 0}
+/* escolha */
+.area{margin:22px 0 4px;font-size:16px;color:var(--soft)}
+.pick{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.pick button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;font-size:18px;font-weight:700}
+.pick span{font-weight:400;font-size:15px;color:var(--soft);white-space:nowrap}
+@media(hover:hover){.pick button:hover{background:var(--y)}.pick button:hover span{color:var(--ink)}}
+/* linhas do edital */
+.ed{list-style:none;margin:0 0 24px;padding:0;border-top:2px solid var(--ink)}
+.ln{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:11px 2px;font-size:17.5px;line-height:1.35}
+.ln .t{position:relative;z-index:0}
+.ln em{position:absolute;inset:0;z-index:-1;font-style:normal;color:transparent;filter:url(#rough);user-select:none}
+.ln em span{background:var(--c);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .18em;margin:0 -.18em;border-radius:4px 12px 6px 12px}
+.ln .r{font-size:14px;color:var(--soft);white-space:nowrap}
+.ln.ok{--c:var(--g)}.ln.no{--c:var(--y)}
+.ln.ok .t,.ln.no .t{font-weight:700}
+.ln.ok .r,.ln.no .r{color:var(--ink)}
+.res .ln em{animation:risca .6s var(--out) both;animation-delay:calc(var(--i)*70ms + .15s)}
+@keyframes risca{from{clip-path:inset(-20% 103% -20% -5%)}to{clip-path:inset(-20% -5% -20% -5%)}}
+/* questão */
+.prog{display:flex;gap:4px;margin:0 0 20px}
+.prog i{flex:1;height:10px;background:#e8e7de;border-radius:3px 5px 2px 6px;transition:background .3s}
+.prog i.ok{background:#63bf58}.prog i.no{background:#f0c400}.prog i.at{background:var(--ink)}
+.qh{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin:0 0 4px}
+.qh span:last-child{white-space:nowrap;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.src{font-size:14px;color:var(--soft);margin:0 0 14px}
+.en{font-size:20px;line-height:1.45;margin:0 0 18px;overflow-wrap:anywhere}
+.en p,.com p{margin:0 0 .7em}.en img,.com img,.en svg,.com svg{max-width:100%;height:auto}
+.en table,.com table{border-collapse:collapse;font-size:15px;display:block;overflow:auto;max-width:100%}
+.en td,.en th,.com td,.com th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.alts{display:grid;gap:9px}
+.alt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--ink);border-radius:13px;padding:12px 14px;min-height:54px;line-height:1.4;overflow-wrap:anywhere}
+.alt b{flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
+.alt span{padding-top:2px;min-width:0}
+@media(hover:hover){.alt:not(:disabled):hover{background:#fff8d1}}
+.alt:disabled{cursor:default;color:inherit;border-color:var(--line)}
+.alt.c{background:#dff5dc;border-color:#1F7A4D}.alt.c b{background:#1F7A4D;color:#fff;border-color:#1F7A4D}
+.alt.x{background:#fff3b8;border-color:var(--ink)}
+.com{margin:20px 0 0;padding-top:18px;border-top:2px solid var(--ink)}
+.com .vd{color:#1F7A4D;font-weight:700}
+.com .v{font-size:23px;font-weight:700;margin:0 0 8px}
+details{border-bottom:1px solid var(--line);margin:0 0 4px}
+details:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+summary{cursor:pointer;font-weight:700;padding:12px 0}
+details .ref{display:block;font-size:13.5px;color:var(--soft);margin-bottom:12px}
+.next{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:var(--paper);margin-top:8px}
+/* resultado */
+.cta{background:var(--y);margin:0 -22px;padding:26px 22px 28px}
+.cta p{margin:0 0 16px;max-width:52ch}
+.cta .btn+.btn{margin-top:10px}
+.sh{padding:26px 0 0}
+.sh .btn+.btn{margin-top:10px}
+.foot{font-size:13.5px;color:var(--soft);margin:26px 0 0}
+.cons{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:22px 0 0;font-size:13.5px;line-height:1.35}
+.cons div{display:flex;gap:6px;flex:none}
+.cons button{border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;padding:8px 10px;min-height:40px}
+@media(min-width:720px){.sheet{padding:44px 52px 56px;margin-top:18px}.cta{margin:0 -52px;padding:32px 52px}.top{padding:18px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .16" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></svg>
+<div class="top"><a class="br" href="../"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#FFE45C"/><g fill="none" stroke="#1B1F3B" stroke-width="15" stroke-linecap="round"><path d="M32 24V96"/><path d="M32 24H76"/><path d="M32 60H66"/><path d="M32 96H76"/></g><circle cx="84" cy="24" r="12" fill="#1B1F3B"/><circle cx="76" cy="60" r="13" fill="#FBFAF6" stroke="#1B1F3B" stroke-width="5"/><circle cx="84" cy="96" r="12" fill="#1B1F3B"/></svg>Edital Mapeado</a><a href="../#estante">Ver os combos</a></div>
+<main class="sheet" id="v" tabindex="-1" aria-live="polite"></main>
+<script>
+"use strict";
+const V=document.getElementById("v"),fmt=n=>n.toLocaleString("pt-BR");
+/* chave: [nome, área, nº de disciplinas, "do/da" para frases, amostra] */
+const C={
+"bcb-tecnico":["Banco Central: Técnico","Bancos",10,"do Banco Central, cargo de Técnico"],
+"bcb-auditor-supervisao":["Banco Central: Auditor","Bancos",8,"do Banco Central, cargo de Auditor"],
+"bb-escriturario":["Banco do Brasil","Bancos",7,"do Banco do Brasil","bb"],
+"bnb-analista-bancario":["Banco do Nordeste","Bancos",5,"do Banco do Nordeste","bnb"],
+"receita-auditor":["Receita Federal: Auditor","Fiscal",15,"da Receita Federal, cargo de Auditor","rfb"],
+"receita-analista":["Receita Federal: Analista","Fiscal",11,"da Receita Federal, cargo de Analista","analista"],
+"gm-imperatriz":["Guarda Municipal de Imperatriz","Policial",13,"da Guarda Municipal de Imperatriz"],
+"pcto-oficial":["Polícia Civil do Tocantins","Policial",12,"da Polícia Civil do Tocantins","pcto"],
+"pmpe-soldado":["PM de Pernambuco","Policial",6,"da PM de Pernambuco","pmpe"],
+"pol-penal-pe":["Polícia Penal de Pernambuco","Policial",10,"da Polícia Penal de Pernambuco"],
+"pf-agente-escrivao":["Polícia Federal","Policial",12,"da Polícia Federal","pf"],
+"prf-policial-rodoviario":["Polícia Rodoviária Federal","Policial",15,"da Polícia Rodoviária Federal","prf"]};
+window.EMDEMOS=window.EMDEMOS||{};
+const S={k:"",qs:[],i:0,r:[],vez:0};
+const q=new URLSearchParams(location.search),utm=q.get("utm_source");
+try{if(utm)sessionStorage.setItem("em-utm",utm)}catch(e){}
+/* medição: mesma regra da home, só com aceite */
+let gaOn=false;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+const cons=()=>{try{return localStorage.getItem("em-consent")}catch(e){return null}};
+function ga(){if(gaOn||cons()!=="yes")return;gaOn=true;gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("js",new Date());gtag("config","G-7S1BMCJ50G",{anonymize_ip:true});const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-7S1BMCJ50G";document.head.appendChild(s)}
+ga();const ev=(n,p)=>{if(gaOn)gtag("event",n,p||{})};
+const consHTML=()=>cons()?"":`<div class="cons" id="cons"><span>Cookies de medição só com o seu aceite. <a href="../#privacidade">Saiba mais</a></span><div><button type="button" data-a="cy">Aceitar</button><button type="button" data-a="cn">Recusar</button></div></div>`;
+const tela=(h,cls)=>{V.className="sheet "+(cls||"");V.innerHTML=h;window.scrollTo(0,0)};
+const txt=h=>(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+function load(k,ok){if(EMDEMOS[k])return ok();const s=document.createElement("script");s.src="../demo/"+k+".js";s.onload=ok;s.onerror=()=>{s.remove();tela(`<h1>As questões não carregaram</h1><p class="lead">Pode ter sido a conexão. Tente de novo.</p><button class="btn y" data-a="abrir" data-k="${k}">Tentar de novo</button>`)};document.head.appendChild(s)}
+
+function escolha(av){S.k="";document.title="Raio-x do edital: uma questão por disciplina | Edital Mapeado";
+ const A=["Bancos","Fiscal","Policial"];
+ tela(`<h1>Onde você está <span class="m">perdendo ponto?</span></h1><p class="lead">${av?"Não encontramos esse concurso. Escolha o seu na lista. ":""}Responda <b>uma questão de cada disciplina</b> e veja o seu edital marcado: verde no que você lembrou, amarelo no que pede revisão. Sem cadastro.</p>`+
+ A.map(a=>`<h2 class="area">${a==="Policial"?"Policial e guarda":a}</h2><ul class="pick">${Object.keys(C).filter(k=>C[k][1]===a).map(k=>`<li><button type="button" data-a="abrir" data-k="${k}">${C[k][0]}<span>${C[k][2]} disciplinas</span></button></li>`).join("")}</ul>`).join("")+consHTML());
+ try{history.replaceState(null,"","./"+(utm?"?utm_source="+encodeURIComponent(utm):""))}catch(e){}}
+
+function abrir(k){S.k=k;tela(`<p class="lead" role="status">Abrindo as questões</p>`);load(k,()=>{if(S.k!==k)return;const G=EMDEMOS[k].groups;S.vez=0;document.title="Raio-x: "+C[k][0]+" | Edital Mapeado";
+ try{history.replaceState(null,"","?c="+k+(utm?"&utm_source="+encodeURIComponent(utm):""))}catch(e){}
+ tela(`<h1>O edital ${C[k][3].split(",")[0]} tem ${G.length} disciplinas. <span class="m">Quais te derrubam?</span></h1><p class="lead">Uma questão de cada. No fim, esta folha sai marcada: verde no que você lembrou, amarelo no que pede revisão.</p><button class="btn y" data-a="ini">Começar pela primeira</button><p class="small">${C[k][0]}. Sem cadastro. Você pode parar no meio e ver o resultado.</p><ul class="ed" style="margin-top:26px">${G.map(g=>`<li class="ln"><span class="t">${g.nome}</span></li>`).join("")}</ul><button class="link" data-a="troca">Meu concurso é outro</button>`+consHTML())})}
+
+/* uma questão por disciplina: objetiva e curta primeiro; a cada nova rodada, outra */
+function monta(){const G=EMDEMOS[S.k].groups;S.qs=G.map(g=>{const o=g.cards.filter(c=>txt(c.Letra));let b=o.filter(c=>txt(c.Enunciado).length<=330&&!/<img|<table/.test(c.Enunciado));if(!b.length)b=o.length?o:g.cards;
+ b=b.slice().sort((x,y)=>/autoral/i.test(x.Fonte)-/autoral/i.test(y.Fonte));return b[S.vez%b.length]});S.i=0;S.r=[];ev("raiox_inicio",{concurso:S.k,rodada:S.vez+1});quest()}
+const prog=()=>`<div class="prog" role="img" aria-label="Questão ${Math.min(S.i+1,S.qs.length)} de ${S.qs.length}">${S.qs.map((_,i)=>`<i class="${S.r[i]===1?"ok":S.r[i]===0?"no":i===S.i?"at":""}"></i>`).join("")}</div>`;
+function quest(){const c=S.qs[S.i],g=EMDEMOS[S.k].groups[S.i],L=txt(c.Letra);
+ const f=txt(c.Fonte),src=/autoral/i.test(f)?"Questão autoral Edital Mapeado":/^Resposta direta/i.test(f)||!L?"Card de resposta direta":f;
+ tela(prog()+`<p class="qh"><span>${g.nome}</span><span>${S.i+1} de ${S.qs.length}</span></p><p class="src">${src}</p><div class="en">${c.Enunciado}</div>`+
+ (L?`<div class="alts">${["A","B","C","D","E"].filter(l=>txt(c[l])).map(l=>`<button type="button" class="alt" data-a="alt" data-l="${l}"><b>${txt(c.CE)?(l==="A"?"C":"E"):l}</b><span>${c[l]}</span></button>`).join("")}</div>`
+   :`<button class="btn y" data-a="ver">Pensei. Mostrar resposta</button>`)+`<div id="com"></div>`+
+ (S.i>=3?`<button class="link" data-a="fim" id="pare">Parar aqui e ver o resultado</button>`:""),"")}
+const mais=c=>(txt(c.Comentario)?`<details><summary>Explicação</summary>${c.Comentario}</details>`:"")+(txt(c.Lei)?`<details><summary>${txt(c.LeiRotulo)||"Base legal"}</summary>${c.Lei}</details>`:"");
+const prox=()=>`<div class="next"><button class="btn k" data-a="prox">${S.i+1<S.qs.length?"Próxima: "+EMDEMOS[S.k].groups[S.i+1].nome:"Ver o meu raio-x"}</button></div>`;
+function resp(l){const c=S.qs[S.i],g=txt(c.Letra).charAt(0).toUpperCase(),ok=l===g;S.r[S.i]=ok?1:0;
+ document.querySelectorAll(".alt").forEach(b=>{b.disabled=true;if(b.dataset.l===g)b.classList.add("c");else if(b.dataset.l===l)b.classList.add("x")});
+ const p=document.querySelectorAll(".prog i")[S.i];p.className=ok?"ok":"no";const pr=document.getElementById("pare");if(pr)pr.remove();
+ const k=document.getElementById("com");k.className="com";k.innerHTML=`<p class="v">${ok?"Você lembrou.":"Essa pede revisão."}</p>`+(!ok&&txt(c["Com"+l])?`<div>${c["Com"+l]}</div>`:"")+(txt(c["Com"+g])?`<div style="margin-top:.6em">${c["Com"+g]}</div>`:"")+mais(c)+prox();
+ k.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}
+function ver(b){const c=S.qs[S.i];b.remove();const pr=document.getElementById("pare");if(pr)pr.remove();const k=document.getElementById("com");k.className="com";
+ k.innerHTML=`<div>${txt(c.Resposta)?c.Resposta:c.Comentario}</div>${txt(c.Resposta)?mais(c):""}<p style="margin:18px 0 10px"><b>Era isso que você tinha pensado?</b></p><div class="alts"><button class="btn" data-a="auto" data-r="1">Sim, eu lembrava</button><button class="btn" data-a="auto" data-r="0">Não, preciso revisar</button></div>`}
+function prox2(){S.i++;S.i<S.qs.length?quest():fim()}
+
+function fim(){const G=EMDEMOS[S.k].groups,feitas=S.r.filter(x=>x!==undefined).length,ok=S.r.filter(x=>x===1).length,no=G.filter((g,i)=>S.r[i]===0),cards=no.reduce((a,g)=>a+g.n,0),tot=G.reduce((a,g)=>a+g.n,0),nm=C[S.k];
+ ev("raiox_resultado",{concurso:S.k,acertos:ok,respondidas:feitas});
+ const lista=no.slice(0,3).map(g=>g.nome),li=lista.length>1?lista.slice(0,-1).join(", ")+" e "+lista[lista.length-1]:lista[0];
+ const tit=ok===feitas?`Você lembrou <span class="m g">todas as ${feitas}</span>`:ok===0?`Seu edital saiu <span class="m">todo amarelo</span>`:`Você lembrou <span class="m g">${ok} de ${feitas}</span>`;
+ const dica=no.length?`${ok===0?"Agora você sabe por onde começar":"Comece a revisão por"} ${ok===0?": ":""}<b>${li}</b>${no.length>3?` (e mais ${no.length-3})`:""}.`.replace(" : ",": "):"Boa. O trabalho agora é não esquecer até a prova.";
+ const venda=no.length?`<h2>Seu amarelo já está pronto em card</h2><p>${no.length===1?"Na disciplina que pediu revisão":"Nas "+no.length+" disciplinas que pediram revisão"}, o combo tem <b>${fmt(cards)} cards</b> como estes, comentados. O Anki traz cada um de volta antes de você esquecer.</p>`:`<h2>Lembrar hoje é fácil. Difícil é lembrar na prova</h2><p>O combo tem <b>${fmt(tot)} cards</b> como estes nas ${G.length} disciplinas. O Anki traz cada um de volta antes de você esquecer.</p>`;
+ tela(`<h1>${tit}</h1><p class="lead">${dica}</p><ul class="ed">${G.map((g,i)=>`<li class="ln ${S.r[i]===1?"ok":S.r[i]===0?"no":""}" style="--i:${i}"><span class="t">${S.r[i]===undefined?"":`<em aria-hidden="true"><span>${g.nome}</span></em>`}${g.nome}</span><span class="r">${S.r[i]===1?"lembrou":S.r[i]===0?"revisar":"sem resposta"}</span></li>`).join("")}</ul>
+ <div class="cta">${venda}<a class="btn k" data-a="combo" href="../#${S.k}">Ver o combo ${nm[0]}</a><a class="btn" data-a="dentro" href="../por-dentro/?c=${S.k}">Abrir as disciplinas por dentro</a></div>
+ <div class="sh"><button class="btn" data-a="zap">Mandar meu raio-x a um amigo</button><button class="btn" data-a="outra">Fazer com outras questões</button></div>
+ <p class="small">Uma questão por disciplina é um retrato rápido, não uma nota. Serve para decidir por onde começar.</p>
+ <p class="foot">Questões do recorte público do combo. Material independente, sem vínculo com bancas ou órgãos. <button class="link" style="font-size:inherit;padding:0" data-a="troca">Trocar de concurso</button></p>`+consHTML(),"res")}
+
+/* imagem do resultado para compartilhar */
+async function imagem(){try{await document.fonts.load("700 40px Atk")}catch(e){}
+ const G=EMDEMOS[S.k].groups,W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.fillStyle="#161616";x.fillRect(0,0,W,H);x.fillStyle="#FBFBF8";x.fillRect(60,230,W-120,H-460);
+ const T=(s,px,X,Y,cor,b)=>{x.font=`${b===0?400:700} ${px}px Atk, sans-serif`;x.fillStyle=cor||"#161616";x.fillText(s,X,Y)};
+ const cabe=(s,px,m)=>{x.font=`700 ${px}px Atk, sans-serif`;while(x.measureText(s).width>m){px-=2;x.font=`700 ${px}px Atk, sans-serif`}return px};
+ T("Meu raio-x do edital",76,120,360);T(C[S.k][0],cabe(C[S.k][0],44,840),120,424,"#55554f",0);
+ const y0=500,pas=Math.min(108,1080/G.length);let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ G.forEach((g,i)=>{const y=y0+i*pas,px=cabe(g.nome,Math.min(40,pas*.5),800);x.font=`700 ${px}px Atk, sans-serif`;const w=x.measureText(g.nome).width;
+  if(S.r[i]!==undefined){x.fillStyle=S.r[i]?"#A8E6A1":"#FFE45C";x.beginPath();x.moveTo(106,y+8);for(let a=0;a<=w+30;a+=26)x.lineTo(106+a,y+6+rnd()*7-a*.008);for(let a=w+34;a>=0;a-=26)x.lineTo(104+a,y+px*1.25+rnd()*7-a*.008);x.fill()}
+  T(g.nome,px,120,y+px)});
+ const f=S.r.filter(v=>v!==undefined).length,ok=S.r.filter(v=>v===1).length;T(`Lembrei ${ok} de ${f}. E você?`,60,120,1640);
+ T("editalmapeado.app.br/raio-x",44,60,1790,"#FFE45C");T("Uma questão por disciplina, sem cadastro",34,60,1842,"#FBFBF8",0);
+ return new Promise(r=>c.toBlob(r,"image/png"))}
+async function zap(){const url="https://editalmapeado.app.br/raio-x/?c="+S.k+"&utm_source=amigo",ok=S.r.filter(v=>v===1).length,f=S.r.filter(v=>v!==undefined).length,t=`Fiz o raio-x do edital ${C[S.k][3]}: lembrei ${ok} de ${f}. Faz o seu: `;ev("raiox_compartilhar",{concurso:S.k});
+ try{const b=await imagem(),file=new File([b],"meu-raio-x.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:t+url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ window.open("https://wa.me/?text="+encodeURIComponent(t+url),"_blank","noopener")}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="abrir")abrir(b.dataset.k);else if(a==="troca")escolha();else if(a==="ini")monta();else if(a==="alt")resp(b.dataset.l);else if(a==="ver")ver(b);
+ else if(a==="auto"){S.r[S.i]=+b.dataset.r;prox2()}else if(a==="prox")prox2();else if(a==="fim")fim();else if(a==="outra"){S.vez++;monta()}else if(a==="zap")zap();
+ else if(a==="combo"){try{const u=(sessionStorage.getItem("em-utm")||"direto").replace(/-raiox$/,"");sessionStorage.setItem("em-utm",u+"-raiox")}catch(x){}ev("raiox_combo",{concurso:S.k})}
+ else if(a==="cy"||a==="cn"){try{localStorage.setItem("em-consent",a==="cy"?"yes":"no")}catch(x){}document.getElementById("cons").remove();ga()}});
+const k0=q.get("c");k0&&C[k0]?abrir(k0):escolha(!!k0);
+</script>
+</body>
+</html>
