@@ -47,6 +47,7 @@ p{margin:0 0 1em;max-width:64ch}
 .inkband{background:var(--ink);color:var(--paper)}
 .inkband .soft{color:#bdbcb4}
 .num{font-variant-numeric:tabular-nums}
+.rxl{font-size:15px;margin:12px 0 0;max-width:46ch}
 .hl{position:relative;z-index:0;white-space:nowrap}
 .hl::before{content:"";position:absolute;left:-.16em;right:-.16em;top:20%;bottom:3%;z-index:-1;background:var(--c,var(--y));filter:url(#rough);transform:rotate(-1.1deg);border-radius:4px 14px 6px 16px}
 .hl.g{--c:var(--g)}.hl.b{--c:var(--b)}
@@ -755,7 +756,8 @@ body.in-ank .buybar.show{display:none}
     <div class="h2top">
       <h1><span class="l1">Chega de estudar e <span class="hl">esquecer.</span></span> <span class="l2">O seu edital inteiro já virou flashcard.</span></h1>
       <p class="lead">Baralhos do Anki por concurso, na ordem do edital, com questões reais de prova comentadas alternativa por alternativa. Você responde, e o aplicativo traz cada card de volta antes de você esquecer.</p>
-      <div class="btns hcta"><a class="btn y" href="#estante" data-go="estante" data-ev="hero-escolher">Escolher meu concurso</a><a class="btn alt" href="#experimente" data-go="experimente" data-ev="hero-testar">Responder um card agora</a></div>
+      <div class="btns hcta"><a class="btn y" href="#estante" data-go="estante" data-ev="hero-escolher">Escolher meu concurso</a><a class="btn alt" href="raio-x/" data-ev="hero-raiox">Fazer o raio-x do edital</a></div>
+      <p class="rxl">Raio-x: uma questão por disciplina, de graça, e o seu edital sai marcado no fim.</p>
       <div class="proof hproof"><span><b>Pagamento único</b> na Hotmart</span><span><b>7 dias</b> de garantia</span><span><b>Acesso</b> logo após a compra</span><span>Computador e celular</span></div>
     </div>
     <div class="leque" id="leque"></div>
@@ -767,9 +769,7 @@ body.in-ank .buybar.show{display:none}
       <p class="lead soft" style="margin-top:10px">É o mesmo card que abre no Anki depois da compra. Sem cadastro e sem baixar nada.</p>
       <ul class="tick"><li>Questão real, com banca, órgão e ano</li><li>Comentário em cada alternativa, certa ou errada</li><li>A lei e o esquema dentro do "Ver mais"</li><li>O Anki traz o card de volta na hora de revisar</li></ul>
       <div class="pickgrid" id="pickgrid" hidden></div>
-      <p style="margin:20px 0 0"><a class="btn y" href="raio-x/" data-ev="raiox-home">Fazer o raio-x do meu edital</a></p>
-      <p style="margin:8px 0 0;font-size:15px">Uma questão por disciplina, e o seu edital sai marcado no fim.</p>
-      <p style="margin:14px 0 0"><a class="btn alt" href="#anki" data-ev="hero-outras">Testar as 16 disciplinas</a></p>
+      <p style="margin:20px 0 0"><a class="btn alt" href="#anki" data-ev="hero-outras">Testar as 16 disciplinas</a></p>
     </div>
     <div class="demo">
       <div id="ank-home"><div id="ankw">
