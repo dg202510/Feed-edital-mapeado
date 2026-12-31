@@ -49,6 +49,7 @@ iframe{display:block;width:100%;border:0;min-height:300px}
 .bot button small{display:block;font:400 12px ui-monospace,monospace;color:var(--soft)}
 .bot button.show{background:var(--y);font-size:17px;padding:14px}
 .aviso{margin:14px 0 0;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--y)}
+.rx{margin:14px 0 0;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
 .wa{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}
 .hint{font-size:14px;color:var(--soft);margin:8px 0 0}
 .end{border:2px solid var(--ink);border-radius:14px;padding:18px;background:#fff;margin-top:6px}
@@ -70,6 +71,8 @@ footer{padding:20px 0 40px;font-size:13px;color:var(--soft)}
 <main class="w">
  <h1>Veja o material <span class="hl g">por dentro</span> antes de comprar</h1>
  <p class="lead">O Edital Mapeado transforma o edital do seu concurso em cards do Anki: questão real de prova, comentário em cada alternativa, explicação, mapa do tópico e a lei no &ldquo;Ver mais&rdquo;. Escolha o concurso, veja as disciplinas e responda cards de verdade. Sem cadastro, sem baixar nada.</p>
+
+ <p class="rx"><a id="rx" href="../raio-x/" style="font-weight:700">Faça o raio-x do seu edital</a>: uma questão por disciplina, para ver por onde começar.</p>
 
  <div class="step"><i>1</i>Escolha o seu concurso</div>
  <div class="chips" id="chips"></div>
@@ -115,7 +118,7 @@ function chips(){$("chips").innerHTML=COMBOS.map(c=>`<button type="button" data-
 function disc(){const d=D();let tot=0;d.groups.forEach(g=>tot+=g.n);
  $("tot").innerHTML=`<b>${d.groups.length} disciplinas</b> do edital · <b>${fmt(tot)}</b> cards no combo`;
  $("disc").innerHTML=d.groups.map((g,i)=>`<li><button type="button" data-g="${i}" aria-pressed="${i===S.g}"><span>${g.nome}</span><span class="n">${fmt(g.n)} cards</span></button></li>`).join("");
- const k=S.key,a=AMOSTRA[k];$("ver").hidden=false;$("ver").href="../#"+k;$("amostra").href=a?"../amostras/?b="+a:"../amostras/";$("amostra").hidden=false}
+ const k=S.key,a=AMOSTRA[k];$("ver").hidden=false;$("ver").href="../#"+k;$("rx").href="../raio-x/?c="+k;$("amostra").href=a?"../amostras/?b="+a:"../amostras/";$("amostra").hidden=false}
 function start(key,g,scroll){S.key=key;const av=document.querySelector(".aviso");if(av)av.remove();$("hint").hidden=false;S.g=g||0;chips();
  load(key,()=>{if(S.key!==key)return;disc();const C=D().groups[S.g].cards;S.n=C.length;S.q=C.map((c,i)=>i);S.i=0;S.side="q";S.log={};
   $("s3").textContent="Responda 5 cards de "+D().groups[S.g].nome;$("ank").hidden=false;$("end").hidden=true;draw();
