@@ -708,6 +708,8 @@ body.in-ank .buybar.show{display:none}
 }
 </style>
 <meta name="robots" content="index,follow,max-image-preview:large">
+<!-- v8: carrossel, aba Teste grátis, simulador e botões de contato -->
+<link rel="stylesheet" href="assets/css/v8.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://editalmapeado.app.br/#org","name":"Edital Mapeado","url":"https://editalmapeado.app.br/","sameAs":["https://www.instagram.com/editalmapeado.oficial"]},{"@type":"WebSite","@id":"https://editalmapeado.app.br/#site","url":"https://editalmapeado.app.br/","name":"Edital Mapeado","inLanguage":"pt-BR","publisher":{"@id":"https://editalmapeado.app.br/#org"}}]}</script>
 </head>
 <body>
@@ -725,8 +727,7 @@ body.in-ank .buybar.show{display:none}
     <a href="#educacao">Educação</a>
     <a href="#tribunais">Tribunais</a>
     <a href="#avulsas">Disciplinas isoladas</a>
-    <a href="#anki">Anki sem baixar</a>
-    <a href="amostras/">Amostras grátis</a>
+    <a href="#anki" class="navt">Teste grátis</a>
     <a href="#como-funciona">Como funciona</a>
   </nav>
   <a class="btn y sm" href="#fiscal">Ver combos</a>
@@ -745,10 +746,13 @@ body.in-ank .buybar.show{display:none}
   <div id="menu-conc"></div>
   <p class="grp">antes de comprar</p>
   <a href="#avulsas">Disciplinas isoladas<span class="num">16 disciplinas</span></a>
-  <a href="amostras/">Amostras grátis</a>
-  <a href="#anki">Use o Anki sem baixar<span class="num">16 disciplinas</span></a>
+  <a href="#anki">Teste grátis<span class="num">cards, raio-x e amostras</span></a>
   <a class="lite" href="#como-funciona">Como funciona</a>
   <a class="lite" href="#suporte">Suporte</a>
+  <p class="grp">fale com a gente</p>
+  <a class="lite" href="https://wa.me/message/3TFK2S6QJOOJG1" target="_blank" rel="noopener" data-ev="whatsapp-menu">WhatsApp</a>
+  <a class="lite" href="https://www.instagram.com/editalmapeado.oficial" target="_blank" rel="noopener" data-ev="instagram-menu">Instagram</a>
+  <a class="lite" href="https://www.tiktok.com/@edital.mapeado" target="_blank" rel="noopener" data-ev="tiktok-menu">TikTok</a>
 </div>
 
 <main>
@@ -770,7 +774,7 @@ body.in-ank .buybar.show{display:none}
       <p class="lead soft" style="margin-top:10px">É o mesmo card que abre no Anki depois da compra. Sem cadastro e sem baixar nada.</p>
       <ul class="tick"><li>Questão real, com banca, órgão e ano</li><li>Comentário em cada alternativa, certa ou errada</li><li>A lei e o esquema dentro do "Ver mais"</li><li>O Anki traz o card de volta na hora de revisar</li></ul>
       <div class="pickgrid" id="pickgrid" hidden></div>
-      <p style="margin:20px 0 0"><a class="btn alt" href="#anki" data-ev="hero-outras">Testar as 16 disciplinas</a></p>
+      <p style="margin:20px 0 0"><a class="btn alt" href="#anki" data-ev="hero-outras">Abrir o teste grátis completo</a></p>
     </div>
     <div class="demo">
       <div id="ank-home"><div id="ankw">
@@ -783,8 +787,15 @@ body.in-ank .buybar.show{display:none}
   </div>
   <div class="ankend" id="ankend" hidden></div>
       </div></div>
-      <p class="hint">Questão real de Direito Constitucional, no mesmo formato do baralho. <a href="#anki" style="text-decoration:underline">Teste as outras 15 disciplinas</a></p>
+      <p class="hint">Questão real de Direito Constitucional, no mesmo formato do baralho.</p>
       <div hidden><div class="chips" id="hero-chips"></div><div id="hero-card"></div></div></div>
+  </div></div>
+
+  <div class="band tint tdb"><div class="wrap">
+    <h2>Teste o baralho do <span class="hl">seu concurso</span></h2>
+    <p class="lead soft">Escolha o edital e responda aqui mesmo: 5 cards de cada disciplina do combo, ou 8 de uma disciplina isolada. Sem cadastro e sem baixar nada.</p>
+    <div class="leque teste" id="leque2"></div>
+    <p class="fecha"><span>Já respondeu um card. Agora veja o edital inteiro do seu cargo.</span><a class="btn y" href="#estante" id="irest" data-ev="fecha-card">Ver os combos e os preços</a></p>
   </div></div>
 
   <div class="band inkband virada" id="virada"><div class="wrap">
@@ -809,16 +820,6 @@ body.in-ank .buybar.show{display:none}
     </div>
   </div></div>
 
-  <div class="band tint"><div class="wrap">
-    <h2>Por dentro de <span class="hl b">um card</span></h2>
-    <p class="lead soft">O card do baralho, nas três telas que você vê no Anki: a questão de prova, o comentário de cada alternativa e a lei. Nada aqui é desenho, é o card de verdade.</p>
-    <div class="inside real" id="inside"></div>
-    <h3 class="tstit">Escolha o que <span class="hl">testar</span></h3>
-    <p class="soft tssub">Cada combo abre com 5 cards de cada disciplina. As isoladas abrem com 8 cards cada.</p>
-    <div class="leque teste" id="leque2"></div>
-    <p class="fecha"><span>Já viu o card por dentro. Agora veja o edital inteiro do seu cargo.</span><a class="btn y" href="#estante" id="irest" data-ev="fecha-card">Ver os combos e os preços</a></p>
-  </div></div>
-
   <div class="band tint" id="testar" hidden style="display:none"><div class="wrap">
     <div class="carhead">
       <div><h2>Teste 7 cards <span class="hl">reais</span> do combo</h2><p class="soft" style="margin:0">Clique na alternativa. Errou? Abra "Ver a lei e o esquema" e veja como o card ensina.</p></div>
@@ -840,7 +841,7 @@ body.in-ank .buybar.show{display:none}
     </div>
     <div class="spaced" id="spaced" role="img" aria-label="Exemplo de intervalos de revisão de um card que você acerta: hoje, 1 dia, 3 dias, 8 dias e 20 dias"><i style="left:0;--i:0"><b>hoje</b></i><i style="left:18%;--i:1"><b>1 dia</b></i><i style="left:36%;--i:2"><b>3 dias</b></i><i style="left:62%;--i:3"><b>8 dias</b></i><i style="left:100%;--i:4"><b>20 dias</b></i></div>
     <p class="fine">Exemplo de um card que você acerta sempre: o Anki recalcula o intervalo a cada resposta. Ele não substitui estudar a matéria. Serve para o que você estudou continuar na cabeça até a prova.</p>
-    <p class="fecha ink" style="margin-top:28px"><a class="btn y" href="#anki" data-ev="anki-sem-baixar">Use o Anki sem baixar</a><a class="direto" href="#tutorial" data-go="tutorial" data-ev="anki-como-comecar">Nunca usei o Anki: como começar</a></p>
+    <p class="fecha ink" style="margin-top:28px"><a class="btn y" href="#anki" data-ev="anki-sem-baixar">Fazer o teste grátis</a><a class="direto" href="#tutorial" data-go="tutorial" data-ev="anki-como-comecar">Nunca usei o Anki: como começar</a></p>
   </div></div>
 
   <div class="band" id="tutorial"><div class="wrap">
@@ -878,16 +879,19 @@ body.in-ank .buybar.show{display:none}
     <template id="prods"></template>
   </div></div>
 
-  <div class="band inkband"><div class="wrap count" id="count">
-    <div>
-      <div class="big num" id="dias">--</div>
-      <h2 style="margin-top:10px">dias até a prova da <span class="hl">Receita.</span></h2>
-      <p class="soft">Prova objetiva prevista para 21/03/2027. É a data provável do edital 1/2026 e pode mudar.</p>
+  <div class="band inkband"><div class="wrap plano" id="count">
+    <div class="pl-l">
+      <h2>Quanto tempo falta <span class="hl">para a sua prova?</span></h2>
+      <label class="pl-f" for="pl-s"><span>Seu concurso</span><select id="pl-s"></select></label>
+      <div class="pl-nums" id="pl-nums"></div>
+      <p class="fine" id="pl-nota">Números do arquivo que você recebe. Datas de prova conforme o edital de cada concurso, e podem mudar.</p>
     </div>
-    <div>
-      <h3 class="h3g">Cada semana sem revisão é matéria para estudar de novo</h3>
-      <p class="soft" style="font-size:16.5px;margin-top:10px">O edital da Receita já está em cards, na ordem em que foi publicado. Você abre o Anki, responde e lê o comentário. Quanto antes começa, mais vezes cada card volta até o dia da prova.</p>
-      <p class="fecha ink"><a class="btn y" href="#receita-auditor" data-ev="fecha-prazo">Começar hoje no combo Auditor-Fiscal</a><a class="direto" href="#receita-analista">Vou de Analista-Tributário</a></p>
+    <div class="pl-r" aria-live="polite">
+      <p class="pl-big"><b class="big num" id="dias">--</b><span id="pl-bl">dias até a prova</span></p>
+      <p class="soft pl-sub" id="pl-sub"></p>
+      <div class="pl-wk" id="pl-wk" aria-hidden="true"></div>
+      <p class="pl-msg" id="pl-msg"></p>
+      <p class="fecha ink"><a class="btn y" href="#receita-auditor" id="pl-go" data-ev="simulador-comecar">Ver o combo</a><a class="direto" href="#anki" data-ev="simulador-testar">Testar grátis antes</a></p>
     </div>
   </div></div>
 
@@ -959,12 +963,45 @@ body.in-ank .buybar.show{display:none}
   <aside class="box" style="position:static"><h3>Quer saber quando sair?</h3><p class="soft" style="font-size:15.5px">Deixe seu e-mail e avisamos quando o combo de tribunal estiver pronto. As novidades também saem no Instagram.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><a class="btn alt" href="amostras/?c=Tribunais#cap" data-ev="breve_tribunais">Avise-me por e-mail</a><a class="btn alt" href="https://www.instagram.com/editalmapeado.oficial">@editalmapeado.oficial</a></p></aside></div>
 </div></div></section>
 
-<section class="view" id="v-anki"><div class="band"><div class="wrap">
-  <p class="mono soft" style="font-size:14px;margin-bottom:8px">demonstração · 16 disciplinas · cards reais do baralho</p>
-  <h1>Use o <span class="hl">Anki</span> sem precisar baixar</h1>
-  <p class="lead soft" style="max-width:760px">Este é o nosso card, igual ao que abre no aplicativo. Escolha a disciplina, responda, veja a explicação e marque como foi. Não precisa instalar nada.</p>
-  <div id="ank-page"></div>
-  <p class="soft" style="font-size:15px;max-width:760px;margin-top:22px">Demonstração no navegador com 8 questões reais de cada disciplina, tiradas do próprio baralho. O baralho completo roda no aplicativo Anki, que guarda o seu progresso e agenda cada revisão. Atalhos no computador: espaço mostra a resposta, 1 a 4 dão a nota.</p>
+<section class="view" id="v-anki"><div class="band td"><div class="wrap">
+  <p class="mono soft" style="font-size:14px;margin-bottom:8px">teste grátis · sem cadastro · cards reais do baralho</p>
+  <h1>Faça o <span class="hl">test drive</span> do seu edital</h1>
+  <p class="lead soft" style="max-width:760px">Três jeitos de conhecer o material antes de pagar. Todos de graça, todos com os mesmos cards que vão no baralho.</p>
+  <div class="tdtabs" role="tablist" aria-label="Formas de testar">
+    <button type="button" role="tab" id="tdt-aqui" data-td="aqui" aria-selected="true" aria-controls="tdp-aqui"><span class="n">1</span><span><b>Responder aqui</b><small>cards reais, sem baixar nada</small></span></button>
+    <button type="button" role="tab" id="tdt-raiox" data-td="raiox" aria-selected="false" aria-controls="tdp-raiox"><span class="n">2</span><span><b>Raio-x do edital</b><small>uma questão por disciplina</small></span></button>
+    <button type="button" role="tab" id="tdt-baixar" data-td="baixar" aria-selected="false" aria-controls="tdp-baixar"><span class="n">3</span><span><b>Levar para o meu Anki</b><small>amostra em arquivo, para baixar</small></span></button>
+  </div>
+  <div class="tdp" id="tdp-aqui" role="tabpanel" aria-labelledby="tdt-aqui">
+    <h2 class="tdh">O que você quer testar?</h2>
+    <div class="leque teste" id="tdpick"></div>
+    <div id="ank-page"></div>
+    <div class="tdnext" id="tdnext"></div>
+    <p class="soft" style="font-size:15px;max-width:760px;margin-top:22px">Demonstração no navegador, com cards tirados do próprio baralho. O baralho completo roda no aplicativo Anki, que guarda o seu progresso e agenda cada revisão. Atalhos no computador: espaço mostra a resposta, 1 a 4 dão a nota.</p>
+  </div>
+  <div class="tdp" id="tdp-raiox" role="tabpanel" aria-labelledby="tdt-raiox" hidden>
+    <div class="tdrx">
+      <div><h2 class="tdh">Descubra onde você está no edital</h2>
+        <p class="lead soft">Uma questão pública por disciplina do seu concurso. No fim, o edital sai marcado: verde onde você acertou, amarelo onde vale voltar.</p>
+        <p class="soft" style="font-size:15.5px;margin-bottom:10px">Escolha o concurso:</p>
+        <div class="chips tdchips" id="tdrx"></div>
+        <p style="margin:22px 0 0"><a class="btn y" href="raio-x/" id="tdrxgo" data-ev="teste-raiox">Fazer o raio-x agora</a></p></div>
+      <div class="rxdemo" aria-hidden="true"><p class="mono">o seu edital, marcado</p><ul><li class="ok">Língua Portuguesa</li><li class="ok">Direito Constitucional</li><li class="at">Direito Administrativo</li><li class="ok">Raciocínio Lógico</li><li class="at">Direito Tributário</li><li>Contabilidade Geral</li></ul><p class="rxleg"><span class="ok">acertou</span><span class="at">vale voltar</span></p></div>
+    </div>
+  </div>
+  <div class="tdp" id="tdp-baixar" role="tabpanel" aria-labelledby="tdt-baixar" hidden>
+    <h2 class="tdh">Leve uma amostra para o seu Anki</h2>
+    <p class="lead soft" style="max-width:760px">O arquivo abre no aplicativo, com a revisão agendada de verdade. É o jeito de sentir a rotina antes de comprar. Sem cadastro.</p>
+    <p class="mono soft tdlab">combos</p><div class="tdgrid" id="tddl-c"></div>
+    <p class="mono soft tdlab">disciplinas isoladas</p><div class="tdgrid" id="tddl-i"></div>
+    <p class="soft" style="font-size:15.5px;margin-top:22px">Nunca abriu um arquivo do Anki? <a href="amostras/#abrir">Veja como abrir no computador e no celular</a>, na página de amostras.</p>
+  </div>
+</div></div>
+<div class="band tint"><div class="wrap">
+  <h2>Por dentro de <span class="hl b">um card</span></h2>
+  <p class="lead soft">O card do baralho, nas três telas que você vê no Anki: a questão de prova, o comentário de cada alternativa e a lei. Nada aqui é desenho, é o card de verdade.</p>
+  <div class="inside real" id="inside"></div>
+  <p class="fecha"><span>Já viu o card por dentro. Agora veja o edital inteiro do seu cargo.</span><a class="btn y" href="#estante" data-go="estante" data-ev="teste-combos">Ver os combos e os preços</a></p>
 </div></div></section>
 <section class="view" id="v-avulsas"><div class="band"><div class="wrap">
   <p class="mono soft" style="font-size:14px;margin-bottom:8px">disciplinas isoladas · Anki · para qualquer concurso</p>
@@ -1048,9 +1085,9 @@ body.in-ank .buybar.show{display:none}
 <circle cx="96" cy="100" r="8" fill="#1B1F3B"/><circle cx="124" cy="100" r="8" fill="#1B1F3B"/><circle cx="99" cy="97" r="2.5" fill="#fff"/><circle cx="127" cy="97" r="2.5" fill="#fff"/>
 <path d="M98 122 Q110 134 122 122" fill="none" stroke="#1B1F3B" stroke-width="4" stroke-linecap="round"/>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5YTY3Y2JmYi1lYmNhLTQxYTEtOGQwNy1mMjg5MWJiYjdiYmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLHoS1rCC+r0euAyuCsKPtsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjMTgyODI1Ny02NjkxLTQxNmEtODRiYS0xNmYxOTgxMDRiZTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNobv7XKwfeX0x/iO/z4NCrUgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWy3xPig9VCvi2R3wxuUf+RVUMlNGB8pTbjCwGjpM3jGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL/HWKz8h6elsl+NR62+3boAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOjtuR0AhspJ5D0Bacv/2gmJXDY/2zWJUULZf8ILpz7uZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQXmZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlhNjdjYmZiLWViY2EtNDFhMS04ZDA3LWYyODkxYmJiN2JiZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVlMDI1YjQ2LWQ0OWUtNGQ1Ny05ZDMxLWM1Y2MxYzM3NmQyNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBbLfE+KD1UK+LZHfDG5R/5FVQyU0YHylNuMLAaOkzeMaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtDuQB/xBoZ1ES8Ob67Yeh960LgaR73yBBIRchdVYWkaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggakBA0S1ZT3tc7noFanpuJoLMjO/SB6ndNMc6HpU9HoR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJlBF97i2XsFN4iibK79++pHSDTdSDTvXhe5eLR0ZqH82fZRHewZUGoJxnQlhyAIV0cNVVGnN1jsLeMknpZrkGc=</c2pa:manifest></metadata></svg><div><b>Edital Mapeado</b><span class="soft">O edital inteiro em flashcards do Anki e em mapas mentais, item por item.</span></div></div>
-   <a class="ig" style="margin-top:14px" href="https://www.instagram.com/editalmapeado.oficial" target="_blank" rel="noopener">@editalmapeado.oficial no Instagram</a></div>
+   <div class="soc" id="soc"></div></div>
   <div><p class="fh">Combos</p><nav aria-label="Combos" id="foot-conc"></nav></div>
-  <div><p class="fh">Para estudar</p><nav aria-label="Para estudar"><a href="#avulsas">Disciplinas isoladas</a><a href="#anki">Anki sem baixar</a><a href="amostras/">Amostras grátis</a><a href="#tutorial" data-go="tutorial">Como instalar e usar o Anki</a></nav></div>
+  <div><p class="fh">Para estudar</p><nav aria-label="Para estudar"><a href="#avulsas">Disciplinas isoladas</a><a href="#anki">Teste grátis</a><a href="raio-x/">Raio-x do edital</a><a href="#tutorial" data-go="tutorial">Como instalar e usar o Anki</a></nav></div>
   <div><p class="fh">Ajuda</p><nav aria-label="Ajuda"><a href="#como-funciona">Como funciona a compra</a><a href="#suporte">Suporte</a><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade</a></nav></div>
  </div>
  <div class="wabox"><p class="fh">Dúvidas antes de comprar?</p><p>Fale com a gente no WhatsApp para tirar dúvidas sobre o seu concurso, escolher o combo ou começar a usar o baralho. Pagamento, reembolso e problema de acesso são tratados pela Hotmart, que é quem processa a sua compra.</p><a class="btn y" href="https://wa.me/message/3TFK2S6QJOOJG1" target="_blank" rel="noopener" data-ev="whatsapp-rodape">Chamar no WhatsApp</a></div>
@@ -1303,7 +1340,7 @@ $("popx").onclick=closePop;$("poplater").onclick=closePop;$("pop").addEventListe
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 function armPop(k){clearTimeout(popT);const p=P[k];if(!CUPONS_ATIVOS||!p||!p.cup||p.edu||seen(p.cup))return;const go=()=>{if(document.body.classList.contains("in-ank")){popT=setTimeout(go,9000);return}popupFor(k)};popT=setTimeout(go,9000)}
 /* rotas */
-const views=["inicio","anki","fiscal","policial","bancos","educacao","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={educacao:"educacao",seedf:"seedf-pedagogia",pedagogia:"seedf-pedagogia",receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki",testar:"anki",bancaria:"bancos",banco:"bancos"};
+const views=["inicio","anki","fiscal","policial","bancos","educacao","tribunais","avulsas","como-funciona","termos","privacidade","suporte"];const alias={educacao:"educacao",seedf:"seedf-pedagogia",pedagogia:"seedf-pedagogia",receita:"fiscal",guarda:"policial",isoladas:"avulsas","anki-sem-baixar":"anki",testar:"anki",teste:"anki","teste-gratis":"anki",gratis:"anki",bancaria:"bancos",banco:"bancos"};
 function setBar(pk){const pp=P[pk];$("bbt").textContent=pp.curto;$("bbp").textContent=((pp.pcto||pp.pmpe||pp.banco||pp.edu||pp.gmi||pp.bcb||pp.ppe)?brl(pp.valor)+" · pagamento único":pp.cup==="gm"?(CUPONS_ATIVOS?brl(comCupom(pp))+" com cupom":brl(pp.valor)+" · pagamento único"):brl(pp.valor)+" · 12 meses");const bl=$("bbl");bl.href=buyUrl(pp,!!pp.cup);bl.textContent="Comprar"}
 function route(){let h=location.hash.slice(1)||"inicio";h=alias[h]||h;let v=h;
  if(P[h]){produto(h);v="produto"}else if(!views.includes(h))v="inicio";
@@ -1574,6 +1611,7 @@ vende();
 /* amostras/ manda para a página do combo com ?cards=1: desce direto até o card e se corrige enquanto a página toma altura */
 if(/[?&]cards=1(&|$)/.test(location.search)){const q=()=>document.querySelector(".view.on .ankslot"),y=e=>Math.round(scrollY+e.getBoundingClientRect().top-84);
  requestAnimationFrame(()=>{const e=q();if(!e)return;scrollTo(0,y(e));let y0=scrollY;[480,1300].forEach(t=>setTimeout(()=>{const f=q();if(f&&Math.abs(scrollY-y0)<3&&Math.abs(f.getBoundingClientRect().top-84)>4){scrollTo(0,y(f));y0=scrollY}},t))})}
+window.EM={P,vend,brl,fmt,ficha,arte,arteDe,ARTE,ANK,ankStart,vai,AVULSAS,MO};
 }
 </script>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Medição de visitas"><p>Cookies de medição (Google, Meta e TikTok) só com o seu aceite. <a href="#privacidade">Saiba mais</a></p><div class="row"><button type="button" class="btn xs" id="c-ok">Aceitar</button><button type="button" class="btn alt xs" id="c-no">Recusar</button></div></div>
@@ -1643,5 +1681,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#nudge a"))ev("cta_nudge_combo",{})},true);
 })();
 </script>
+<!-- v8: carrossel, aba Teste grátis, simulador e botões de contato -->
+<script src="assets/js/v8.js?v=1"></script>
 </body>
 </html>
