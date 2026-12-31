@@ -166,12 +166,14 @@ function card(c,verso,pronto){const f=document.getElementById("cf"),T=EMDEMOS[S.
  f.onload=()=>{const d=f.contentDocument;if(!d||!d.body)return;const fit=()=>{f.style.height=Math.max(240,Math.ceil(d.body.getBoundingClientRect().height))+"px"};fit();
   if(window.ResizeObserver)new ResizeObserver(fit).observe(d.body);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);d.addEventListener("toggle",fit,true);if(pronto)pronto(d,f)};
  f.srcdoc=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${new URL("../",document.baseURI).href}"><style>${T.css.replace(/url\((['"]?)_atkinson/g,"url($1demo/_atkinson")}html,body{margin:0}.card{min-height:0}</style></head><body class="card">${verso?tpl(T.a,c,fr):fr}</body></html>`}
+const fraco=c=>{if(!txt(c.Letra))return false;const L=["A","B","C","D","E"].filter(l=>txt(c[l]));return L.some(l=>txt(c["Com"+l]).length<45)||txt(c.Comentario).length<120};
 const gab=c=>{const g=txt(c.Letra).charAt(0).toUpperCase();return txt(c.CE)?(g==="A"?"C":"E"):g};
 const mov=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 
 /* uma questão por disciplina: objetiva e curta primeiro; a cada nova rodada, outra. A pessoa escolhe por onde começar e pode trocar no meio. */
 function monta(g0){const G=EMDEMOS[S.k].groups;S.qs=G.map(g=>{const o=g.cards.filter(c=>txt(c.Letra));let b=o.filter(c=>txt(c.Enunciado).length<=330&&!/<img|<table/.test(c.Enunciado));if(!b.length)b=o.length?o:g.cards;
- b=b.slice().sort((x,y)=>/autoral/i.test(x.Fonte)-/autoral/i.test(y.Fonte));return b[S.vez%b.length]});
+ /* primeiro os cards com comentário completo em cada alternativa; dentro disso, questão real antes de autoral. Todos são cards do combo. */
+ const nota=c=>(fraco(c)?2:0)+(/autoral/i.test(c.Fonte)?1:0);b=b.slice().sort((x,y)=>nota(x)-nota(y));return b[S.vez%b.length]});
  S.ord=G.map((_,i)=>i);if(g0>0){S.ord.splice(g0,1);S.ord.unshift(g0)}S.i=0;S.r=[];ev("raiox_inicio",{concurso:S.k,rodada:S.vez+1});quest()}
 function pula(g){const j=S.ord.indexOf(g);if(j<=S.i)return;S.ord.splice(j,1);S.ord.splice(S.i,0,g);quest()}
 const prog=()=>`<div class="prog" role="img" aria-label="Questão ${Math.min(S.i+1,S.qs.length)} de ${S.qs.length}">${S.ord.map((g,i)=>`<i class="${S.r[g]===1?"ok":S.r[g]===0?"no":i===S.i?"at":""}"></i>`).join("")}</div>`;
